@@ -499,7 +499,7 @@
   <div id="card">
     <p class="menuLabel" id="menuLabel">Menú principal</p>
     <h1>Operación <em>Arsenal</em></h1>
-    <p class="sub" style="margin-bottom:0">Cada cosa tiene su propia ventana: entra en <b style="color:#fff">Partida</b> para el modo, el mapa y los jugadores, en <b style="color:var(--accent)">Arsenal</b> para tus armas, en <b style="color:#fff">Puntuación</b> para los puntos y en <b style="color:#fff">Controles</b> para las teclas y el mando. Novedad: <b style="color:#57b6ff">Duelo 1vs1</b> en pantalla dividida (J1 contra J2, sin enemigos), modos <b style="color:#fff">Juego de armas</b>, <b style="color:#fff">Solo sniper</b> y <b style="color:#fff">Una sola bala</b>, 2 mapas nuevos de duelo y <b style="color:var(--accent)">18 armas y 5 mapas</b> en total. El botón <b style="color:var(--accent)">Jugar</b> queda siempre abajo. <b style="color:var(--accent)">Parte 11:</b> 5 armas nuevas — <b style="color:#fff">Carabina</b>, <b style="color:#fff">Fusil bullpup</b>, <b style="color:#fff">Escopeta de palanca</b>, <b style="color:#fff">Pistola pesada</b> y <b style="color:#fff">Recortada</b> — y <b style="color:#57b6ff">arsenal propio para el Jugador 2</b>: en la ventana Arsenal cada jugador elige sus 2 grandes y su pistola.</p>
+    <p class="sub" style="margin-bottom:0">Cada cosa tiene su propia ventana: entra en <b style="color:#fff">Partida</b> para el modo, el mapa y los jugadores, en <b style="color:var(--accent)">Arsenal</b> para tus armas, en <b style="color:#fff">Puntuación</b> para los puntos y en <b style="color:#fff">Controles</b> para las teclas y el mando. Novedad: <b style="color:#57b6ff">Duelo 1vs1</b> en pantalla dividida (J1 contra J2, sin enemigos), modos <b style="color:#fff">Juego de armas</b>, <b style="color:#fff">Solo sniper</b> y <b style="color:#fff">Una sola bala</b>, 2 mapas nuevos de duelo y <b style="color:var(--accent)">18 armas y 5 mapas</b> en total. El botón <b style="color:var(--accent)">Jugar</b> queda siempre abajo. <b style="color:var(--accent)">Parte 11:</b> 5 armas nuevas — <b style="color:#fff">Carabina</b>, <b style="color:#fff">Fusil bullpup</b>, <b style="color:#fff">Escopeta de palanca</b>, <b style="color:#fff">Pistola pesada</b> y <b style="color:#fff">Recortada</b> — y <b style="color:#57b6ff">arsenal propio para el Jugador 2</b>: en la ventana Arsenal cada jugador elige sus 2 grandes y su pistola. <b style="color:#9bc53d">Parte 12:</b> modo <b style="color:#fff">Zombis</b> nuevo, estilo Call of Duty: oleadas de muertos vivientes que pegan cuerpo a cuerpo, con corredores y brutos, también a pantalla dividida, y con <b style="color:#fff">2 mapas solo suyos</b>: el Cementerio de noche con niebla y la Ciudad en ruinas.</p>
 
     <nav class="menuNav" id="menuNav" aria-label="Ventanas del menú">
       <button type="button" class="navBtn active" data-screen="home"><span>⌂</span><b>Inicio</b></button>
@@ -525,7 +525,7 @@
         <div class="sumCell"><small>Jugadores</small><strong id="sumPlayers">1 jugador</strong></div>
       </div>
       <div class="homeGrid">
-        <button type="button" class="homeCard" data-go="play"><span class="hcIcon">🎯</span><b>Ventana de <em>Partida</em></b><span>Elige el modo (Oleadas, Contrarreloj, Extremo, Juego de armas, Solo sniper, Una sola bala o Duelo 1vs1), el mapa (5, con la Arena y la Azotea para duelos) y los jugadores.</span></button>
+        <button type="button" class="homeCard" data-go="play"><span class="hcIcon">🎯</span><b>Ventana de <em>Partida</em></b><span>Elige el modo (Oleadas, Contrarreloj, Extremo, Juego de armas, Solo sniper, Una sola bala, Duelo 1vs1 o Zombis), el mapa (los 5 de siempre, o el Cementerio y la Ciudad en ruinas si es Zombis) y los jugadores.</span></button>
         <button type="button" class="homeCard" data-go="arsenal"><span class="hcIcon">🔫</span><b>Ventana de <em>Arsenal</em></b><span>Elige tus armas: 2 grandes y 1 pistola de las 18 que hay. Y el Jugador 2 elige las suyas en la misma ventana.</span></button>
         <button type="button" class="homeCard" data-go="scores"><span class="hcIcon">🏆</span><b>Ventana de <em>Puntuación</em></b><span>Cuánto vale cada baja, cada diana, las rachas, los bonus y los rangos de D a S.</span></button>
         <button type="button" class="homeCard" data-go="controls"><span class="hcIcon">🎮</span><b>Ventana de <em>Controles</em></b><span>Todas las teclas y botones: moverte, apuntar, disparar, recargar y cambiar de arma.</span></button>
@@ -545,6 +545,7 @@
         <button type="button" class="modeBtn" data-mode="sniper"><b>🎯 Solo sniper</b><span>Solo el Francotirador, con munición infinita y sin poder cambiar de arma. Oleadas de puntería pura.</span></button>
         <button type="button" class="modeBtn" data-mode="onebullet"><b>💥 Una sola bala</b><span>Tu primera arma del arsenal y 1 sola bala: cada baja te da otra. Si fallas, pulsa R y busca una bala (2 s) quedándote vendido.</span></button>
         <button type="button" class="modeBtn" data-mode="duel"><b>⚔️ Duelo 1vs1</b><span>J1 contra J2 en pantalla dividida, sin enemigos: os disparáis el uno al otro. Gana quien llegue a 10 bajas. Activa solo los 2 jugadores.</span></button>
+        <button type="button" class="modeBtn" data-mode="zombies"><b>🧟 Zombis</b><span>Estilo Call of Duty: oleadas de zombis que vienen andando a por ti y pegan cuerpo a cuerpo, sin disparar. Cada oleada trae más, más rápidos y con más vida, con corredores veloces y brutos enormes que aguantan lo que sea. Al cerrar cada oleada, pausa y bonus como en Oleadas. Tiene 2 mapas propios: el Cementerio y la Ciudad en ruinas.</span></button>
       </div>
       <p class="secLbl">Jugadores</p>
       <div class="playersPick" id="playersPick">
@@ -559,7 +560,10 @@
         <button type="button" class="mapBtn" data-map="desert"><b>Ruinas del desierto</b><span>Pilares, rocas y arena con líneas largas de tiro. Terreno del francotirador.</span></button>
         <button type="button" class="mapBtn" data-map="arena"><b>Arena de duelos</b><span>Pequeña y simétrica, pensada para el 1vs1: plataforma central y las mismas coberturas en los dos lados. Nadie tiene ventaja.</span></button>
         <button type="button" class="mapBtn" data-map="rooftop"><b>Azotea</b><span>Tejado cerrado con caseta, máquinas de aire y claraboyas. Duelos rápidos a corta y media distancia.</span></button>
+        <button type="button" class="mapBtn" data-map="cemetery" data-zmap="1" style="display:none"><b>🪦 Cementerio</b><span>Solo Zombis: de noche, con niebla espesa, filas de tumbas, mausoleos y una capilla donde atrincherarte. Los zombis entran por las verjas de los bordes.</span></button>
+        <button type="button" class="mapBtn" data-map="city" data-zmap="1" style="display:none"><b>🏚️ Ciudad en ruinas</b><span>Solo Zombis: calles con coches abandonados, edificios derruidos y escombros. Atrinchérate en la plaza central; ellos llegan por todas las calles.</span></button>
       </div>
+      <p class="arsNote" id="mapNote" style="display:none">El modo <b>Zombis</b> se juega en <b>sus propios mapas</b>: el Cementerio y la Ciudad en ruinas. Los demás modos siguen con sus 5 mapas de siempre.</p>
       <p class="arsNote">Cambiar de modo o de mapa empieza una <b>partida nueva</b> al pulsar Jugar. Tu arsenal se mantiene tal como lo dejaste en su ventana.</p>
     </section>
 
@@ -612,6 +616,7 @@
         <div><span>Juego de armas</span><b>18 armas seguidas</b></div>
         <div><span>Duelo 1vs1</span><b>Gana con 10 bajas</b></div>
         <div><span>Una sola bala</span><b>Cada baja = +1 bala</b></div>
+        <div><span>Zombis</span><b>+100 cuerpo · +150 cabeza · bonus por oleada</b></div>
         <div><span>Rangos</span><b>D · C · B · A · S</b></div>
       </div>
       <p class="arsNote">La <b>racha de bajas</b> sube tu multiplicador si encadenas bajas en menos de 4 segundos entre una y otra. Al final de la partida verás tu <b>rango y todas tus estadísticas</b> en la ventana de Inicio.</p>
@@ -1043,15 +1048,141 @@ function buildRooftop(){
   duelSpawns=[{x:0,z:24,yaw:0},{x:0,z:-30,yaw:Math.PI}];
 }
 
+/* ================= MAPA 6: CEMENTERIO (Parte 12 · solo Zombis) =================
+   De noche, con la niebla baja del propio mapa: filas de tumbas,
+   mausoleos de piedra, árboles muertos y una capilla al fondo. Los
+   zombis aparecen por las verjas de los bordes; la zona de la capilla
+   y el círculo de sacos del centro son los sitios para atrincherarse. */
+function buildCemetery(){
+  groundMesh('#2c3126',[28,32,24]);
+  var stone=mat(0x4a4f4a,0.95), stoneD=mat(0x363b36,0.95), darkWood=mat(0x2a2119,0.95);
+  /* sendero central de tierra clara */
+  var path=new THREE.Mesh(new THREE.PlaneGeometry(6,100), mat(0x3d3a30,0.97));
+  path.rotation.x=-Math.PI/2; path.position.set(0,0.02,-9); path.receiveShadow=true; mapGroup.add(path);
+  /* muros bajos de piedra perimetrales */
+  box(120,1.6,0.8,stoneD,0,0.8,-60,0,true); box(120,1.6,0.8,stoneD,0,0.8,42,0,true);
+  box(0.8,1.6,103,stoneD,-60,0.8,-9,0,true); box(0.8,1.6,103,stoneD,60,0.8,-9,0,true);
+  /* lápidas: filas a ambos lados del sendero, algunas torcidas */
+  function tomb(x,z,ry,tilt){
+    var g=new THREE.Group();
+    var base=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.22,0.6),stoneD); base.position.y=0.11; base.castShadow=true; g.add(base);
+    var slab=new THREE.Mesh(new THREE.BoxGeometry(0.95,1.25,0.16),stone); slab.position.y=0.82; slab.castShadow=true; slab.rotation.z=tilt||0; g.add(slab);
+    var top=new THREE.Mesh(new THREE.CylinderGeometry(0.475,0.475,0.16,14),stone);
+    top.rotation.x=Math.PI/2; top.position.y=1.44; top.castShadow=true; g.add(top); /* medio cilindro visible: la coronación redonda de la lápida */
+    g.position.set(x,0,z); g.rotation.y=ry||0; mapGroup.add(g);
+    addCollider(x,z,1.0,0.6);
+  }
+  for(var r=0;r<4;r++) for(var c=0;c<4;c++){
+    tomb(-10-c*7+(r%2)*2.5, -2-r*11, (Math.random()-0.5)*0.3, (Math.random()-0.5)*0.16);
+    tomb( 10+c*7-(r%2)*2.5, -2-r*11, (Math.random()-0.5)*0.3, (Math.random()-0.5)*0.16);
+  }
+  tomb(-6,-50,0.2,0.1); tomb(6,-50,-0.15,-0.08); tomb(-20,8,0.4,0.2); tomb(22,4,-0.3,0.12);
+  /* mausoleos: bloques de piedra con puerta oscura y tejadillo */
+  function mausoleum(x,z,ry){
+    var g=new THREE.Group();
+    var body=new THREE.Mesh(new THREE.BoxGeometry(4.6,3.1,4.2),stone); body.position.y=1.55; body.castShadow=true; body.receiveShadow=true; g.add(body);
+    var roof=new THREE.Mesh(new THREE.BoxGeometry(5.4,0.4,5.0),stoneD); roof.position.y=3.3; roof.castShadow=true; g.add(roof);
+    var door=new THREE.Mesh(new THREE.BoxGeometry(1.3,2.2,0.1),darkWood); door.position.set(0,1.1,2.12); g.add(door);
+    var cross=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.7,0.16),stoneD); cross.position.set(0,3.85,0); g.add(cross);
+    var crossH=new THREE.Mesh(new THREE.BoxGeometry(0.44,0.16,0.16),stoneD); crossH.position.set(0,3.9,0); g.add(crossH);
+    g.position.set(x,0,z); g.rotation.y=ry||0; mapGroup.add(g);
+    addCollider(x,z,4.8,4.4);
+  }
+  mausoleum(-26,-40,0.3); mausoleum(27,-42,-0.25); mausoleum(-30,-8,Math.PI/2); mausoleum(31,-14,-Math.PI/2);
+  /* capilla al fondo: el mejor sitio para aguantar */
+  box(9,4.6,6.5,stone,0,2.3,-52,0,true);
+  box(10.5,0.5,8,stoneD,0,4.85,-52,0,false);
+  box(2.2,3.0,0.15,darkWood,0,1.5,-48.7,0,false);
+  box(0.2,0.9,0.2,stoneD,0,5.6,-52,0,false); box(0.55,0.2,0.2,stoneD,0,5.65,-52,0,false);
+  /* árboles muertos: tronco retorcido y ramas sin hojas */
+  function deadTree(x,z){
+    var g=new THREE.Group();
+    var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.42,3.4,7),darkWood); trunk.position.y=1.7; trunk.rotation.z=(Math.random()-0.5)*0.14; trunk.castShadow=true; g.add(trunk);
+    for(var b=0;b<3;b++){
+      var br=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.11,1.9,6),darkWood);
+      br.position.set((b-1)*0.7,3.6+((b*7)%3)*0.3,0); br.rotation.z=0.7*(b-1)+0.2; br.castShadow=true; g.add(br);
+    }
+    g.position.set(x,0,z); mapGroup.add(g); addCollider(x,z,0.9,0.9);
+  }
+  deadTree(-16,-24); deadTree(17,-30); deadTree(-38,-20); deadTree(40,-36); deadTree(-14,14); deadTree(15,18); deadTree(44,-4);
+  /* posiciones de atrincheramiento: sacos y cajas junto a la capilla y en el centro */
+  sandbags(-4,-44,0); sandbags(4,-44,0); sandbags(-3,-18,0.2); sandbags(3,-20,-0.2);
+  crateStack(-8,-46,2,0.3); crateStack(8,-46,2,-0.3); crateStack(-12,-2,2,0.5); crateStack(12,-4,2,-0.4);
+  barrel(-5,-30,0x3a4147); barrel(5.5,-32,0x3a4147); barrel(-24,16,0x3a4147);
+  spawnPoints=[[-40,-52],[40,-52],[0,-56],[-52,-20],[52,-20],[-52,10],[52,10],[-30,-56],[30,-56],[-55,-45],[55,-45],[-18,-54],[20,-54]];
+  playerStart={x:0,z:30};
+  duelSpawns=[{x:0,z:30,yaw:0},{x:0,z:-46,yaw:Math.PI}];
+}
+
+/* ================= MAPA 7: CIUDAD EN RUINAS (Parte 12 · solo Zombis) =================
+   Calles con coches abandonados, fachadas derruidas y escombros por
+   todas partes. La plaza del cruce central, con sus sacos y cajas, es
+   el punto fuerte; los zombis llegan por los extremos de cada calle. */
+function buildCity(){
+  groundMesh('#4f4d47',[55,53,48]);
+  var conc=mat(0x6e6a61,0.95), concD=mat(0x585349,0.95), brick=mat(0x74584a,0.95), rubble=mat(0x7a766c,1);
+  /* calles: dos franjas oscuras que se cruzan */
+  var st1=new THREE.Mesh(new THREE.PlaneGeometry(11,103), mat(0x3a3835,0.97)); st1.rotation.x=-Math.PI/2; st1.position.set(0,0.02,-9); st1.receiveShadow=true; mapGroup.add(st1);
+  var st2=new THREE.Mesh(new THREE.PlaneGeometry(120,11), mat(0x3a3835,0.97)); st2.rotation.x=-Math.PI/2; st2.position.set(0,0.03,-14); st2.receiveShadow=true; mapGroup.add(st2);
+  /* edificios derruidos en los bloques entre calles */
+  function ruin(x,z,w,h,d,m){
+    var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||conc);
+    b.position.set(x,h/2,z); b.castShadow=true; b.receiveShadow=true; mapGroup.add(b);
+    var top=new THREE.Mesh(new THREE.BoxGeometry(w*0.7,h*0.35,d*0.7),concD); /* parte rota que sobresale */
+    top.position.set(x+w*0.12,h+h*0.16,z); top.rotation.y=0.2; top.castShadow=true; mapGroup.add(top);
+    addCollider(x,z,w,d);
+  }
+  ruin(-18,-38,16,9,14); ruin(18,-40,15,12,13,brick); ruin(-20,-2,14,7,12,brick); ruin(20,0,16,10,12);
+  ruin(-19,22,15,8,14,brick); ruin(19,24,14,6,13); ruin(-42,-36,14,11,16); ruin(43,-38,13,8,15,brick);
+  ruin(-44,4,12,7,18); ruin(44,6,12,9,16); ruin(-42,28,14,10,12,brick); ruin(42,30,15,7,12);
+  /* muros rotos sueltos: cobertura a media altura */
+  box(6,1.6,0.7,concD,-9,0.8,-30,0.2,true); box(6,1.6,0.7,concD,10,0.8,-32,-0.15,true);
+  box(0.7,1.6,6,concD,-24,0.8,-14,0,true); box(0.7,1.6,6,conc,24,0.8,-14,0,true);
+  box(5,1.3,0.7,brick,-8,0.65,6,0.3,true); box(5,1.3,0.7,concD,9,0.65,4,-0.25,true);
+  /* coches abandonados: carrocería, cabina y ruedas, algunos cruzados en la calle */
+  function car(x,z,ry,color){
+    var g=new THREE.Group(); var cm=mat(color,0.5,0.5);
+    var body=new THREE.Mesh(new THREE.BoxGeometry(1.85,0.55,4.3),cm); body.position.y=0.55; body.castShadow=true; g.add(body);
+    var cab=new THREE.Mesh(new THREE.BoxGeometry(1.65,0.5,2.1),mat(0x2c2f33,0.4,0.6)); cab.position.set(0,1.05,-0.2); cab.castShadow=true; g.add(cab);
+    [[-0.85,1.35],[0.85,1.35],[-0.85,-1.35],[0.85,-1.35]].forEach(function(p){
+      var w=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.22,10),M.black);
+      w.rotation.z=Math.PI/2; w.position.set(p[0],0.34,p[1]); g.add(w);
+    });
+    g.position.set(x,0,z); g.rotation.y=ry||0; mapGroup.add(g);
+    if(Math.abs(Math.sin(ry||0))>0.5) addCollider(x,z,4.4,2.0); else addCollider(x,z,2.0,4.4);
+  }
+  car(-1.5,-26,0.12,0x7a4a3a); car(2,-2,Math.PI/2,0x5c6650); car(-14,-13,Math.PI/2,0x4a5a6b); car(16,-15,Math.PI/2,0x8a7a3a);
+  car(1,14,-0.08,0x6b4a5a); car(-30,-16,Math.PI/2,0x555c60); car(30,-12,Math.PI/2,0x7a4a3a); car(-2,-46,0.35,0x5c6650);
+  /* escombros: bloques de hormigón caídos */
+  function rubblePile(x,z,s){
+    var r=new THREE.Mesh(new THREE.DodecahedronGeometry(s,0),rubble);
+    r.position.set(x,s*0.45,z); r.rotation.set(x*0.3,s,z*0.2); r.castShadow=true; r.receiveShadow=true; mapGroup.add(r);
+    addCollider(x,z,s*1.6,s*1.6);
+  }
+  rubblePile(-8,-20,1.6); rubblePile(9,-8,1.3); rubblePile(-12,10,1.8); rubblePile(12,16,1.4); rubblePile(0,-36,1.5); rubblePile(-26,-30,1.7); rubblePile(27,-28,1.5);
+  /* plaza central: el sitio para atrincherarse */
+  sandbags(-5,-8,0); sandbags(5,-8,0); sandbags(-5,-20,0); sandbags(5,-20,0);
+  crateStack(-7,-14,3,0.2); crateStack(7,-14,2,-0.3); crateStack(0,2,2,0.4);
+  barrel(-3,20,0x8a3324); barrel(3.5,21,0x55613c); barrel(-20,-44,0x55613c); barrel(21,-46,0x8a3324);
+  /* cierre del mapa: fachadas caídas en los bordes */
+  box(120,3,1.4,concD,0,1.5,-60,0,true); box(120,3,1.4,concD,0,1.5,42,0,true);
+  box(1.4,3,103,concD,-60,1.5,-9,0,true); box(1.4,3,103,concD,60,1.5,-9,0,true);
+  spawnPoints=[[0,-56],[-52,-14],[52,-14],[-40,36],[40,36],[0,38],[-54,-50],[54,-50],[-20,-56],[24,-56],[-56,20],[56,20]];
+  playerStart={x:0,z:30};
+  duelSpawns=[{x:0,z:30,yaw:0},{x:0,z:-52,yaw:Math.PI}];
+}
+
 /* ================= CARGA DE MAPAS ================= */
 var MAPS={
   range:{ sky:0x9db3c4, fog:[55,150], sun:2.0, sunColor:0xfff2d8, hemi:0.75, build:buildRange },
   warehouse:{ sky:0x565a52, fog:[30,95], sun:1.15, sunColor:0xffe9c4, hemi:0.5, build:buildWarehouse },
   desert:{ sky:0xe3c493, fog:[45,135], sun:2.3, sunColor:0xffe3b0, hemi:0.85, build:buildDesert },
   arena:{ sky:0xa8b6bf, fog:[40,120], sun:1.9, sunColor:0xfff2d8, hemi:0.7, build:buildArena },
-  rooftop:{ sky:0x8fa3b8, fog:[35,110], sun:1.7, sunColor:0xffe9c4, hemi:0.6, build:buildRooftop }
+  rooftop:{ sky:0x8fa3b8, fog:[35,110], sun:1.7, sunColor:0xffe9c4, hemi:0.6, build:buildRooftop },
+  cemetery:{ sky:0x131b29, fog:[9,52], sun:0.55, sunColor:0x9fb8e8, hemi:0.38, build:buildCemetery },
+  city:{ sky:0x707a80, fog:[24,92], sun:1.05, sunColor:0xffd9b0, hemi:0.5, build:buildCity }
 };
-var MAP_NAMES={ range:'Campo de tiro', warehouse:'Almacén', desert:'Ruinas del desierto', arena:'Arena de duelos', rooftop:'Azotea' };
+var MAP_NAMES={ range:'Campo de tiro', warehouse:'Almacén', desert:'Ruinas del desierto', arena:'Arena de duelos', rooftop:'Azotea', cemetery:'Cementerio', city:'Ciudad en ruinas' };
 var currentMap='range', selectedMap='range';
 function loadMap(id){
   currentMap=id; selectedMap=id;
@@ -1194,6 +1325,73 @@ function buildSoldier(accentColor,isEnemy){
   bx(hg,0.05,0.03,0.02,lensM,0.13,0.24,-0.20,'head');           /* luz trasera del casco */
   return { group:g, spine:spine, spineY:0.98, legL:legL, legR:legR, kneeL:kneeL, kneeR:kneeR, footL:footL, footR:footR, armL:armL, armR:armR, foreL:foreL, foreR:foreR, headG:hg, head:head };
 }
+/* ============ CUERPO DEL ZOMBI (Parte 12) ============
+   Un cuerpo propio, que se distingue del soldado de un vistazo: piel
+   verdosa, camisa y pantalón rotos y oscuros (se le ve la piel por los
+   rotos), sin casco ni chaleco ni arma, ojos amarillos que brillan,
+   boca abierta y el pie descalzo. Usa los mismos pivotes que el
+   soldado (cadera, rodilla, tobillo, cintura, hombros, codos, cabeza)
+   para aprovechar la animación de piernas; los brazos NO agarran
+   ningún arma: en updateEnemies van estirados hacia adelante.
+   Tipos: normal, corredor (más claro y encorvado) y bruto (más oscuro
+   y ancho; además makeZombie lo escala a 1,3). */
+function buildZombie(kind){
+  var g=new THREE.Group();
+  var brute=(kind==='brute');
+  var skin=mat(kind==='runner'?0x8cab62:0x74975c,0.85), skinD=mat(0x5c7a45,0.9),
+      shirt=mat(brute?0x4c3a30:0x554739,0.95), shirtD=mat(0x3e362d,0.95),
+      pants=mat(0x3b3833,0.95), pantsD=mat(0x2e2c28,0.95),
+      darkM=mat(0x1c1a16,0.9),
+      eyeM=new THREE.MeshBasicMaterial({color:0xffd23e});
+  function bx(parent,w,h,d,material,px,py,pz,part,rx,ry,rz){
+    var ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+    ms.position.set(px,py,pz);
+    if(rx)ms.rotation.x=rx; if(ry)ms.rotation.y=ry; if(rz)ms.rotation.z=rz;
+    ms.castShadow=true; parent.add(ms);
+    if(part) ms.userData.part=part;
+    return ms;
+  }
+  function makeLeg(side){
+    var hip=new THREE.Group(); hip.position.set(0.13*side,0.86,0); g.add(hip);
+    bx(hip,0.20,0.30,0.22,pants,0,-0.20,0,'body');            /* pernera */
+    if(side<0) bx(hip,0.21,0.14,0.23,skin,0,-0.40,0,'body');  /* roto en la rodilla: se ve la pierna */
+    var knee=new THREE.Group(); knee.position.set(0,-0.42,0); hip.add(knee);
+    bx(knee,0.17,0.30,0.19,pantsD,0,-0.17,0,'body');          /* espinilla */
+    var foot=new THREE.Group(); foot.position.set(0,-0.35,0); knee.add(foot);
+    bx(foot,0.16,0.09,0.25,skinD,0,-0.03,0.05,'body');        /* pie descalzo: lo arrastra al andar */
+    return { hip:hip, knee:knee, foot:foot };
+  }
+  var legLo=makeLeg(-1), legRo=makeLeg(1);
+  bx(g,0.44,0.20,0.26,pantsD,0,0.92,0,'body');                /* pelvis */
+  var spine=new THREE.Group(); spine.position.set(0,0.98,0); g.add(spine);
+  bx(spine,0.52,0.52,0.29,shirt,0,0.29,0,'body');             /* torso: camisa rota */
+  bx(spine,0.30,0.20,0.31,skin,0.10,0.16,0,'body');           /* roto en el pecho: piel a la vista */
+  bx(spine,0.20,0.14,0.31,shirtD,-0.14,0.44,0,'body');        /* jirón que cuelga del hombro */
+  bx(spine,0.12,0.06,0.02,darkM,0.05,0.30,0.16,'body');       /* mancha oscura en la camisa */
+  function makeArm(side){
+    var sh=new THREE.Group(); sh.position.set(0.34*side,0.46,0.01); spine.add(sh);
+    bx(sh,0.15,0.26,0.16,shirt,0,-0.13,0,'body');             /* manga */
+    if(side>0) bx(sh,0.13,0.13,0.14,skin,0,-0.31,0,'body');   /* manga rota: antebrazo de piel */
+    var fo=new THREE.Group(); fo.position.set(0,-0.34,0); sh.add(fo);
+    bx(fo,0.12,0.28,0.13,skin,0,-0.13,0,'body');              /* antebrazo */
+    bx(fo,0.13,0.12,0.13,skinD,0,-0.32,0.01,'body');          /* mano */
+    return { sh:sh, fo:fo };
+  }
+  var armLo=makeArm(-1), armRo=makeArm(1);
+  var hg=new THREE.Group(); hg.position.set(0,0.68,0); spine.add(hg);
+  var head=bx(hg,0.30,0.33,0.30,skin,0,0,0,'head');
+  bx(hg,0.20,0.09,0.28,skinD,0,-0.15,0.01,'head');            /* mandíbula */
+  bx(hg,0.16,0.05,0.02,darkM,0,-0.10,0.155,'head');           /* boca abierta y oscura */
+  bx(hg,0.055,0.045,0.02,eyeM,-0.07,0.03,0.155,'head');      /* ojos amarillos */
+  bx(hg,0.055,0.045,0.02,eyeM, 0.07,0.03,0.155,'head');
+  bx(hg,0.32,0.07,0.32,darkM,0,0.185,-0.01,'head');           /* pelo ralo y oscuro */
+  bx(hg,0.10,0.10,0.02,skinD,0.13,0.10,0.10,'head');          /* herida / calva parcial */
+  if(brute){
+    bx(spine,0.62,0.12,0.35,shirtD,0,0.52,0,'body');          /* hombros enormes */
+    bx(hg,0.36,0.10,0.34,skinD,0,-0.03,-0.02,'head');         /* mandíbula ancha */
+  }
+  return { group:g, spine:spine, spineY:0.98, legL:legLo.hip, legR:legRo.hip, kneeL:legLo.knee, kneeR:legRo.knee, footL:legLo.foot, footR:legRo.foot, armL:armLo.sh, armR:armRo.sh, foreL:armLo.fo, foreR:armRo.fo, headG:hg, head:head };
+}
 /* ============ ANIMACIÓN COMPLETA DEL PERSONAJE (Parte 9) ============
    Antes las piernas eran una pieza rígida con un balanceo fijo: el
    personaje se veía tieso, en el aire se quedaba congelado a media
@@ -1321,6 +1519,43 @@ function makeEnemy(x,z,hpMul,speedMul){
   g.traverse(function(o){ if(o.userData && o.userData.part){ o.userData.enemy=e; enemyHitList.push(o); } });
   enemies.push(e); return e;
 }
+/* Zombi (Parte 12): como makeEnemy pero sin arma ni ráfagas: guarda
+   el tipo (normal / corredor / bruto), su temporizador de ataque
+   cuerpo a cuerpo y el estado de su animación propia (tambaleo,
+   tropiezos y empuje al recibir disparos). */
+function makeZombie(x,z,kind,hpMul,speedMul){
+  var built=buildZombie(kind);
+  var g=built.group;
+  /* barra de salud flotante, igual que la de los soldados */
+  var bar=new THREE.Group(); bar.position.y=2.22; g.add(bar);
+  var barBg=new THREE.Mesh(new THREE.PlaneGeometry(0.92,0.12), new THREE.MeshBasicMaterial({color:0x0c0c0c,transparent:true,opacity:0.75,depthWrite:false}));
+  bar.add(barBg);
+  var fgGeo=new THREE.PlaneGeometry(0.86,0.075); fgGeo.translate(0.43,0,0);
+  var barFg=new THREE.Mesh(fgGeo, new THREE.MeshBasicMaterial({color:0x9bc53d,depthWrite:false}));
+  barFg.position.set(-0.43,0,0.001); bar.add(barFg);
+  g.position.set(x,0,z); scene.add(g);
+  /* materiales propios para el destello rojo al recibir daño */
+  var mats=[], sharedMap={}, sharedMats=[]; for(var mk in M) sharedMats.push(M[mk]);
+  g.traverse(function(o){
+    if(!o.isMesh||!o.material) return;
+    var si=sharedMats.indexOf(o.material);
+    if(si>=0){ if(!sharedMap[si]) sharedMap[si]=o.material.clone(); o.material=sharedMap[si]; }
+    if(o.material.emissive&&mats.indexOf(o.material)<0) mats.push(o.material);
+  });
+  var baseHp=(kind==='brute')?420:((kind==='runner')?70:100);
+  var baseSpd=(kind==='brute')?1.35:((kind==='runner')?3.6:1.9);
+  var e={ group:g, head:built.head, bar:bar, barFg:barFg, muzzle:null, flash:null, mats:mats, hitT:0, deathVX:0, deathVZ:0,
+          legL:built.legL, legR:built.legR, kneeL:built.kneeL, kneeR:built.kneeR, footL:built.footL, footR:built.footR,
+          armL:built.armL, armR:built.armR, foreL:built.foreL, foreR:built.foreR, headG:built.headG, spine:built.spine, spineY:built.spineY,
+          hp:Math.round(baseHp*hpMul), maxHp:Math.round(baseHp*hpMul),
+          speed:(baseSpd+Math.random()*0.35)*speedMul, state:'alive', deathT:0, flashT:0,
+          zombie:true, zkind:kind, meleeT:0.4+Math.random()*0.5, lungeT:0, wobP:Math.random()*7,
+          stumbleT:1.2+Math.random()*2.5, stumbleK:0, stagVX:0, stagVZ:0,
+          strafeDir:1, strafeT:0, bobP:Math.random()*7, spawnT:0, stepSign:1 };
+  if(kind==='brute') g.scale.set(1.3,1.3,1.3);
+  g.traverse(function(o){ if(o.userData && o.userData.part){ o.userData.enemy=e; enemyHitList.push(o); } });
+  enemies.push(e); return e;
+}
 function removeEnemyHitMeshes(e){
   for(var i=enemyHitList.length-1;i>=0;i--){ if(enemyHitList[i].userData.enemy===e) enemyHitList.splice(i,1); }
 }
@@ -1330,6 +1565,13 @@ function damageEnemy(e,part,point,dmgBody,dmgHead,scorer){
   var sg=scorer||game; var isP2=(sg===game2);
   var dmg=part==='head'?(dmgHead||100):(dmgBody||34);
   e.hp-=dmg; e.flashT=0.09; e.hitT=0.22; /* se encoge al recibir el impacto */
+  /* Zombis (Parte 12): el impacto lo empuja y lo hace tambalearse de
+     lado; updateEnemies aplica ese empuje (stagVX/Z) mientras dure */
+  if(e.zombie&&e.hp>0){
+    var spz=(scorer===game2)?player2.pos:player.pos;
+    var svx=e.group.position.x-spz.x, svz=e.group.position.z-spz.z, sl2=Math.hypot(svx,svz)||1;
+    e.stagVX=svx/sl2*2.1; e.stagVZ=svz/sl2*2.1;
+  }
   spawnSparks(point, part==='head'?10:6);
   if(e.hp<=0){
     e.state='dying'; e.deathT=0; removeEnemyHitMeshes(e);
@@ -1870,7 +2112,8 @@ var MODES={
   gungame:{ key:'gungame', name:'Juego de armas', maxHp:100, regen:true, scoreMul:1, dmgMul:1, duration:0, keepAlive:5, gunGame:true },
   sniper: { key:'sniper',  name:'Solo sniper',  maxHp:100, regen:true,  scoreMul:1, dmgMul:1,   duration:0, lockWeapon:'sniper' },
   onebullet:{ key:'onebullet', name:'Una sola bala', maxHp:100, regen:true, scoreMul:1, dmgMul:1, duration:0, lockWeapon:'loadout', oneBullet:true },
-  duel:   { key:'duel',    name:'Duelo 1vs1',   maxHp:100, regen:true,  scoreMul:1, dmgMul:1,   duration:0, duel:true }
+  duel:   { key:'duel',    name:'Duelo 1vs1',   maxHp:100, regen:true,  scoreMul:1, dmgMul:1,   duration:0, duel:true },
+  zombies:{ key:'zombies', name:'Zombis',      maxHp:100, regen:true,  scoreMul:1, dmgMul:1,   duration:0, zombies:true }
 };
 /* Escalera del Juego de armas: de la más floja a la Ballesta final.
    Parte 11: las 18 armas, con las 5 nuevas repartidas por la escalera. */
@@ -2117,6 +2360,10 @@ function buildArsenal(){
 }
 buildArsenal();
 var hitmarkT=0, popT=0, bannerT=0, hurtT=0;
+/* Sobresalto cuerpo a cuerpo (Parte 12): cuando un zombi alcanza a un
+   jugador, su cámara pega un tirón (cabeceo + ladeo) que se recupera
+   solo. meleeFlinch decae en el bucle de render de cada jugador. */
+var meleeFlinch1=0, meleeFlinch2=0, meleeDir1=1, meleeDir2=1;
 function showBanner(main,sub){
   ui.banner.innerHTML=main+(sub?'<em>'+sub+'</em>':'');
   ui.banner.style.opacity='1'; bannerT=2.4;
@@ -2154,7 +2401,7 @@ function updateHUD(){
   if(game.mode==='duel'&&game.started&&!game.ended) ui.waveInfo.innerHTML='<b>Duelo 1vs1</b> · J1 <b>'+game.kills+'</b> — <b>'+game2.kills+'</b> J2 · Gana quien llegue a <b>'+DUEL_TARGET+' bajas</b>';
   else if(game.mode==='gungame'&&game.started&&!game.ended) ui.waveInfo.innerHTML='<b>Juego de armas</b> · Arma '+Math.min((game.ggStep||0)+1,GUN_LADDER.length)+' de '+GUN_LADDER.length+': <b>'+WEAPONS[game.weapon].name+'</b> · Cada baja cambia de arma';
   else if(game.mode==='time'&&game.started&&!game.ended) ui.waveInfo.innerHTML='<b>Contrarreloj</b> · Quedan <b>'+fmtTime(Math.max(0,md.duration-game.time))+'</b> · Enemigos en pie: <b>'+aliveCount()+'</b>';
-  else if(game.waveState==='fighting') ui.waveInfo.innerHTML='Oleada <b>'+game.wave+'</b> · Quedan <b>'+aliveCount()+'</b> enemigos'+(game.mode==='extreme'?' · <b>Extremo ×2</b>':'');
+  else if(game.waveState==='fighting') ui.waveInfo.innerHTML='Oleada <b>'+game.wave+'</b> · Quedan <b>'+aliveCount()+'</b> '+(game.mode==='zombies'?'zombis':'enemigos')+(game.mode==='extreme'?' · <b>Extremo ×2</b>':'')+(game.mode==='zombies'?' · <b>Pegan cuerpo a cuerpo</b>':'');
   else if(game.waveState==='intermission') ui.waveInfo.innerHTML='Oleada <b>'+(game.wave+1)+'</b> en <b>'+Math.ceil(game.waveT)+'</b>… prepárate';
   else ui.waveInfo.textContent='Pulsa jugar para empezar';
 }
@@ -2516,6 +2763,7 @@ function die(){
 }
 function startWave(n){
   game.wave=n; game.waveState='fighting';
+  if(curMode().zombies){ startZombieWave(n); return; }
   var count=Math.min(3+n,12);
   var hpMul=1+(n-1)*0.18, speedMul=1+(n-1)*0.05;
   var used={};
@@ -2528,6 +2776,30 @@ function startWave(n){
   }
   showBanner('Oleada '+n, count+' enemigos en camino');
   pushFeed('Oleada '+n+' · '+count+' enemigos','wave');
+  sfxWave(); updateHUD();
+}
+/* Zombis (Parte 12): cada oleada trae más zombis, más rápidos y con
+   más vida. Desde la 2ª, una cuarta parte son corredores; desde la
+   3ª aparece un bruto, y luego uno más cada dos oleadas. Nacen por
+   los puntos de aparición de los bordes del mapa, como los soldados. */
+function startZombieWave(n){
+  var count=Math.min(4+n*2,22);
+  var hpMul=1+(n-1)*0.22, speedMul=1+(n-1)*0.06;
+  var brutes=n>=3?Math.min(1+Math.floor((n-3)/2),4):0;
+  var runners=n>=2?Math.round(count*0.25):0;
+  var used={};
+  for(var i=0;i<count;i++){
+    var kind='normal';
+    if(i<brutes) kind='brute';
+    else if(i<brutes+runners) kind='runner';
+    var idx=Math.floor(Math.random()*spawnPoints.length);
+    if(used[idx]) idx=(idx+5)%spawnPoints.length;
+    used[idx]=true;
+    var p=spawnPoints[idx];
+    makeZombie(p[0]+(Math.random()*3-1.5), p[1]+(Math.random()*3-1.5), kind, hpMul, speedMul);
+  }
+  showBanner('Oleada '+n, count+' zombis en camino'+(brutes?' · ¡'+brutes+' bruto'+(brutes>1?'s':'')+' entre ellos!':''));
+  pushFeed('Oleada '+n+' · '+count+' zombis','wave');
   sfxWave(); updateHUD();
 }
 function resetGame(){
@@ -2637,6 +2909,19 @@ function updateEnemies(dt){
   for(var i=enemies.length-1;i>=0;i--){ var e=enemies[i], g=e.group;
     if(e.state==='dying'){
       e.deathT+=dt;
+      if(e.zombie){
+        /* Parte 12: el zombi se desploma hacia ADELANTE, de bruces
+           (el soldado cae de espaldas), con un par de espasmos y
+           hundiéndose antes: una caída distinta a la de los soldados */
+        var zdp2=Math.min(1,e.deathT/0.30); var zease=1-Math.pow(1-zdp2,3);
+        g.rotation.x=zease*(Math.PI/2)*0.92;
+        g.rotation.z=Math.sin(zease*Math.PI)*0.14+(e.deathT<0.55?Math.sin(e.deathT*46)*0.05*(0.55-e.deathT):0);
+        g.position.x+=e.deathVX*dt*1.1*(1-zdp2); g.position.z+=e.deathVZ*dt*1.1*(1-zdp2);
+        g.position.y=-((e.deathT>1.0)?(e.deathT-1.0)*0.9:0);
+        e.bar.visible=false;
+        if(e.deathT>1.5){ scene.remove(g); enemies.splice(i,1); }
+        continue;
+      }
       var dp=Math.min(1,e.deathT/0.38); var ease=1-Math.pow(1-dp,3);
       g.rotation.x=-ease*(Math.PI/2)*0.94;
       g.rotation.z=Math.sin(ease*Math.PI)*0.08;
@@ -2652,10 +2937,78 @@ function updateEnemies(dt){
     var ratio=Math.max(0,e.hp/e.maxHp);
     e.barFg.scale.x=ratio;
     e.barFg.material.color.setHex(ratio>0.55?0x9bc53d:(ratio>0.28?0xffb02e:0xff4d3d));
-    if(e.flashT>0){ e.flashT-=dt; e.flash.material.opacity=Math.max(0,e.flash.material.opacity-dt*10); }
+    if(e.flashT>0){ e.flashT-=dt; if(e.flash) e.flash.material.opacity=Math.max(0,e.flash.material.opacity-dt*10); }
     /* destello rojo del cuerpo al recibir daño: se enciende y se apaga */
     var flK=Math.max(0,Math.min(1,e.flashT/0.09));
     for(var mi=0;mi<e.mats.length;mi++) e.mats[mi].emissive.setRGB(flK*0.65,flK*0.1,flK*0.06);
+    /* ===== ZOMBIS (Parte 12): sin armas ni ráfagas. Andan directos
+       a por el jugador vivo más cercano, tambaleándose con los brazos
+       hacia adelante y arrastrando los pies, tropiezan de vez en
+       cuando, el disparo los empuja y los hace tambalearse, y al
+       llegar pegan cuerpo a cuerpo (con sobresalto en la cámara del
+       jugador alcanzado). ===== */
+    if(e.zombie){
+      var zdx=tgt.pos.x-g.position.x, zdz=tgt.pos.z-g.position.z;
+      var zdist=Math.hypot(zdx,zdz)||0.001; zdx/=zdist; zdz/=zdist;
+      g.lookAt(tgt.pos.x,0,tgt.pos.z);
+      var reach=(e.zkind==='brute')?2.3:1.7;
+      /* tropiezo aleatorio: cada pocos segundos pierde el paso un instante */
+      e.stumbleT-=dt;
+      if(e.stumbleT<=0){ e.stumbleT=1.6+Math.random()*2.6; e.stumbleK=1; }
+      e.stumbleK=Math.max(0,e.stumbleK-dt*2.6);
+      var stum=Math.sin(Math.min(1,e.stumbleK)*Math.PI); /* 0→1→0 */
+      var zhk=0;
+      if(e.hitT>0){ e.hitT-=dt; zhk=Math.sin(Math.max(0,Math.min(1,e.hitT/0.22))*Math.PI); }
+      /* avance: directo al jugador; el empuje del último disparo
+         (stag) se suma y se va apagando */
+      var zmoving=zdist>reach;
+      var zmx=(zmoving?zdx*e.speed*(1-0.55*stum):0)+e.stagVX;
+      var zmz=(zmoving?zdz*e.speed*(1-0.55*stum):0)+e.stagVZ;
+      var znx=g.position.x+zmx*dt, znz=g.position.z+zmz*dt;
+      var zrr=collide(znx,znz); g.position.x=zrr[0]; g.position.z=zrr[1];
+      e.stagVX*=Math.pow(0.002,dt); e.stagVZ*=Math.pow(0.002,dt);
+      /* piernas: la zancada va más lenta que el avance real (×0,72),
+         así los pies se arrastran y resbalan en vez de pisar firmes */
+      g.position.y=animateSoldierLimbs(e,dt,{ speed:(zmoving?e.speed*0.72:0.25), grounded:true, flinch:zhk });
+      /* brazos hacia adelante, balanceándose desacompasados; al
+         recibir un disparo se le levantan de golpe (zhk) y al atacar
+         se lanza con ellos (lunge) */
+      e.wobP+=dt*(2.1+e.speed*0.8);
+      if(e.lungeT>0) e.lungeT-=dt;
+      var lungeK=e.lungeT>0?Math.sin((e.lungeT/0.28)*Math.PI)*0.38:0;
+      var grabK=zdist<reach+1.4?1:0.8;
+      e.armL.rotation.set(-1.52*grabK-lungeK+zhk*0.75+Math.sin(e.wobP)*0.11, 0.16, 0.28+Math.sin(e.wobP*0.7)*0.07);
+      e.armR.rotation.set(-1.46*grabK-lungeK+zhk*0.75+Math.cos(e.wobP)*0.11, -0.16, -0.28-Math.cos(e.wobP*0.6)*0.07);
+      if(e.foreL) e.foreL.rotation.x=-0.14+Math.sin(e.wobP)*0.09-zhk*0.3;
+      if(e.foreR) e.foreR.rotation.x=-0.14+Math.cos(e.wobP)*0.09-zhk*0.3;
+      /* tambaleo: el tronco se balancea de lado a lado, encorvado
+         hacia adelante, y el tropiezo lo echa más hacia abajo */
+      if(e.spine){
+        e.spine.rotation.z+=Math.sin(e.wobP*0.5)*0.10;
+        e.spine.rotation.x+=0.13+stum*0.22+zhk*0.10;
+      }
+      if(e.headG){ e.headG.rotation.z+=0.17+Math.sin(e.wobP*0.35)*0.08; e.headG.rotation.x+=0.14; } /* cabeza colgando, ladeada */
+      e.spawnT+=dt;
+      var zSpE=Math.min(1,e.spawnT/0.35); zSpE=1-Math.pow(1-zSpE,3);
+      var zBase=(e.zkind==='brute')?1.3:1;
+      var zSc=(0.82+0.18*zSpE)*zBase;
+      g.scale.set(zSc, zSc*(1-zhk*0.05), zSc);
+      if(e.anim&&zmoving){
+        var sgnZ=Math.sin(e.anim.phase)>=0?1:-1;
+        if(sgnZ!==e.stepSign){ e.stepSign=sgnZ; spawnDust(g.position.x,g.position.z); }
+      }
+      g.rotation.x=(zmoving?0.05:0)+stum*0.16-zhk*0.13;
+      g.rotation.z=Math.sin(e.wobP*0.5)*0.05;
+      /* ataque cuerpo a cuerpo: zarpazo con su pausa entre golpes */
+      e.meleeT-=dt;
+      if(zdist<=reach&&e.meleeT<=0&&!tgt.dead){
+        e.meleeT=0.95; e.lungeT=0.28;
+        var zdmg=(e.zkind==='brute'?22:((e.zkind==='runner')?9:13))+game.wave*0.5;
+        if(tgt.isP2){ meleeFlinch2=1; meleeDir2=Math.random()<0.5?-1:1; hurtPlayer2(zdmg); }
+        else { meleeFlinch1=1; meleeDir1=Math.random()<0.5?-1:1; hurtPlayer(zdmg); }
+      }
+      continue;
+    }
     /* movimiento: acercarse al objetivo, mantener distancia y ametrallar de lado */
     var dx=tgt.pos.x-g.position.x, dz=tgt.pos.z-g.position.z;
     var dist=Math.hypot(dx,dz)||0.001; dx/=dist; dz/=dist;
@@ -2918,6 +3271,21 @@ for(var md2=0;md2<modeBtns.length;md2++){
       selectedPlayers=2;
       for(var pj=0;pj<playersBtns.length;pj++) playersBtns[pj].classList.toggle('active', playersBtns[pj].getAttribute('data-players')==='2');
     }
+    /* Parte 12: cada modo enseña SUS mapas. Zombis, solo el Cementerio
+       y la Ciudad en ruinas; los demás modos, los 5 de siempre. Si el
+       mapa elegido no vale para el modo nuevo, se salta a su primero. */
+    var zMode=(selectedMode==='zombies');
+    var mapOk=false;
+    for(var mj=0;mj<mapBtns.length;mj++){
+      var isZ=mapBtns[mj].getAttribute('data-zmap')==='1';
+      mapBtns[mj].style.display=(isZ===zMode)?'':'none';
+      if(isZ===zMode&&mapBtns[mj].getAttribute('data-map')===selectedMap) mapOk=true;
+    }
+    var noteEl=document.getElementById('mapNote'); if(noteEl) noteEl.style.display=zMode?'':'none';
+    if(!mapOk){
+      selectedMap=zMode?'cemetery':'range';
+      for(var mk2=0;mk2<mapBtns.length;mk2++) mapBtns[mk2].classList.toggle('active', mapBtns[mk2].getAttribute('data-map')===selectedMap);
+    }
     var names=MAP_NAMES;
     playBtn.textContent='▶ Jugar · '+names[selectedMap]+' · '+MODES[selectedMode].name+' (partida nueva)';
     refreshHomeSummary();
@@ -3132,6 +3500,12 @@ function animate(){
         camera2.position.y+=Math.sin(game2.bobT*2)*0.028;
         camera2.rotation.order='YXZ';
         camera2.rotation.y=player2.yaw; camera2.rotation.x=player2.pitch; camera2.rotation.z=game2.dead?-0.5:0;
+        /* Sobresalto cuerpo a cuerpo del J2 (Parte 12): el mismo tirón de cámara que el del J1 */
+        if(meleeFlinch2>0){
+          meleeFlinch2=Math.max(0,meleeFlinch2-dt*2.6);
+          var mf2=Math.sin(Math.min(1,meleeFlinch2)*Math.PI);
+          camera2.rotation.x-=mf2*0.085; camera2.rotation.z+=mf2*0.055*meleeDir2; camera2.position.y-=mf2*0.05;
+        }
         var fov2=game2.ads?curWeapon2().zoomFov:72;
         if(Math.abs(camera2.fov-fov2)>0.1){ camera2.fov+=(fov2-camera2.fov)*Math.min(1,dt*14); camera2.updateProjectionMatrix(); }
         var bobX2=Math.sin(game2.bobT)*0.014*(game2.ads?0.25:1), bobY2v=-Math.abs(Math.sin(game2.bobT))*0.011*(game2.ads?0.2:1);
@@ -3211,6 +3585,14 @@ function animate(){
     var leanT=(game.playing&&!game.dead&&typeof strafe!=='undefined')?-strafe*0.013:0;
     game.lean+=(leanT-game.lean)*Math.min(1,dt*8);
     camera.rotation.z=(splitMode&&game.dead)?-0.5:game.lean;
+    /* Sobresalto cuerpo a cuerpo (Parte 12): un zombi te alcanza y la
+       vista pega un tirón: cabecea hacia atrás, se ladea y baja un
+       poco, y se recupera en unos 0,4 s */
+    if(meleeFlinch1>0){
+      meleeFlinch1=Math.max(0,meleeFlinch1-dt*2.6);
+      var mf1=Math.sin(Math.min(1,meleeFlinch1)*Math.PI);
+      camera.rotation.x-=mf1*0.085; camera.rotation.z+=mf1*0.055*meleeDir1; camera.position.y-=mf1*0.05;
+    }
     fovTarget=game.ads?curWeapon().zoomFov:72+(game.sprintK||0)*5; /* Parte 10: al esprintar la vista se abre un poco */
     if(Math.abs(camera.fov-fovTarget)>0.1){ camera.fov+=(fovTarget-camera.fov)*Math.min(1,dt*14); camera.updateProjectionMatrix(); }
     game.recoil=Math.max(0,game.recoil-dt*6.2);
