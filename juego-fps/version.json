@@ -1,1 +1,1 @@
-{"app_version":"1.3.2","game":"Juego FPS - Parte 1","game_file":"index.html","notes":"Reparacion: fuga de memoria de video que cerraba el juego en momentos aleatorios, y boton de Zombis movido a la 2a posicion para que se vea sin desplazar.","space_version":21,"updated":"2026-12-08"}
+{"app_version":"1.3.3","game":"Juego FPS - Parte 1","game_file":"index.html","notes":"Parte 13: sonidos reales de armas (vinish.dev, CC BY 4.0) para las 18 armas, recargas, y sonidos de zombi en el modo Zombis.","space_version":22,"updated":"2026-12-08"}
