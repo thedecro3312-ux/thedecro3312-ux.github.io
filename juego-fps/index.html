@@ -4,8 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:," />
-<title>Juego FPS - Parte 14 · Tienda en Zombis, 4 mapas y zombis que llegan a por ti</title>
+<title>Juego FPS - Parte 15 · Caja misteriosa, un hospital de verdad y 20 armas</title>
 <style>
   :root{
     --accent:#ff9f1c;
@@ -416,12 +419,9 @@
     #overlay::before,#playBtn,#playBtn::after,#card,#menuNav .navBtn,.menuScreen.active,.menuScreen.active>*,#healthBar.low,#ammoBig.low,#ammoBig2.low,.feedItem,#rankLetter{ animation:none !important; }
   }
 
-  /* ================= PARTE 14 · TIENDA DEL MODO ZOMBIS =================
-     Puntos 🪙 que sueltan los zombis al caer y tienda en plena partida:
-     en 1 jugador abrirla PAUSA el mundo (nadie te muerde mientras
-     compras); en pantalla dividida no pausa, pero es rápida: cada
-     jugador abre la suya (J1 con B, J2 con el botón B del mando) y
-     compra con sus propios puntos sin frenar al otro. */
+  /* ================= PUNTOS 🪙 DEL MODO ZOMBIS =================
+     Los zombis sueltan 🪙 al caer y con ellos se paga la caja
+     misteriosa de la Parte 15: 🪙 950 por sorteo, junto a la caja. */
   #zPts,#zPts2{ position:absolute; padding:8px 14px; font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; color:#ffd94d; display:none; }
   body.zmode #zPts,body.zmode #zPts2{ display:block; }
   #zPts{ left:18px; bottom:150px; }
@@ -432,30 +432,71 @@
   #zPts2{ left:18px; bottom:84px; }
   body.is-touch #zPts{ bottom:auto; top:118px; left:10px; }
   @media (max-width:640px){ #zPts{ font-size:13px; padding:6px 10px; } #zPts small{ display:none; } }
-  #btnShop{ left:28px; bottom:238px; width:66px; height:66px; font-size:10px; display:none; border-color:rgba(255,217,77,.8); background:rgba(120,90,10,.35); }
-  body.zmode #btnShop{ display:flex; }
-  .shopPanel{ position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:min(600px,94vw); max-height:88dvh; overflow-y:auto; z-index:9; display:none; pointer-events:auto; padding:14px 16px 12px; background:linear-gradient(180deg,rgba(26,30,20,.96),rgba(12,14,10,.96)); border:1px solid rgba(255,217,77,.55); border-top:3px solid #ffd94d; border-radius:12px; box-shadow:0 24px 60px rgba(0,0,0,.65); color:#f2efe6; }
-  .shopPanel.open{ display:block; }
-  body.split #shop1{ top:25%; max-height:46dvh; }
-  #shop2{ display:none; } body.split #shop2.open{ display:block; } #shop2{ top:75%; max-height:46dvh; }
-  .shopHead{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
-  .shopHead b{ font-size:17px; text-transform:uppercase; letter-spacing:.06em; }
-  .shopHead b em{ font-style:normal; color:#ffd94d; }
-  .shopPts{ font-size:19px; font-weight:900; color:#ffd94d; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .shopGrid{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }
-  @media (max-width:520px){ .shopGrid{ grid-template-columns:1fr; } .shopPanel{ max-height:70dvh; } }
-  .shopItem{ background:rgba(255,255,255,.05); border:1px solid var(--hud-line); color:#e8e3d5; padding:9px 11px 8px; cursor:pointer; text-align:left; font-family:inherit; border-radius:10px; width:100%; }
-  .shopItem .siTop{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
-  .shopItem b{ font-size:13.5px; text-transform:uppercase; letter-spacing:.03em; line-height:1.15; }
-  .shopItem .price{ font-size:13px; font-weight:900; color:#ffd94d; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .shopItem span{ display:block; font-size:11.5px; color:#bdb8a6; line-height:1.4; margin-top:3px; }
-  .shopItem .key{ font-size:9px; letter-spacing:.14em; color:#9d9887; text-transform:uppercase; }
-  .shopItem.sel{ border-color:#ffd94d; background:rgba(255,217,77,.13); box-shadow:0 0 0 1px #ffd94d; }
-  .shopItem.cant{ opacity:.55; cursor:not-allowed; }
-  .shopItem .why{ color:#ff8a7a; font-weight:800; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
-  .shopHint{ margin:10px 0 0; font-size:11.5px; color:#9d9887; line-height:1.5; }
-  .shopHint b{ color:#e8e3d5; }
-  .hintSplit{ display:none; } body.split .hintSplit{ display:inline; } body.split .hintSolo{ display:none; }
+  /* ================= PARTE 15 · CAJA MISTERIOSA =================
+     Sin paneles: la caja es un lugar del mapa. En pantalla solo hay un
+     aviso cuando estás junto a ella («Pulsa E…»), el botón táctil en
+     móvil y el aviso central con el arma que va saliendo en el sorteo. */
+  #btnBox{ left:28px; bottom:238px; width:66px; height:66px; font-size:10px; display:none; border-color:rgba(255,217,77,.85); background:rgba(120,90,10,.4); }
+  #btnBox.show{ display:flex; }
+  #boxPrompt,#boxPrompt2{ position:absolute; left:50%; transform:translateX(-50%); padding:10px 18px; font-size:15px; font-weight:700; color:#f2efe6; display:none; text-align:center; white-space:nowrap; border-color:rgba(255,217,77,.55); z-index:7; }
+  #boxPrompt{ bottom:118px; }
+  body.split #boxPrompt{ bottom:auto; top:calc(50% - 118px); }
+  #boxPrompt2{ top:calc(50% + 118px); }
+  body.is-touch #boxPrompt{ bottom:auto; top:172px; }
+  #boxPrompt.show,#boxPrompt2.show{ display:block; animation:boxPromptIn .22s ease-out; }
+  #boxPrompt b,#boxPrompt2 b{ color:#ffd94d; }
+  #boxPrompt .kbd,#boxPrompt2 .kbd{ display:inline-block; background:#f2efe6; color:#171204; border-radius:6px; padding:1px 9px 2px; font-weight:900; box-shadow:0 2px 0 rgba(0,0,0,.45); margin:0 2px; }
+  @keyframes boxPromptIn{ from{ opacity:0; transform:translateX(-50%) translateY(6px); } to{ opacity:1; transform:translateX(-50%); } }
+  #boxToast,#boxToast2{ position:absolute; left:50%; transform:translate(-50%,-50%); padding:12px 26px; font-size:clamp(20px,4vw,30px); font-weight:900; letter-spacing:.03em; color:#ffd94d; display:none; text-align:center; white-space:nowrap; border-color:rgba(255,217,77,.6); z-index:7; }
+  #boxToast{ top:36%; }
+  body.split #boxToast{ top:18%; }
+  #boxToast2{ top:68%; }
+  #boxToast.show,#boxToast2.show{ display:block; animation:boxToastIn .25s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes boxToastIn{ from{ opacity:0; transform:translate(-50%,-50%) scale(.85); } to{ opacity:1; transform:translate(-50%,-50%) scale(1); } }
+  @media (max-width:640px){ #boxPrompt,#boxPrompt2{ font-size:13px; padding:8px 12px; white-space:normal; max-width:88vw; } }
+
+  /* ================= PARTE 15 · INTERFAZ RENOVADA =================
+     Misma estructura de siempre, más limpia y legible: tipografía de
+     titulares con carácter (Rajdhani, con la de siempre de reserva),
+     placas con más aire y bordes coherentes, jerarquía clara en el
+     HUD (salud y munición grandes, puntos y oleada ordenados) y
+     controles con foco visible. Sin cambiar cómo se juega a nada. */
+  :root{ --font-disp:"Rajdhani","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; }
+  #card h1,.screenHead h2,.navBtn b,.modeBtn b,.mapBtn b,.playersBtn b,.homeCard b,.arsCard b,
+  #topbar .val,#ammoBig,#ammoBig2,#scoreBox2 .val,#streakBox .val,.wslot .wn,#playBtn,.loadSlot strong,
+  #boxToast,#boxToast2,#waveBanner,#rankLetter,.homeSummary strong{ font-family:var(--font-disp); }
+  #card h1{ letter-spacing:.045em; }
+  .screenHead h2{ letter-spacing:.07em; }
+  #card{ padding:24px 24px 18px; }
+  #card .sub{ line-height:1.6; font-size:14.5px; }
+  .plate{ background:linear-gradient(180deg,rgba(27,31,21,.88),rgba(10,12,8,.78)); border-color:rgba(232,227,213,.22); backdrop-filter:blur(6px); border-radius:12px; }
+  #topbar{ padding:4px 6px; gap:2px; }
+  #topbar .cell{ padding:7px 18px 6px; min-width:86px; }
+  #topbar .lbl{ font-size:10.5px; color:#d5cfba; }
+  #topbar .val{ font-size:25px; letter-spacing:.02em; }
+  #waveInfo{ font-size:12.5px; padding:7px 16px; }
+  #healthBox,#healthBox2{ padding:11px 15px 12px; }
+  #healthBarWrap,#healthBarWrap2{ height:12px; }
+  #healthBar{ background:linear-gradient(90deg,#7fb22e,#a5d64a); }
+  #healthBar.mid{ background:linear-gradient(90deg,#e09a1f,#ffb02e); }
+  #healthBar.low{ background:linear-gradient(90deg,#d63a2c,#ff4d3d); }
+  #ammoBox,#ammoBox2{ padding:12px 18px 10px; }
+  #ammoBig,#ammoBig2{ font-size:52px; letter-spacing:.01em; }
+  #zPts,#zPts2{ border-color:rgba(255,217,77,.5); background:linear-gradient(180deg,rgba(64,50,10,.85),rgba(26,20,6,.82)); }
+  .wslot{ padding:8px 12px 7px; }
+  .wslot .wn{ font-size:13.5px; letter-spacing:.03em; }
+  .navBtn{ padding:11px 4px 9px; }
+  .navBtn b{ font-size:12.5px; letter-spacing:.1em; }
+  .modeBtn,.mapBtn,.playersBtn,.homeCard,.arsCard{ padding:12px 12px 10px; }
+  .modeBtn b,.mapBtn b,.playersBtn b{ font-size:14.5px; letter-spacing:.05em; }
+  .modeBtn span,.mapBtn span,.playersBtn span,.homeCard span{ font-size:12px; line-height:1.5; }
+  .arsCard .desc{ font-size:11.5px; line-height:1.5; }
+  .controls div,.scoreTable div,.statGrid div{ padding:5px 0; }
+  button:focus-visible,.wslot:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  @media (max-width:640px){ #card{ padding:18px 16px 14px; } #topbar .cell{ min-width:0; padding:6px 10px 5px; } #ammoBig,#ammoBig2{ font-size:38px; } }
+  @media (prefers-reduced-motion: reduce){
+    #boxPrompt.show,#boxPrompt2.show,#boxToast.show,#boxToast2.show{ animation:none !important; }
+  }
 
 </style>
 </head>
@@ -463,7 +504,7 @@
 <div id="game"></div>
 
 <div id="hud">
-  <div id="partTag" class="plate">FPS · <b>Parte 14</b> — Tienda en el modo Zombis, 4 mapas de zombis y muertos que ya no se atascan</div>
+  <div id="partTag" class="plate">FPS · <b>Parte 15</b> — Caja misteriosa en Zombis, el hospital rehecho por dentro y 20 armas</div>
   <div id="p1Tag" class="plate pTag">J1 · Teclado + ratón</div>
   <div id="p2Tag" class="plate pTag">J2 · Mando</div>
   <div id="deadMsg1" class="plate">J1 caído · Reaparece en <span id="deadT1">5</span>s</div>
@@ -478,13 +519,15 @@
   <div id="waveInfo" class="plate">Pulsa jugar para empezar</div>
   <div id="feed" aria-hidden="true"></div>
   <div id="padWarn" class="plate">🎮 <b>J2 sin mando:</b> conecta un mando y pulsa cualquier botón suyo para que el Jugador 2 pueda moverse y disparar. Mientras tanto, J1 puede seguir jugando.</div>
-  <div id="hint" class="plate">J1: WASD moverse · Ratón mirar<br>Click disparar · Botón der. apuntar<br>1 · 2 armas grandes · 3 pistola<br>Q / rueda cambiar · R recargar<br>En Zombis: <b style="color:#ffd94d">B abre la tienda</b> 🪙</div>
+  <div id="hint" class="plate">J1: WASD moverse · Ratón mirar<br>Click disparar · Botón der. apuntar<br>1 · 2 armas grandes · 3 pistola<br>Q / rueda cambiar · R recargar<br>En Zombis: <b style="color:#ffd94d">E junto a la caja misteriosa</b> 🎁</div>
   <div id="healthBox" class="plate">
     <div class="lbl"><span>Salud</span><b id="uiHp">100</b></div>
     <div id="healthBarWrap"><div id="healthBar"></div></div>
   </div>
   <div id="streakBox" class="plate"><div class="lbl">Mejor racha · Cabeza</div><div class="val" id="uiStreak">0 <em>seguidos</em></div></div>
-  <div id="zPts" class="plate">🪙 <b id="uiZPts">0</b><small>Puntos de tienda · B abre la tienda</small></div>
+  <div id="zPts" class="plate">🪙 <b id="uiZPts">0</b><small>Puntos · La caja misteriosa está en el mapa</small></div>
+  <div id="boxPrompt" class="plate"></div>
+  <div id="boxToast" class="plate"></div>
   <div id="ammoBox" class="plate">
     <div class="mode" id="weaponMode">Automático · Fusil</div>
     <div><span id="ammoBig">30</span> <span id="ammoRes">/ 120</span></div>
@@ -515,7 +558,9 @@
     <div id="healthBarWrap2"><div id="healthBar2"></div></div>
   </div>
   <div id="scoreBox2" class="plate"><div class="lbl">Puntos J2 · Bajas</div><div class="val" id="uiScore2">0 <em>· 0</em></div></div>
-  <div id="zPts2" class="plate">🪙 <b id="uiZPts2">0</b><small>Tienda J2 · botón B del mando</small></div>
+  <div id="zPts2" class="plate">🪙 <b id="uiZPts2">0</b><small>Puntos J2 · La caja se usa con el botón B junto a ella</small></div>
+  <div id="boxPrompt2" class="plate"></div>
+  <div id="boxToast2" class="plate"></div>
   <div id="ammoBox2" class="plate">
     <div class="mode" id="weaponMode2">Automático · Fusil</div>
     <div><span id="ammoBig2">30</span> <span id="ammoRes2">/ 120</span></div>
@@ -536,14 +581,14 @@
   <div class="tbtn" id="btnJump">Salto</div>
   <div class="tbtn" id="btnReload">Recarga</div>
   <div class="tbtn" id="btnWeapon">Arma</div>
-  <div class="tbtn" id="btnShop">🛒 Tienda</div>
+  <div class="tbtn" id="btnBox">🎁 Caja</div>
 </div>
 
 <div id="overlay">
   <div id="card">
     <p class="menuLabel" id="menuLabel">Menú principal</p>
     <h1>Operación <em>Arsenal</em></h1>
-    <p class="sub" style="margin-bottom:0">Cada cosa tiene su propia ventana: entra en <b style="color:#fff">Partida</b> para el modo, el mapa y los jugadores, en <b style="color:var(--accent)">Arsenal</b> para tus armas, en <b style="color:#fff">Puntuación</b> para los puntos y en <b style="color:#fff">Controles</b> para las teclas y el mando. Novedad: <b style="color:#57b6ff">Duelo 1vs1</b> en pantalla dividida (J1 contra J2, sin enemigos), modos <b style="color:#fff">Juego de armas</b>, <b style="color:#fff">Solo sniper</b> y <b style="color:#fff">Una sola bala</b>, 2 mapas nuevos de duelo y <b style="color:var(--accent)">18 armas y 5 mapas</b> en total. El botón <b style="color:var(--accent)">Jugar</b> queda siempre abajo. <b style="color:var(--accent)">Parte 11:</b> 5 armas nuevas — <b style="color:#fff">Carabina</b>, <b style="color:#fff">Fusil bullpup</b>, <b style="color:#fff">Escopeta de palanca</b>, <b style="color:#fff">Pistola pesada</b> y <b style="color:#fff">Recortada</b> — y <b style="color:#57b6ff">arsenal propio para el Jugador 2</b>: en la ventana Arsenal cada jugador elige sus 2 grandes y su pistola. <b style="color:#9bc53d">Parte 12:</b> modo <b style="color:#fff">Zombis</b> nuevo, estilo Call of Duty: oleadas de muertos vivientes que pegan cuerpo a cuerpo, con corredores y brutos, también a pantalla dividida, y con <b style="color:#fff">2 mapas solo suyos</b>: el Cementerio de noche con niebla y la Ciudad en ruinas. <b style="color:#ffd94d">Parte 14:</b> <b style="color:#fff">tienda de armas</b> dentro de las partidas de Zombis — cada baja da puntos 🪙 y con la tecla <b style="color:#fff">B</b> compras munición, vida, chaleco y armas nuevas sin salir de la partida —, <b style="color:#fff">2 mapas más de Zombis</b> (el Hospital abandonado y la Base militar: ya son 4), un <b style="color:#fff">sonido de impacto</b> nuevo con mucha más pegada y zombis que <b style="color:#fff">miran hacia donde van y rodean los obstáculos</b> en vez de quedarse pegados a los muros.</p>
+    <p class="sub" style="margin-bottom:0">Cada cosa tiene su propia ventana: entra en <b style="color:#fff">Partida</b> para el modo, el mapa y los jugadores, en <b style="color:var(--accent)">Arsenal</b> para tus armas, en <b style="color:#fff">Puntuación</b> para los puntos y en <b style="color:#fff">Controles</b> para las teclas y el mando. Novedad: <b style="color:#57b6ff">Duelo 1vs1</b> en pantalla dividida (J1 contra J2, sin enemigos), modos <b style="color:#fff">Juego de armas</b>, <b style="color:#fff">Solo sniper</b> y <b style="color:#fff">Una sola bala</b>, 2 mapas nuevos de duelo y <b style="color:var(--accent)">20 armas y 5 mapas</b> en total. El botón <b style="color:var(--accent)">Jugar</b> queda siempre abajo. <b style="color:var(--accent)">Parte 11:</b> 5 armas nuevas — <b style="color:#fff">Carabina</b>, <b style="color:#fff">Fusil bullpup</b>, <b style="color:#fff">Escopeta de palanca</b>, <b style="color:#fff">Pistola pesada</b> y <b style="color:#fff">Recortada</b> — y <b style="color:#57b6ff">arsenal propio para el Jugador 2</b>: en la ventana Arsenal cada jugador elige sus 2 grandes y su pistola. <b style="color:#9bc53d">Parte 12:</b> modo <b style="color:#fff">Zombis</b> nuevo, estilo Call of Duty: oleadas de muertos vivientes que pegan cuerpo a cuerpo, con corredores y brutos, también a pantalla dividida, y con <b style="color:#fff">2 mapas solo suyos</b>: el Cementerio de noche con niebla y la Ciudad en ruinas. <b style="color:#ffd94d">Parte 15:</b> la tienda desaparece y en su lugar hay una <b style="color:#fff">caja misteriosa</b> 🎁 en un lugar fijo de cada mapa de Zombis, con su letrero y su haz de luz: pagas 🪙 950 junto a ella (tecla <b style="color:#fff">E</b>) y te toca un <b style="color:#fff">arma aleatoria</b> del arsenal, siempre con el límite de 2 grandes y 1 pistola. El <b style="color:#fff">Hospital abandonado</b> es ahora un hospital de verdad por dentro — recepción, sala de espera, habitaciones con camas, quirófano y farmacia — con las ambulancias fuera, en urgencias. Y el arsenal crece a <b style="color:#fff">20 armas</b> con el <b style="color:#fff">Francotirador pesado</b> y la <b style="color:#fff">Pistola ametralladora</b>, con una interfaz más limpia y legible.
 
     <nav class="menuNav" id="menuNav" aria-label="Ventanas del menú">
       <button type="button" class="navBtn active" data-screen="home"><span>⌂</span><b>Inicio</b></button>
@@ -570,7 +615,7 @@
       </div>
       <div class="homeGrid">
         <button type="button" class="homeCard" data-go="play"><span class="hcIcon">🎯</span><b>Ventana de <em>Partida</em></b><span>Elige el modo (Oleadas, Contrarreloj, Extremo, Juego de armas, Solo sniper, Una sola bala, Duelo 1vs1 o Zombis), el mapa (los 5 de siempre, o los 4 de Zombis — Cementerio, Ciudad en ruinas, Hospital y Base militar — si eliges Zombis) y los jugadores.</span></button>
-        <button type="button" class="homeCard" data-go="arsenal"><span class="hcIcon">🔫</span><b>Ventana de <em>Arsenal</em></b><span>Elige tus armas: 2 grandes y 1 pistola de las 18 que hay. Y el Jugador 2 elige las suyas en la misma ventana.</span></button>
+        <button type="button" class="homeCard" data-go="arsenal"><span class="hcIcon">🔫</span><b>Ventana de <em>Arsenal</em></b><span>Elige tus armas: 2 grandes y 1 pistola de las 20 que hay. Y el Jugador 2 elige las suyas en la misma ventana.</span></button>
         <button type="button" class="homeCard" data-go="scores"><span class="hcIcon">🏆</span><b>Ventana de <em>Puntuación</em></b><span>Cuánto vale cada baja, cada diana, las rachas, los bonus y los rangos de D a S.</span></button>
         <button type="button" class="homeCard" data-go="controls"><span class="hcIcon">🎮</span><b>Ventana de <em>Controles</em></b><span>Todas las teclas y botones: moverte, apuntar, disparar, recargar y cambiar de arma.</span></button>
       </div>
@@ -584,10 +629,10 @@
       <div class="modePick" id="modePick">
         <button type="button" class="modeBtn active" data-mode="waves"><b>🌊 Oleadas</b><span>El clásico: oleadas cada vez más duras hasta que caigas. Sin límite de tiempo.</span></button>
         <!-- Zombis va segundo, no el último: al final de la rejilla quedaba bajo el pliegue de la tarjeta y tras la barra fija de Jugar, y Decro no lo veía en la ventana Partida. -->
-        <button type="button" class="modeBtn" data-mode="zombies"><b>🧟 Zombis</b><span>Estilo Call of Duty: oleadas de zombis que vienen andando a por ti y pegan cuerpo a cuerpo, sin disparar. Cada oleada trae más, más rápidos y con más vida, con corredores veloces y brutos enormes que aguantan lo que sea. Al cerrar cada oleada, pausa y bonus como en Oleadas. Cada baja suelta puntos 🪙 para la <b style="color:#ffd94d">tienda</b> (tecla B): munición, botiquines, chaleco y armas nuevas en plena partida. Tiene 4 mapas propios: el Cementerio, la Ciudad en ruinas, el Hospital abandonado y la Base militar.</span></button>
+        <button type="button" class="modeBtn" data-mode="zombies"><b>🧟 Zombis</b><span>Estilo Call of Duty: oleadas de zombis que vienen andando a por ti y pegan cuerpo a cuerpo, sin disparar. Cada oleada trae más, más rápidos y con más vida, con corredores veloces y brutos enormes que aguantan lo que sea. Al cerrar cada oleada, pausa y bonus como en Oleadas. Cada baja suelta puntos 🪙 para la <b style="color:#ffd94d">caja misteriosa</b> 🎁: está en un lugar fijo de cada mapa, con su letrero y su haz de luz; acércate y pulsa <b style="color:#fff">E</b> para pagar 🪙 950 y que te toque un arma aleatoria del arsenal. Tiene 4 mapas propios: el Cementerio, la Ciudad en ruinas, el Hospital abandonado y la Base militar.</span></button>
         <button type="button" class="modeBtn" data-mode="time"><b>⏱ Contrarreloj</b><span>90 segundos y enemigos sin parar. Al acabar el tiempo, se cierra tu puntuación.</span></button>
         <button type="button" class="modeBtn" data-mode="extreme"><b>💀 Extremo</b><span>Oleadas con 60 de salud, sin regeneración y más daño enemigo. Puntos ×2.</span></button>
-        <button type="button" class="modeBtn" data-mode="gungame"><b>🔫 Juego de armas</b><span>Cada baja te cambia el arma: pasa por las 18, de la Pistola P9 a la Ballesta. Quien complete la lista con la última baja, gana.</span></button>
+        <button type="button" class="modeBtn" data-mode="gungame"><b>🔫 Juego de armas</b><span>Cada baja te cambia el arma: pasa por las 20, de la Pistola P9 a la Ballesta. Quien complete la lista con la última baja, gana.</span></button>
         <button type="button" class="modeBtn" data-mode="sniper"><b>🎯 Solo sniper</b><span>Solo el Francotirador, con munición infinita y sin poder cambiar de arma. Oleadas de puntería pura.</span></button>
         <button type="button" class="modeBtn" data-mode="onebullet"><b>💥 Una sola bala</b><span>Tu primera arma del arsenal y 1 sola bala: cada baja te da otra. Si fallas, pulsa R y busca una bala (2 s) quedándote vendido.</span></button>
         <button type="button" class="modeBtn" data-mode="duel"><b>⚔️ Duelo 1vs1</b><span>J1 contra J2 en pantalla dividida, sin enemigos: os disparáis el uno al otro. Gana quien llegue a 10 bajas. Activa solo los 2 jugadores.</span></button>
@@ -607,7 +652,7 @@
         <button type="button" class="mapBtn" data-map="rooftop"><b>Azotea</b><span>Tejado cerrado con caseta, máquinas de aire y claraboyas. Duelos rápidos a corta y media distancia.</span></button>
         <button type="button" class="mapBtn" data-map="cemetery" data-zmap="1" style="display:none"><b>🪦 Cementerio</b><span>Solo Zombis: de noche, con niebla espesa, filas de tumbas, mausoleos y una capilla donde atrincherarte. Los zombis entran por las verjas de los bordes.</span></button>
         <button type="button" class="mapBtn" data-map="city" data-zmap="1" style="display:none"><b>🏚️ Ciudad en ruinas</b><span>Solo Zombis: calles con coches abandonados, edificios derruidos y escombros. Atrinchérate en la plaza central; ellos llegan por todas las calles.</span></button>
-        <button type="button" class="mapBtn" data-map="hospital" data-zmap="1" style="display:none"><b>🏥 Hospital abandonado</b><span>Solo Zombis: urgencias a oscuras, camas y salas entre las que se cuelan. El mostrador de recepción y el quirófano son tus trincheras; ellos entran por las puertas de los dos extremos.</span></button>
+        <button type="button" class="mapBtn" data-map="hospital" data-zmap="1" style="display:none"><b>🏥 Hospital abandonado</b><span>Solo Zombis: un hospital de verdad por dentro — urgencias con las ambulancias fuera, recepción, sala de espera, habitaciones con camas, quirófano y farmacia. Defiende la recepción y que no te encierren en un pasillo.</span></button>
         <button type="button" class="mapBtn" data-map="base" data-zmap="1" style="display:none"><b>🪖 Base militar</b><span>Solo Zombis: barracones, torre de vigilancia, camiones y líneas de sacos bajo la luz del atardecer. Defiende la plaza de armas central; llegan por las dos puertas de la empalizada.</span></button>
       </div>
       <p class="arsNote" id="mapNote" style="display:none">El modo <b>Zombis</b> se juega en <b>sus 4 mapas propios</b>: el Cementerio, la Ciudad en ruinas, el Hospital abandonado y la Base militar. Los demás modos siguen con sus 5 mapas de siempre.</p>
@@ -635,7 +680,7 @@
         <p class="secLbl" style="margin:0">Equipamiento del <span style="color:#57b6ff">Jugador 2</span> · mando</p>
         <div class="loadoutPills"><span class="pill" id="pillPrimary2">Grandes <b>2 / 2</b></span><span class="pill" id="pillPistol2">Pistola <b>1 / 1</b></span></div>
       </div>
-      <p class="arsNote">El Jugador 2 ya no copia tu arsenal: elige <b>el suyo propio</b> para la pantalla dividida y el Duelo 1vs1. También 2 grandes y 1 pistola, pero las que él quiera de las 18. Cambia de arma en partida con <b>Y / △ o RB</b> del mando.</p>
+      <p class="arsNote">El Jugador 2 ya no copia tu arsenal: elige <b>el suyo propio</b> para la pantalla dividida y el Duelo 1vs1. También 2 grandes y 1 pistola, pero las que él quiera de las 20. Cambia de arma en partida con <b>Y / △ o RB</b> del mando.</p>
       <div id="loadoutBar2">
         <div class="loadSlot"><small>J2 · Grande I</small><strong id="loadSlot21">Fusil</strong></div>
         <div class="loadSlot"><small>J2 · Grande II</small><strong id="loadSlot22">Subfusil</strong></div>
@@ -660,11 +705,11 @@
         <div><span>Precisión final ≥ 50%</span><b>+500</b></div>
         <div><span>Precisión final ≥ 70%</span><b>+1.000</b></div>
         <div><span>Modo Extremo</span><b>Todo ×2</b></div>
-        <div><span>Juego de armas</span><b>18 armas seguidas</b></div>
+        <div><span>Juego de armas</span><b>20 armas seguidas</b></div>
         <div><span>Duelo 1vs1</span><b>Gana con 10 bajas</b></div>
         <div><span>Una sola bala</span><b>Cada baja = +1 bala</b></div>
         <div><span>Zombis</span><b>+100 cuerpo · +150 cabeza · bonus por oleada</b></div>
-        <div><span>Tienda de Zombis 🪙</span><b>100 normal · 130 corredor · 400 bruto</b></div>
+        <div><span>Puntos 🪙 en Zombis</span><b>100 normal · 130 corredor · 400 bruto</b></div>
         <div><span>Rangos</span><b>D · C · B · A · S</b></div>
       </div>
       <p class="arsNote">La <b>racha de bajas</b> sube tu multiplicador si encadenas bajas en menos de 4 segundos entre una y otra. Al final de la partida verás tu <b>rango y todas tus estadísticas</b> en la ventana de Inicio.</p>
@@ -693,8 +738,8 @@
         <div><span>Duelo 1vs1</span><b>J1 contra J2 · gana con 10 bajas</b></div>
         <div><span>Una sola bala</span><b>Si fallas, R busca una bala (2 s)</b></div>
         <div><span>Juego de armas</span><b>Cada baja cambia tu arma sola</b></div>
-        <div><span>Tienda (solo Zombis)</span><b>B · en 1 jugador pausa el juego</b></div>
-        <div><span>Tienda · comprar</span><b>Teclas 1–7 o ↑ ↓ + Enter</b></div>
+        <div><span>Caja misteriosa (solo Zombis)</span><b>E junto a la caja · 🪙 950 por sorteo</b></div>
+        <div><span>La caja da</span><b>Un arma aleatoria · sustituye a una de tu tipo si ya llevas el máximo</b></div>
       </div>
       <p class="secLbl" style="margin-top:14px">Jugador 2 · Mando (pantalla dividida)</p>
       <div class="controls">
@@ -708,8 +753,8 @@
         <div><span>J2 · Correr</span><b>Pulsar stick izq. (L3)</b></div>
         <div><span>J2 · Armas</span><b>Su propio arsenal, elegido en la ventana Arsenal</b></div>
         <div><span>J2 · Si cae</span><b>Reaparece en 5 s si J1 sigue en pie</b></div>
-        <div><span>J2 · Tienda (solo Zombis)</span><b>Botón B / ○ abre la suya, con sus puntos</b></div>
-        <div><span>J2 · Tienda · comprar</span><b>Cruceta ↑ ↓ elige · A / ✕ compra</b></div>
+        <div><span>J2 · Caja misteriosa (solo Zombis)</span><b>Botón B / ○ junto a la caja, con sus puntos</b></div>
+        <div><span>J2 · La caja da</span><b>Un arma aleatoria por 🪙 950</b></div>
       </div>
       <p style="margin-top:16px;font-size:12px;opacity:.55">Sonidos: vinish.dev (CC BY 4.0)</p>
     </section>
@@ -721,17 +766,7 @@
   </div>
 </div>
 
-<!-- Tienda del modo Zombis (Parte 14): un panel por jugador, cada uno con sus puntos -->
-<div id="shop1" class="shopPanel" aria-hidden="true">
-  <div class="shopHead"><b>🛒 Tienda · <em>Jugador 1</em></b><span class="shopPts">🪙 <span id="shopPts1">0</span></span></div>
-  <div class="shopGrid" id="shopGrid1"></div>
-  <p class="shopHint"><span class="hintSolo">El juego está <b>en pausa</b> mientras compras: ningún zombi te puede tocar.</span><span class="hintSplit">La partida <b>no se pausa</b> en pantalla dividida: compra rápido y no bajes la guardia.</span> Teclas <b>1–7</b> compran al momento · <b>↑ ↓</b> y <b>Enter</b> también valen · <b>B</b> cierra.</p>
-</div>
-<div id="shop2" class="shopPanel" aria-hidden="true">
-  <div class="shopHead"><b>🛒 Tienda · <em style="color:#57b6ff">Jugador 2</em></b><span class="shopPts">🪙 <span id="shopPts2">0</span></span></div>
-  <div class="shopGrid" id="shopGrid2"></div>
-  <p class="shopHint">La partida <b>no se pausa</b>: compra rápido. Mando: <b>cruceta ↑ ↓</b> elige · <b>A / ✕</b> compra · <b>B / ○</b> cierra.</p>
-</div>
+<!-- Parte 15: la tienda ya no existe; en Zombis manda la CAJA MISTERIOSA, un lugar fijo en cada mapa -->
 
 <div id="errBox"></div>
 
@@ -814,6 +849,8 @@ var SHOT_SFX={
   smg:{n:'smg_burst',v:0.9,d:0.3},
   shotgun:{n:'shotgun_blast',v:1},
   sniper:{n:'sniper_shot',v:1},
+  heavysniper:{n:'sniper_shot',v:1.05,r:0.66},
+  machinepistol:{n:'smg_burst',v:0.8,d:0.15,r:1.18},
   lmg:{n:'assault_rifle_burst',v:0.95,d:0.35},
   dmr:{n:'rifle_shot',v:0.95,r:0.82},
   autoshotgun:{n:'shotgun_blast',v:0.95},
@@ -848,6 +885,8 @@ function sfxShot(kind){
             smg:{f0:3600,f1:420,dur:0.09,vol:0.36,osc:190,odur:0.07},
             shotgun:{f0:2100,f1:140,dur:0.24,vol:0.72,osc:95,odur:0.18},
             sniper:{f0:2600,f1:110,dur:0.32,vol:0.66,osc:80,odur:0.24},
+            heavysniper:{f0:2200,f1:80,dur:0.42,vol:0.78,osc:60,odur:0.3},
+            machinepistol:{f0:3800,f1:460,dur:0.07,vol:0.33,osc:210,odur:0.05},
             lmg:{f0:2800,f1:220,dur:0.16,vol:0.58,osc:120,odur:0.12},
             dmr:{f0:2900,f1:180,dur:0.22,vol:0.6,osc:105,odur:0.16},
             pistol:{f0:3400,f1:380,dur:0.1,vol:0.38,osc:170,odur:0.07},
@@ -897,7 +936,7 @@ function sfxReload(stage,key){
      sintetizado queda para el final de la recarga y como reserva. */
   if(stage===0&&key){
     var rn=(key==='shotgun'||key==='lever')?'shotgun_pump'
-      : key==='sniper'?'bolt_action_cycle'
+      : (key==='sniper'||key==='heavysniper')?'bolt_action_cycle'
       : key==='revolver'?'revolver_reload'
       : (WEAPONS[key]&&WEAPONS[key].type==='pistol')?'pistol_reload'
       : 'rifle_reload';
@@ -1296,6 +1335,7 @@ function buildCemetery(){
   sandbags(-4,-44,0); sandbags(4,-44,0); sandbags(-3,-18,0.2); sandbags(3,-20,-0.2);
   crateStack(-8,-46,2,0.3); crateStack(8,-46,2,-0.3); crateStack(-12,-2,2,0.5); crateStack(12,-4,2,-0.4);
   barrel(-5,-30,0x3a4147); barrel(5.5,-32,0x3a4147); barrel(-24,16,0x3a4147);
+  buildMysteryBox(0,-40); /* Parte 15: la caja, en el sendero frente a la capilla */
   spawnPoints=[[-40,-52],[40,-52],[0,-56],[-52,-20],[52,-20],[-52,10],[52,10],[-30,-56],[30,-56],[-55,-45],[55,-45],[-18,-54],[20,-54]];
   playerStart={x:0,z:30};
   duelSpawns=[{x:0,z:30,yaw:0},{x:0,z:-46,yaw:Math.PI}];
@@ -1354,65 +1394,58 @@ function buildCity(){
   /* cierre del mapa: fachadas caídas en los bordes */
   box(120,3,1.4,concD,0,1.5,-60,0,true); box(120,3,1.4,concD,0,1.5,42,0,true);
   box(1.4,3,103,concD,-60,1.5,-9,0,true); box(1.4,3,103,concD,60,1.5,-9,0,true);
+  buildMysteryBox(0,-14); /* Parte 15: la caja, en el centro del cruce de calles */
   spawnPoints=[[0,-56],[-52,-14],[52,-14],[-40,36],[40,36],[0,38],[-54,-50],[54,-50],[-20,-56],[24,-56],[-56,20],[56,20]];
   playerStart={x:0,z:30};
   duelSpawns=[{x:0,z:30,yaw:0},{x:0,z:-52,yaw:Math.PI}];
 }
 
-/* ================= MAPA 8: HOSPITAL ABANDONADO (Parte 14 · solo Zombis) =================
-   Urgencias a oscuras bajo una luz fría: mostrador de recepción al
-   entrar, dos salas de camas a los lados, el quirófano con su cruz
-   roja al fondo y una ambulancia abandonada en la puerta. Los zombis
-   entran por las puertas de los dos extremos y por los pasillos
-   laterales; el mostrador y el quirófano son las trincheras. */
+/* ================= MAPA 8: HOSPITAL ABANDONADO (Parte 15 · solo Zombis) =================
+   Rehecho como un hospital de verdad, POR DENTRO y con las zonas
+   separadas como en la vida real:
+   · FUERA (al sur): el aparcamiento de URGENCIAS con la marquesina,
+     el letrero y las AMBULANCIAS aparcadas fuera, junto a la puerta.
+   · VESTÍBULO: RECEPCIÓN con su mostrador al entrar, la SALA DE
+     ESPERA con sus sillas a un lado y la FARMACIA con su mostrador y
+     sus estanterías al otro. La caja misteriosa está aquí, junto a
+     recepción, visible desde la puerta.
+   · HABITACIONES: cuatro salas grandes con camas (dos alas a cada
+     lado del pasillo central y el pasillo transversal), con las
+     CAMILLAS dentro: en las habitaciones y apoyadas en las paredes
+     de los pasillos, nunca junto a las ambulancias.
+   · Al fondo: el QUIRÓFANO con su mesa, su lámpara y su cruz roja,
+     una sala de curas con más camas y el almacén de la farmacia.
+   Todas las puertas tienen 2,6 m o más y los pasillos 5–6 m: la
+   rejilla A* de los zombis encuentra camino por todo el hospital. */
 function buildHospital(){
-  groundMesh('#43484a',[50,54,50]);
+  groundMesh('#3f4443',[50,54,50]);
   var wallM=mat(0x707a74,0.95), wallD=mat(0x59625c,0.95), teal=mat(0x4e6e6a,0.9), bedD=mat(0x39424a,0.8);
-  /* suelo de baldosas rotas: dos franjas cruzadas más claras, como pasillos */
-  var fl1=new THREE.Mesh(new THREE.PlaneGeometry(9,100), mat(0x565e60,0.97)); fl1.rotation.x=-Math.PI/2; fl1.position.set(0,0.02,-9); fl1.receiveShadow=true; mapGroup.add(fl1);
-  var fl2=new THREE.Mesh(new THREE.PlaneGeometry(116,9), mat(0x50585a,0.97)); fl2.rotation.x=-Math.PI/2; fl2.position.set(0,0.03,-16); fl2.receiveShadow=true; mapGroup.add(fl2);
-  /* fachadas perimetrales altas: es un edificio cerrado */
-  box(120,6,1.2,wallD,0,3,-60,0,true); box(120,6,1.2,wallD,0,3,42,0,true);
-  box(1.2,6,103,wallD,-60,3,-9,0,true); box(1.2,6,103,wallD,60,3,-9,0,true);
-  /* vigas del techo: dan la sensación de interior sin tapar la luz */
-  for(var b=0;b<4;b++) box(90,0.5,1.6,M.metal,0,7.2,-48+b*26,0,false);
-  /* mostrador de recepción: la primera trinchera al entrar */
-  box(10,1.15,1.6,teal,0,0.58,22,0,true);
-  box(10.6,0.14,2.0,M.white,0,1.22,22,0,false);
-  box(3.2,2.4,0.5,wallM,-8,1.2,22,0,true); box(3.2,2.4,0.5,wallM,8,1.2,22,0,true);
-  /* camas de las salas: base oscura, colchón blanco y almohada */
+  function wX(cx,z,w,h){ box(w,h||4.4,1.0,wallM,cx,(h||4.4)/2,z,0,true); }   /* muro a lo largo de X */
+  function wZ(x,cz,d,h){ box(1.0,h||4.4,d,wallM,x,(h||4.4)/2,cz,0,true); }   /* muro a lo largo de Z */
+  function pillarH(x,z){ var p=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.62,5.2,10),wallM); p.position.set(x,2.6,z); p.castShadow=true; p.receiveShadow=true; mapGroup.add(p); addCollider(x,z,1.25,1.25); }
   function bed(x,z,ry){
     var g=new THREE.Group();
     var base=new THREE.Mesh(new THREE.BoxGeometry(1.15,0.5,2.3),bedD); base.position.y=0.35; base.castShadow=true; base.receiveShadow=true; g.add(base);
     var matt=new THREE.Mesh(new THREE.BoxGeometry(1.05,0.22,2.2),M.white); matt.position.y=0.71; matt.castShadow=true; g.add(matt);
     var pil=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.14,0.5),mat(0xcfd4cd,0.9)); pil.position.set(0,0.86,-0.75); g.add(pil);
     var bl=new THREE.Mesh(new THREE.BoxGeometry(1.06,0.1,1.2),mat(0x7a4a42,0.95)); bl.position.set(0,0.85,0.4); g.add(bl); /* manta revuelta */
+    var stand=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.55,0.4),teal); stand.position.set(0.85,0.28,-0.8); g.add(stand); /* mesilla */
     g.position.set(x,0,z); g.rotation.y=ry||0; mapGroup.add(g);
     if(Math.abs(Math.sin(ry||0))>0.5) addCollider(x,z,2.4,1.25); else addCollider(x,z,1.25,2.4);
   }
-  bed(-16,-6,0); bed(-16,-14,0); bed(-16,-22,0); bed(-24,-6,0); bed(-24,-14,0); bed(-24,-22,0);
-  bed(16,-6,0); bed(16,-14,0); bed(16,-22,0); bed(24,-6,0); bed(24,-14,0); bed(24,-22,0);
-  bed(-38,-34,Math.PI/2); bed(-30,-34,Math.PI/2); bed(38,-34,Math.PI/2); bed(30,-34,Math.PI/2);
-  /* tabiques de las salas: muros a media altura entre las camas */
-  box(0.6,2.6,20,wallM,-20,1.3,-14,0,true); box(0.6,2.6,20,wallM,20,1.3,-14,0,true);
-  box(14,2.6,0.6,wallM,-34,1.3,-28,0,true); box(14,2.6,0.6,wallM,34,1.3,-28,0,true);
-  /* quirófano al fondo: bloque central con la cruz roja */
-  box(16,4.2,9,wallM,0,2.1,-46,0,true);
-  box(17.5,0.45,10.5,wallD,0,4.42,-46,0,false);
-  box(2.6,0.9,0.25,M.red,0,3.1,-41.4,0,false); box(0.9,2.6,0.25,M.red,0,3.1,-41.4,0,false); /* la cruz sobre la puerta */
-  box(2.2,2.8,0.2,mat(0x22282c,0.7,0.4),0,1.4,-41.45,0,false); /* puerta oscura */
-  /* mesa de quirófano y carritos junto al bloque */
-  box(2.4,0.9,1.1,M.metalLight,-11,0.45,-42,0.3,true); box(1.1,1.0,0.7,teal,11.5,0.5,-43,-0.2,true);
-  box(1.1,1.0,0.7,teal,-11.5,0.5,-50,0.15,true);
-  /* pilares del pasillo central */
-  function pillarH(x,z){ var p=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.62,5.4,10),wallM); p.position.set(x,2.7,z); p.castShadow=true; p.receiveShadow=true; mapGroup.add(p); addCollider(x,z,1.25,1.25); }
-  pillarH(-6,-2); pillarH(6,-2); pillarH(-6,-30); pillarH(6,-30); pillarH(-6,8); pillarH(6,8);
-  /* taquillas y armarios de medicinas pegados a las paredes */
-  box(6,2.3,0.7,teal,-44,1.15,8,0,true); box(6,2.3,0.7,teal,44,1.15,8,0,true);
-  box(0.7,2.3,6,wallM,-52,1.15,-16,0,true); box(0.7,2.3,6,wallM,52,1.15,-16,0,true);
-  box(5,2.3,0.7,wallD,-30,1.15,36,0,true); box(5,2.3,0.7,wallD,32,1.15,36,0,true);
-  /* ambulancia abandonada junto a la entrada, cruzada en el pasillo */
-  (function(){
+  /* camilla: cama estrecha con ruedas y patas, para pasillos y salas */
+  function stretcher(x,z,ry){
+    var g=new THREE.Group();
+    var top=new THREE.Mesh(new THREE.BoxGeometry(0.85,0.14,2.15),mat(0x8a4438,0.9)); top.position.y=0.82; top.castShadow=true; g.add(top);
+    var pad=new THREE.Mesh(new THREE.BoxGeometry(0.78,0.08,2.05),mat(0xcfd4cd,0.9)); pad.position.y=0.93; g.add(pad);
+    [[-0.32,-0.9],[0.32,-0.9],[-0.32,0.9],[0.32,0.9]].forEach(function(p){
+      var leg=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.8,0.07),M.metal); leg.position.set(p[0],0.4,p[1]); g.add(leg);
+      var wh=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.05,8),M.black); wh.rotation.z=Math.PI/2; wh.position.set(p[0],0.09,p[1]); g.add(wh);
+    });
+    g.position.set(x,0,z); g.rotation.y=ry||0; mapGroup.add(g);
+    if(Math.abs(Math.sin(ry||0))>0.5) addCollider(x,z,2.25,0.95); else addCollider(x,z,0.95,2.25);
+  }
+  function ambulance(x,z,ry){
     var g=new THREE.Group();
     var body=new THREE.Mesh(new THREE.BoxGeometry(2.3,1.9,5.6),M.white); body.position.y=1.25; body.castShadow=true; body.receiveShadow=true; g.add(body);
     var cab=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.1,1.5),mat(0xb9c0bb,0.6,0.3)); cab.position.set(0,0.85,3.4); cab.castShadow=true; g.add(cab);
@@ -1423,21 +1456,122 @@ function buildHospital(){
       var w=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.24,10),M.black);
       w.rotation.z=Math.PI/2; w.position.set(p[0],0.42,p[1]); g.add(w);
     });
-    g.position.set(14,0,30); g.rotation.y=0.5; mapGroup.add(g); addCollider(14,30,3.6,6.4);
-  })();
-  /* escombros de techo caído y coberturas sueltas */
-  function rubbleH(x,z,s){
-    var r=new THREE.Mesh(new THREE.DodecahedronGeometry(s,0),mat(0x6a716c,1));
-    r.position.set(x,s*0.45,z); r.rotation.set(x*0.3,s,z*0.2); r.castShadow=true; r.receiveShadow=true; mapGroup.add(r);
-    addCollider(x,z,s*1.6,s*1.6);
+    g.position.set(x,0,z); g.rotation.y=ry||0; mapGroup.add(g);
+    if(Math.abs(Math.sin(ry||0))>0.5) addCollider(x,z,6.4,3.4); else addCollider(x,z,3.4,6.4);
   }
-  rubbleH(-9,-16,1.5); rubbleH(10,-24,1.3); rubbleH(-3,2,1.4); rubbleH(28,16,1.6); rubbleH(-30,18,1.4); rubbleH(4,-36,1.2);
-  crateStack(-13,14,2,0.3); crateStack(13,12,2,-0.3); crateStack(-44,-44,3,0.1); crateStack(44,-44,2,-0.2);
-  sandbags(-5,-38,0); sandbags(5,-38,0); sandbags(-14,-2,Math.PI/2); sandbags(14,-2,Math.PI/2);
-  barrel(-48,28,0x4e6e6a); barrel(48,28,0x4e6e6a); barrel(-8,32,0x8a3324); barrel(9,-8,0x3a4147);
-  spawnPoints=[[-20,-54],[0,-56],[20,-54],[-40,-56],[40,-56],[-54,-34],[54,-34],[-54,4],[54,4],[-54,-54],[54,-54],[-14,38],[16,38]];
-  playerStart={x:0,z:32};
-  duelSpawns=[{x:0,z:32,yaw:0},{x:0,z:-52,yaw:Math.PI}];
+  function rubbleH(x,z,sz){
+    var r=new THREE.Mesh(new THREE.DodecahedronGeometry(sz,0),mat(0x6a716c,1));
+    r.position.set(x,sz*0.45,z); r.rotation.set(x*0.3,sz,z*0.2); r.castShadow=true; r.receiveShadow=true; mapGroup.add(r);
+    addCollider(x,z,sz*1.6,sz*1.6);
+  }
+
+  /* ---------- FUERA: aparcamiento de URGENCIAS ---------- */
+  var lot=new THREE.Mesh(new THREE.PlaneGeometry(120,16), mat(0x33373a,0.97));
+  lot.rotation.x=-Math.PI/2; lot.position.set(0,0.02,34); lot.receiveShadow=true; mapGroup.add(lot);
+  for(var li=-3;li<=3;li++){ var ln=new THREE.Mesh(new THREE.PlaneGeometry(0.25,9), M.white); ln.rotation.x=-Math.PI/2; ln.position.set(li*8,0.04,36.5); ln.receiveShadow=true; mapGroup.add(ln); }
+  ambulance(-16,35,0.12); ambulance(15,35.5,-0.1); /* las ambulancias, FUERA */
+  /* cierre del recinto del hospital */
+  box(120,3,1.2,wallD,0,1.5,42,0,true); box(120,3,1.2,wallD,0,1.5,-60,0,true);
+  box(1.2,3,103,wallD,-60,1.5,-9,0,true); box(1.2,3,103,wallD,60,1.5,-9,0,true);
+  /* marquesina y letrero de la entrada de urgencias */
+  box(15,0.35,7,wallD,0,3.7,29.5,0,false);
+  box(0.35,3.7,0.35,M.metal,-6.8,1.85,32.4,0,true); box(0.35,3.7,0.35,M.metal,6.8,1.85,32.4,0,true);
+  wallSign('URGENCIAS',0,4.85,25.35,0,11,'#7a1610','#ffffff');
+  box(1.5,0.5,0.2,M.red,-5.5,4.85,25.4,0,false); box(0.5,1.5,0.2,M.red,-5.5,4.85,25.4,0,false); /* cruz roja junto al letrero */
+
+  /* ---------- EL EDIFICIO: muros exteriores (x −34..34, z −58..26) ---------- */
+  box(31.5,5.5,1.0,wallD,-18.25,2.75,26,0,true); box(31.5,5.5,1.0,wallD,18.25,2.75,26,0,true); /* fachada sur con la puerta en el centro */
+  box(5,1.3,1.0,wallD,0,4.85,26,0,false); /* dintel sobre la puerta */
+  box(1.0,5.5,84,wallD,-34,2.75,-16,0,true); box(1.0,5.5,84,wallD,34,2.75,-16,0,true);
+  box(69,5.5,1.0,wallD,0,2.75,-58,0,true);
+  /* suelo de baldosas del interior */
+  var fl=new THREE.Mesh(new THREE.PlaneGeometry(67,83), mat(0x565e60,0.97));
+  fl.rotation.x=-Math.PI/2; fl.position.set(0,0.02,-16); fl.receiveShadow=true; mapGroup.add(fl);
+  /* vigas del techo: sensación de interior sin tapar la luz */
+  for(var b=0;b<4;b++) box(66,0.5,1.6,M.metal,0,6.6,-48+b*24,0,false);
+
+  /* ---------- VESTÍBULO (z 12..26): recepción, sala de espera y farmacia ---------- */
+  wX(-28,12,12); wX(-10.5,12,15); wX(10.5,12,15); wX(28,12,12); /* tabique con 3 puertas: a los pasillos y habitaciones */
+  wallSign('RECEPCIÓN',0,3.3,12.6,0,7.5,'#274b47','#eafaf5');
+  wallSign('SALA DE ESPERA',-19,3.3,12.6,0,8,'#3d3a26','#f5efcf');
+  wallSign('FARMACIA',19,3.3,12.6,0,7.5,'#274b47','#eafaf5');
+  /* mostrador de recepción: la primera trinchera al entrar */
+  box(9,1.15,1.6,teal,0,0.58,19,0,true);
+  box(9.6,0.14,2.0,M.white,0,1.22,19,0,false);
+  box(3.4,2.2,0.4,wallM,0,1.1,15.5,0,true); /* panel trasero con la cruz */
+  box(1.1,0.36,0.15,M.red,0,1.75,15.25,0,false); box(0.36,1.1,0.15,M.red,0,1.75,15.25,0,false);
+  /* sala de espera (oeste): filas de sillas mirando al mostrador */
+  function chair(x,z,ry){
+    var g=new THREE.Group();
+    var seat=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.09,0.55),mat(0x5a6e8c,0.8)); seat.position.y=0.45; seat.castShadow=true; g.add(seat);
+    var back=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.62,0.09),mat(0x5a6e8c,0.8)); back.position.set(0,0.78,0.26); g.add(back);
+    g.position.set(x,0,z); g.rotation.y=ry||0; mapGroup.add(g); addCollider(x,z,0.62,0.62);
+  }
+  for(var cx=-29;cx<=-17;cx+=3){ chair(cx,17,Math.PI); chair(cx,21,Math.PI); }
+  box(4.5,0.75,1.1,bedD,-23,0.38,24.5,0,true); /* banco corrido junto a la pared */
+  /* farmacia (este): mostrador y estanterías con medicinas */
+  box(8,1.1,1.2,teal,24,0.55,15.5,0,true);
+  box(0.8,2.4,11,wallM,33.2,1.2,20,0,true);
+  for(var sh=0;sh<3;sh++) for(var mb=0;mb<4;mb++){
+    var med=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.42,0.3), mat([0xc94f42,0x4f7ac9,0x62a34f,0xd8b25a][(sh*4+mb)%4],0.7));
+    med.position.set(32.6,0.75+sh*0.7,16.5+mb*2.2); mapGroup.add(med);
+  }
+  wallSign('FARMACIA',24,3.0,17.6,0,5.5,'#274b47','#eafaf5');
+  /* pilares del vestíbulo y la caja misteriosa junto a recepción */
+  pillarH(-11,20); pillarH(11,20);
+  buildMysteryBox(8,22.5);
+  stretcher(-31.5,22,0); stretcher(30.5,23.5,0); /* camillas DENTRO, junto a las paredes del vestíbulo */
+  sandbags(-15,24,0); crateStack(16,24.5,2,0.3);
+
+  /* ---------- HABITACIONES (z −34..12): 4 salas con camas ---------- */
+  /* muros interiores de las alas: puertas al pasillo central (x ±3) y al transversal */
+  wZ(-3,8.65,6.7); wZ(-3,-2.9,11.2); wZ(-3,-19.1,11.2); wZ(-3,-30.65,6.7);
+  wZ(3,8.65,6.7);  wZ(3,-2.9,11.2);  wZ(3,-19.1,11.2);  wZ(3,-30.65,6.7);
+  wX(-26.65,-8.5,14.7); wX(-9.85,-8.5,13.7); wX(26.65,-8.5,14.7); wX(9.85,-8.5,13.7);
+  wX(-26.65,-13.5,14.7); wX(-9.85,-13.5,13.7); wX(26.65,-13.5,14.7); wX(9.85,-13.5,13.7);
+  wallSign('HABITACIONES',0,3.4,-1,0,8,'#333a35','#e8e3d5');
+  /* tabiques medios de cada sala, con su hueco */
+  wZ(-18,7.5,9,3.2); wZ(-18,-4,8,3.2); wZ(18,7.5,9,3.2); wZ(18,-4,8,3.2);
+  wZ(-18,-18.9,9.8,3.2); wZ(-18,-30.1,7.8,3.2); wZ(18,-18.9,9.8,3.2); wZ(18,-30.1,7.8,3.2);
+  /* camas de las cuatro habitaciones */
+  bed(-30,8,0); bed(-30,1,0); bed(-30,-5,0); bed(-8,8,0); bed(-8,-5,0);
+  bed(30,8,0); bed(30,1,0); bed(30,-5,0); bed(8,8,0); bed(8,-5,0);
+  bed(-30,-18,0); bed(-30,-25,0); bed(-30,-31,0); bed(-8,-18,0); bed(-8,-31,0);
+  bed(30,-18,0); bed(30,-25,0); bed(30,-31,0); bed(8,-18,0); bed(8,-31,0);
+  /* camillas en los pasillos, apoyadas en la pared sin cerrar el paso */
+  stretcher(2.1,-20,0); stretcher(-2.1,-2,0); stretcher(-12,-10.9,Math.PI/2); stretcher(14,-16.2,Math.PI/2);
+  pillarH(-5.5,-11); pillarH(5.5,-11);
+  rubbleH(-28,10.5,1.3); rubbleH(28,-32,1.4); crateStack(-31,-11,2,0.2); crateStack(31,-11,2,-0.2);
+
+  /* ---------- ZONA NORTE (z −58..−34): quirófano, curas y almacén ---------- */
+  wX(-28.5,-34,11); wX(-10,-34,14); wX(10,-34,14); wX(28.5,-34,11); /* tabique con la puerta central y las laterales */
+  wX(-29,-38,10); wX(-16,-38,10); wX(29,-38,10); wX(16,-38,10);     /* frentes de la sala de curas y del almacén */
+  /* quirófano: bloque central con doble puerta al pasillo norte */
+  wX(-6.5,-38,9,4.6); wX(6.5,-38,9,4.6);
+  wZ(-11,-47,18,4.6); wZ(11,-47,18,4.6);
+  wX(0,-56,23,4.6);
+  wallSign('QUIRÓFANO',0,3.4,-37.4,0,7.5,'#5c1a14','#ffe9e4');
+  box(1.3,0.42,0.15,M.red,0,2.35,-37.45,0,false); box(0.42,1.3,0.15,M.red,0,2.35,-37.45,0,false);
+  box(2.6,0.95,1.2,M.metalLight,0,0.48,-47,0,true); /* mesa de operaciones */
+  var lamp=new THREE.Mesh(new THREE.CylinderGeometry(0.85,1.05,0.3,14), mat(0xd8dee2,0.4,0.6));
+  lamp.position.set(0,3.6,-47); mapGroup.add(lamp);
+  var opLight=new THREE.PointLight(0xcfe8ff,0.85,13); opLight.position.set(0,3.3,-47); mapGroup.add(opLight);
+  box(1.1,1.0,0.7,teal,-4,0.5,-44,-0.2,true); box(1.1,1.0,0.7,teal,4,0.5,-50,0.15,true); box(1.1,1.0,0.7,teal,-4,0.5,-50,0.1,true);
+  /* sala de curas (noroeste): más camas y una camilla */
+  wallSign('SALA DE CURAS',-22.5,3.3,-37.4,0,8,'#274b47','#eafaf5');
+  bed(-30,-44,0); bed(-30,-51,0); bed(-24,-51,0); stretcher(-16,-52,Math.PI/2);
+  /* almacén de la farmacia (noreste): estanterías y cajas */
+  wallSign('ALMACÉN',22.5,3.3,-37.4,0,6.5,'#3d3a26','#f5efcf');
+  box(0.8,2.4,12,wallM,33.2,1.2,-47,0,true); box(10,2.4,0.8,wallM,24,1.2,-57.2,0,true);
+  crateStack(18,-44,3,0.2); crateStack(28,-52,2,-0.3); crateStack(16,-54,2,0.5);
+  sandbags(-32,-36,0); sandbags(32,-36,0); /* en los extremos del pasillo norte: en el centro lo sellaban */
+  rubbleH(-31,-55,1.2); barrel(27,-36.6,0x4e6e6a); barrel(-31,-20,0x3a4147);
+  /* patios laterales fuera del edificio: cajas y barriles entre la valla y la fachada */
+  crateStack(-44,28,2,0.4); crateStack(46,22,3,-0.2); barrel(-46,-6,0x55613c); barrel(47,-24,0x8a3324); crateStack(-48,-40,2,0.1);
+
+  spawnPoints=[[-24,-52],[24,-52],[0,-54],[-28,-28],[28,-28],[-28,4],[28,4],[-52,32],[52,32],[0,39],[-22,39],[22,39],[-52,-34],[52,-34]];
+  playerStart={x:0,z:37};
+  duelSpawns=[{x:0,z:37,yaw:0},{x:0,z:-30,yaw:Math.PI}];
 }
 
 /* ================= MAPA 9: BASE MILITAR (Parte 14 · solo Zombis) =================
@@ -1507,6 +1641,7 @@ function buildBase(){
   barrel(-4,-52,0x55613c); barrel(4.5,-52,0x8a3324); barrel(-46,-6,0x55613c); barrel(47,-20,0x8a3324); barrel(-14,34,0x55613c); barrel(15,34,0x8a3324);
   box(4.4,1.15,0.7,M.concrete,-16,0.58,-26,0.3,true); box(4.4,1.15,0.7,M.concreteDark,18,0.58,-30,-0.25,true);
   box(4.4,1.15,0.7,M.concrete,0,0.58,8,0,true);
+  buildMysteryBox(8,-19); /* Parte 15: la caja, en la plaza de armas junto al mástil */
   spawnPoints=[[0,-56],[-24,-56],[24,-56],[-54,-46],[54,-46],[-54,30],[54,30],[0,38],[-40,38],[40,38],[-56,-8],[56,-8]];
   playerStart={x:0,z:30};
   duelSpawns=[{x:0,z:30,yaw:0},{x:0,z:-52,yaw:Math.PI}];
@@ -1559,6 +1694,7 @@ function loadMap(id){
   scene.remove(mapGroup);
   mapGroup=new THREE.Group(); scene.add(mapGroup);
   colliders.length=0; targets.length=0;
+  boxPos=null; boxGroup=null; boxRoll=null; boxDisplay=null; boxLid=null; /* Parte 15: la caja misteriosa la pone cada mapa de Zombis */
   for(var i=0;i<holes.length;i++) scene.remove(holes[i]);
   holes.length=0;
   var cfg=MAPS[id];
@@ -1961,13 +2097,12 @@ function damageEnemy(e,part,point,dmgBody,dmgHead,scorer){
     sg.combo++; sg.comboT=4; sg.bestCombo=Math.max(sg.bestCombo,sg.combo);
     var pts=Math.round((part==='head'?150:100)*(isP2?comboMult2():comboMult())*curMode().scoreMul);
     sg.score+=pts; sg.kills++; sg.streak++; sg.bestStreak=Math.max(sg.bestStreak,sg.streak);
-    /* Parte 14: en Zombis, cada baja suelta además puntos de tienda 🪙
-       para el jugador que la consigue — cada uno guarda los suyos — y
-       si ese jugador tiene su tienda abierta, sus precios se refrescan */
+    /* Parte 15: en Zombis, cada baja suelta además puntos 🪙 para el
+       jugador que la consigue — cada uno guarda los suyos — y con ellos
+       se paga la caja misteriosa */
     if(e.zombie&&curMode().zombies){
       var zpGain=(e.zkind==='brute')?400:((e.zkind==='runner')?130:100);
       sg.zpoints=(sg.zpoints||0)+zpGain;
-      if(shopOpen[isP2?2:1]) renderShop(isP2?2:1);
     }
     /* Parte 13: el zombi muere con su sonido de monstruo; si no está
        decodificado aún, suena el sfxKill de siempre */
@@ -2049,6 +2184,7 @@ var WEAPONS={
   smg:    { key:'smg',     type:'primary', name:'Subfusil',      mode:'Automático', mag:40, startReserve:240, interval:0.062, reload:1.25, dmgBody:22, dmgHead:66, pellets:1, spreadHip:0.013, spreadAds:0.0045, auto:true,  recoil:0.3,  zoomFov:50, sightY:0.11, desc:'Cadencia brutal de cerca. Perfecto para el Almacén y para rematar.', power:22, rate:'Muy alta', range:'Corta' },
   shotgun:{ key:'shotgun', type:'primary', name:'Escopeta',      mode:'Bombeo',     mag:6,  startReserve:36,  interval:0.85,  reload:2.4, dmgBody:13, dmgHead:26, pellets:8, spreadHip:0.05,  spreadAds:0.032, auto:false, recoil:1.25, zoomFov:55, sightY:0.10, desc:'8 perdigones por tiro. De cerca borra a cualquiera, de lejos no.', power:104, rate:'Baja', range:'Muy corta' },
   sniper: { key:'sniper',  type:'primary', name:'Francotirador', mode:'Cerrojo',    mag:5,  startReserve:30,  interval:1.15,  reload:2.2, dmgBody:110, dmgHead:220, pellets:1, spreadHip:0.02,  spreadAds:0.0004, auto:false, recoil:1.35, zoomFov:20, sightY:0.14, desc:'Un tiro, una baja. Mira telescópica real con zoom x3,5.', power:110, rate:'Muy baja', range:'Muy larga' },
+  heavysniper:{ key:'heavysniper', type:'primary', name:'Francotirador pesado', mode:'Cerrojo', mag:4, startReserve:24, interval:1.65, reload:2.9, dmgBody:165, dmgHead:330, pellets:1, spreadHip:0.026, spreadAds:0.0003, auto:false, recoil:1.8, zoomFov:15, sightY:0.15, desc:'Calibre antimaterial: se lleva a un bruto de un tiro y su mira acerca más que ninguna. Lento y con solo 4 balas: cada disparo cuenta.', power:165, rate:'Muy baja', range:'Extrema' },
   lmg:    { key:'lmg',     type:'primary', name:'Ametralladora', mode:'Automático', mag:80, startReserve:160, interval:0.088, reload:3.1, dmgBody:28, dmgHead:84, pellets:1, spreadHip:0.017, spreadAds:0.006, auto:true, recoil:0.42, zoomFov:48, sightY:0.13, desc:'Cargador de 80. Fuego sostenido para aguantar oleadas sin recargar.', power:28, rate:'Alta', range:'Media' },
   dmr:    { key:'dmr',     type:'primary', name:'Fusil de precisión', mode:'Semiauto', mag:12, startReserve:72, interval:0.34, reload:1.9, dmgBody:68, dmgHead:170, pellets:1, spreadHip:0.011, spreadAds:0.0009, auto:false, recoil:0.95, zoomFov:32, sightY:0.135, desc:'Semiautomático potente con mira de aumento. Entre fusil y francotirador.', power:68, rate:'Media', range:'Larga' },
   autoshotgun:{ key:'autoshotgun', type:'primary', name:'Escopeta auto', mode:'Automático', mag:10, startReserve:50, interval:0.3, reload:2.6, dmgBody:11, dmgHead:22, pellets:6, spreadHip:0.045, spreadAds:0.03, auto:true, recoil:0.85, zoomFov:54, sightY:0.105, desc:'Escopeta automática con tambor: 10 cartuchos sin bombear. Terror en pasillos y en la Azotea.', power:66, rate:'Alta', range:'Muy corta' },
@@ -2060,12 +2196,13 @@ var WEAPONS={
   pistol: { key:'pistol',  type:'pistol', name:'Pistola P9',     mode:'Semiauto',   mag:15, startReserve:90, interval:0.21, reload:1.05, dmgBody:28, dmgHead:84, pellets:1, spreadHip:0.009, spreadAds:0.003, auto:false, recoil:0.34, zoomFov:52, sightY:0.095, desc:'La de respaldo de siempre: rápida al sacar, recarga en 1 segundo.', power:28, rate:'Media', range:'Corta' },
   revolver:{ key:'revolver', type:'pistol', name:'Revólver',     mode:'Simple acción', mag:6, startReserve:48, interval:0.52, reload:2.0, dmgBody:72, dmgHead:185, pellets:1, spreadHip:0.008, spreadAds:0.0014, auto:false, recoil:1.05, zoomFov:50, sightY:0.10, desc:'Solo 6 balas, pero cada una pega como un francotirador de cerca.', power:72, rate:'Baja', range:'Media' },
   autopistol:{ key:'autopistol', type:'pistol', name:'Pistola auto', mode:'Automático', mag:24, startReserve:144, interval:0.068, reload:1.3, dmgBody:19, dmgHead:57, pellets:1, spreadHip:0.015, spreadAds:0.0055, auto:true, recoil:0.26, zoomFov:52, sightY:0.09, desc:'Automática de bolsillo. Vacía el cargador en un parpadeo.', power:19, rate:'Muy alta', range:'Corta' },
+  machinepistol:{ key:'machinepistol', type:'pistol', name:'Pistola ametralladora', mode:'Automático', mag:32, startReserve:192, interval:0.055, reload:1.5, dmgBody:17, dmgHead:51, pellets:1, spreadHip:0.018, spreadAds:0.0065, auto:true, recoil:0.22, zoomFov:52, sightY:0.095, desc:'Un subfusil que cabe en la funda de la pistola: cargador largo de 32 y la cadencia más rápida de todo el arsenal. De cerca deshace; de lejos solo hace cosquillas.', power:17, rate:'Extrema', range:'Corta' },
   dual:{ key:'dual', type:'pistol', name:'Pistolas dobles', mode:'Automático', mag:30, startReserve:150, interval:0.11, reload:1.9, dmgBody:23, dmgHead:69, pellets:1, spreadHip:0.016, spreadAds:0.007, auto:true, recoil:0.3, zoomFov:54, sightY:0.085, desc:'Una en cada mano: doble cadencia y 30 balas para repartir de cerca. Estilo puro.', power:23, rate:'Muy alta', range:'Corta' },
   heavypistol:{ key:'heavypistol', type:'pistol', name:'Pistola pesada', mode:'Semiauto', mag:8, startReserve:64, interval:0.3, reload:1.4, dmgBody:52, dmgHead:140, pellets:1, spreadHip:0.008, spreadAds:0.0018, auto:false, recoil:0.8, zoomFov:50, sightY:0.10, desc:'Calibre grueso en tamaño pistola: dos tiros al cuerpo y a dormir. Casi un revólver, pero con 8 balas.', power:52, rate:'Media', range:'Media' },
   sawed:{ key:'sawed', type:'pistol', name:'Recortada', mode:'Doble cañón', mag:2, startReserve:30, interval:0.45, reload:1.8, dmgBody:12, dmgHead:24, pellets:6, spreadHip:0.06, spreadAds:0.045, auto:false, recoil:1.3, zoomFov:56, sightY:0.09, desc:'Escopeta recortada de dos cañones que cabe en la funda: 6 perdigones por tiro. Solo 2 disparos, pero de cerca no hay segunda oportunidad.', power:72, rate:'Baja', range:'Muy corta' }
 };
-var PRIMARY_KEYS=['rifle','smg','shotgun','sniper','lmg','dmr','autoshotgun','battlerifle','crossbow','carbine','bullpup','lever'];
-var PISTOL_KEYS=['pistol','revolver','autopistol','dual','heavypistol','sawed'];
+var PRIMARY_KEYS=['rifle','smg','shotgun','sniper','lmg','dmr','autoshotgun','battlerifle','crossbow','carbine','bullpup','lever','heavysniper'];
+var PISTOL_KEYS=['pistol','revolver','autopistol','dual','heavypistol','sawed','machinepistol'];
 var ALL_WEAPON_KEYS=PRIMARY_KEYS.concat(PISTOL_KEYS);
 /* Equipamiento: máximo 2 grandes + 1 pistola */
 var loadoutPrimaries=['rifle','smg'];
@@ -2082,10 +2219,13 @@ var loadoutDirty2=false;
 function getLoadoutKeys2(){ var a=loadoutPrimaries2.slice(); a.push(loadoutPistol2); return a; }
 function isInLoadout2(k){ return getLoadoutKeys2().indexOf(k)>=0; }
 var WEAPON_ORDER=getLoadoutKeys();
-/* Parte 14: armas compradas en la tienda de Zombis por cada jugador.
-   Se declaran aquí, antes de buildWeaponBar(), porque la barra se
-   construye al cargar la página y ya las tiene en cuenta. */
-var bonusW1=[], bonusW2=[];
+/* Parte 15: lo que cada jugador LLEVA ENCIMA en esta partida. Empieza
+   siendo su equipamiento del Arsenal (2 grandes + 1 pistola) y la caja
+   misteriosa lo va cambiando por dentro, sin pasar NUNCA de 2 grandes
+   y 1 pequeña: si la caja da un arma de un tipo que ya va lleno, sale
+   la que llevas de ese tipo. Se declara aquí, antes de
+   buildWeaponBar(), porque la barra se construye al cargar la página. */
+var carried1=getLoadoutKeys(), carried2=getLoadoutKeys2();
 var weaponState={};
 function resetWeaponState(){
   weaponState={};
@@ -2154,6 +2294,22 @@ function makeGunModel(kind,parentCam){
     part(new THREE.BoxGeometry(0.03,0.05,0.03), M.black, 0,0.09,-0.05);
     var bip1=part(new THREE.BoxGeometry(0.015,0.16,0.015), M.metal, -0.05,-0.1,-0.42); bip1.rotation.z=0.4;
     var bip2=part(new THREE.BoxGeometry(0.015,0.16,0.015), M.metal, 0.05,-0.1,-0.42); bip2.rotation.z=-0.4;
+  } else if(kind==='heavysniper'){
+    /* Francotirador pesado (Parte 15): calibre antimaterial. Caja maciza,
+       cañón larguísimo y grueso con freno de boca grande, mira telescópica
+       mayor que la del francotirador normal y bípode reforzado. */
+    part(new THREE.BoxGeometry(0.095,0.15,0.7), mat(0x23261f,0.7), 0,0,0.06);
+    part(new THREE.CylinderGeometry(0.024,0.024,0.62,12), M.metal, 0,0.04,-0.62, Math.PI/2);
+    part(new THREE.BoxGeometry(0.075,0.11,0.16), M.black, 0,0.04,-0.95); /* freno de boca */
+    part(new THREE.BoxGeometry(0.055,0.19,0.1), M.metal, 0,-0.17,-0.06).rotation.x=0.14;
+    part(new THREE.BoxGeometry(0.075,0.12,0.28), mat(0x23261f,0.7), 0,-0.01,0.46);
+    part(new THREE.BoxGeometry(0.06,0.16,0.08), M.black, 0,-0.14,0.22).rotation.x=0.35;
+    part(new THREE.CylinderGeometry(0.04,0.04,0.3,14), M.black, 0,0.165,-0.04, Math.PI/2);
+    part(new THREE.CylinderGeometry(0.05,0.05,0.035,14), M.black, 0,0.165,-0.2, Math.PI/2);
+    var hl2=part(new THREE.CircleGeometry(0.033,16), new THREE.MeshBasicMaterial({color:0x8fe0ff}), 0,0.165,-0.195); hl2.rotation.y=Math.PI;
+    part(new THREE.BoxGeometry(0.034,0.06,0.034), M.black, 0,0.1,-0.04);
+    var hb1=part(new THREE.BoxGeometry(0.018,0.2,0.018), M.metal, -0.06,-0.13,-0.5); hb1.rotation.z=0.42;
+    var hb2=part(new THREE.BoxGeometry(0.018,0.2,0.018), M.metal, 0.06,-0.13,-0.5); hb2.rotation.z=-0.42;
   } else if(kind==='lmg'){
     part(new THREE.BoxGeometry(0.11,0.16,0.58), M.black, 0,0,0);
     part(new THREE.CylinderGeometry(0.024,0.024,0.38,10), M.metal, 0,0.04,-0.48, Math.PI/2);
@@ -2188,6 +2344,20 @@ function makeGunModel(kind,parentCam){
     part(new THREE.BoxGeometry(0.008,0.03,0.015), M.black, 0,0.08,-0.24);
     if(isAuto) part(new THREE.BoxGeometry(0.045,0.12,0.06), M.metal, 0,-0.16,0.02);
     part(new THREE.SphereGeometry(0.011,8,8), mat(0xff9f1c,0.5), 0,0.095,-0.245);
+  } else if(kind==='machinepistol'){
+    /* Pistola ametralladora (Parte 15): corredera larga con cañón
+       enmangado, cargador extralargo que sobresale mucho, empuñadura
+       delantera y culatín: un subfusil en tamaño de pistola. */
+    part(new THREE.BoxGeometry(0.072,0.095,0.36), M.black, 0,0.025,-0.06);
+    part(new THREE.CylinderGeometry(0.026,0.026,0.16,10), M.metal, 0,0.035,-0.3, Math.PI/2);
+    part(new THREE.BoxGeometry(0.05,0.34,0.062), M.metal, 0,-0.2,0.03).rotation.x=0.1; /* cargador largo */
+    part(new THREE.BoxGeometry(0.052,0.13,0.065), M.black, 0,-0.1,-0.17).rotation.x=0.22; /* empuñadura delantera */
+    part(new THREE.BoxGeometry(0.055,0.15,0.07), M.black, 0,-0.09,0.11).rotation.x=0.3;
+    part(new THREE.BoxGeometry(0.045,0.07,0.16), M.black, 0,0.0,0.22);
+    part(new THREE.BoxGeometry(0.014,0.05,0.2), M.metal, 0,0.045,0.3); /* culatín */
+    part(new THREE.BoxGeometry(0.012,0.036,0.02), M.black, -0.02,0.105,0.08); part(new THREE.BoxGeometry(0.012,0.036,0.02), M.black, 0.02,0.105,0.08);
+    part(new THREE.BoxGeometry(0.008,0.03,0.015), M.black, 0,0.09,-0.36);
+    part(new THREE.SphereGeometry(0.011,8,8), mat(0xff9f1c,0.5), 0,0.105,-0.36);
   } else if(kind==='revolver'){
     part(new THREE.BoxGeometry(0.065,0.08,0.3), mat(0x4a4d52,0.4,0.7), 0,0.02,-0.04);
     part(new THREE.CylinderGeometry(0.02,0.02,0.22,10), M.metal, 0,0.045,-0.28, Math.PI/2);
@@ -2351,7 +2521,7 @@ function makeGunModel(kind,parentCam){
     if(kind==='dual'){
       /* sin manos extra aquí: cada pistola dual ya lleva la suya dentro
          de su subgrupo, una a cada lado de la cámara */
-    } else if(kind==='pistol'||kind==='autopistol'||kind==='revolver'||kind==='heavypistol'||kind==='sawed'){
+    } else if(kind==='pistol'||kind==='autopistol'||kind==='revolver'||kind==='heavypistol'||kind==='sawed'||kind==='machinepistol'){
       hand(0,-0.115,0.085,0.28);            /* una mano en la empuñadura */
       hand(-0.028,-0.135,0.075,0.28);       /* la otra apoyando debajo */
     } else {
@@ -2365,12 +2535,13 @@ function makeGunModel(kind,parentCam){
   var MZDEF={ sniper:[0.03,-0.9], shotgun:[0.045,-0.66], autoshotgun:[0.05,-0.68], lmg:[0.035,-0.74], dmr:[0.035,-0.74],
               battlerifle:[0.04,-0.78], revolver:[0.045,-0.42], crossbow:[0.03,-0.44], dual:[0.03,-0.3],
               pistol:[0.03,-0.3], autopistol:[0.03,-0.3],
-              carbine:[0.03,-0.48], bullpup:[0.035,-0.7], lever:[0.04,-0.66], heavypistol:[0.028,-0.36], sawed:[0.03,-0.38] };
+              carbine:[0.03,-0.48], bullpup:[0.035,-0.7], lever:[0.04,-0.66], heavypistol:[0.028,-0.36], sawed:[0.03,-0.38],
+              heavysniper:[0.04,-1.02], machinepistol:[0.032,-0.4] };
   var mzDef=MZDEF[kind]||[0.035,-0.62];
   mz.position.set(0, mzDef[0], mzDef[1]);
   if(kind==='dual'){ mz.position.set(0.31,0.055,-0.34); } /* la bocacha empieza en la pistola derecha; al disparar alterna de lado */
   g.add(mz);
-  var fl=new THREE.Mesh(new THREE.PlaneGeometry(kind==='sniper'||kind==='shotgun'?0.44:0.32, kind==='sniper'||kind==='shotgun'?0.44:0.32), new THREE.MeshBasicMaterial({color:0xffc46b,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+  var fl=new THREE.Mesh(new THREE.PlaneGeometry(kind==='sniper'||kind==='heavysniper'||kind==='shotgun'?0.44:0.32, kind==='sniper'||kind==='heavysniper'||kind==='shotgun'?0.44:0.32), new THREE.MeshBasicMaterial({color:0xffc46b,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
   fl.position.copy(mz.position); g.add(fl);
   var li=new THREE.PointLight(0xffb84d,0,9); li.position.copy(mz.position); g.add(li);
   /* Parte 8: el arma va más cerca de la cámara y un poco más alta, para
@@ -2429,7 +2600,7 @@ function applyDualSide(sg,side,rec,dip,adsK){
 var switchAnim={t:1,dur:0.38,from:null};
 function switchWeapon(key){
   if(game.weaponLocked) return; /* Solo sniper, Una sola bala y Juego de armas fijan el arma */
-  if(!WEAPONS[key]||key===game.weapon||!(isInLoadout(key)||bonusW1.indexOf(key)>=0)) return;
+  if(!WEAPONS[key]||key===game.weapon||carried1.indexOf(key)<0) return;
   if(switchAnim.t<0.45) return;
   weaponState[game.weapon].ammo=game.ammo; weaponState[game.weapon].reserve=game.reserve;
   var oldGun=gun;
@@ -2442,7 +2613,7 @@ function switchWeapon(key){
   sfxSwitch(); updateHUD();
 }
 function cycleWeapon(){
-  var order=getLoadoutKeys().concat(bonusW1); /* Parte 14: también las armas compradas en la tienda */
+  var order=carried1; /* Parte 15: la rueda recorre lo que llevas encima (equipamiento + caja) */
   var i=order.indexOf(game.weapon);
   if(i<0) i=0;
   switchWeapon(order[(i+1)%order.length]);
@@ -2509,8 +2680,9 @@ var MODES={
   zombies:{ key:'zombies', name:'Zombis',      maxHp:100, regen:true,  scoreMul:1, dmgMul:1,   duration:0, zombies:true }
 };
 /* Escalera del Juego de armas: de la más floja a la Ballesta final.
-   Parte 11: las 18 armas, con las 5 nuevas repartidas por la escalera. */
-var GUN_LADDER=['pistol','dual','autopistol','heavypistol','sawed','smg','carbine','rifle','bullpup','battlerifle','lever','autoshotgun','shotgun','lmg','dmr','sniper','revolver','crossbow'];
+   Parte 11: las 18 armas, con las 5 nuevas repartidas por la escalera.
+   Parte 15: la escalera recorre las 20: la Pistola ametralladora entra segunda y el Francotirador pesado casi al final. */
+var GUN_LADDER=['pistol','machinepistol','dual','autopistol','heavypistol','sawed','smg','carbine','rifle','bullpup','battlerifle','lever','autoshotgun','shotgun','lmg','dmr','sniper','heavysniper','revolver','crossbow'];
 var DUEL_TARGET=10;
 var currentMode='waves', selectedMode='waves';
 function curMode(){ return MODES[game.mode||'waves']; }
@@ -2552,7 +2724,7 @@ function comboMult2(){
 var switchAnim2={t:1,dur:0.38,from:null};
 function switchWeapon2(key){
   if(game2.weaponLocked) return;
-  if(!WEAPONS[key]||key===game2.weapon||!(isInLoadout2(key)||bonusW2.indexOf(key)>=0)) return;
+  if(!WEAPONS[key]||key===game2.weapon||carried2.indexOf(key)<0) return;
   if(switchAnim2.t<0.45) return;
   weaponState2[game2.weapon].ammo=game2.ammo; weaponState2[game2.weapon].reserve=game2.reserve;
   var oldGun=gun2;
@@ -2565,7 +2737,7 @@ function switchWeapon2(key){
   sfxSwitch(); updateHUD2();
 }
 function cycleWeapon2(){
-  var order=getLoadoutKeys2().concat(bonusW2); /* Parte 14: también las armas que J2 compre en la tienda */
+  var order=carried2; /* Parte 15: la rueda de J2 recorre lo que lleva encima */
   var i=order.indexOf(game2.weapon);
   if(i<0) i=0;
   switchWeapon2(order[(i+1)%order.length]);
@@ -2612,7 +2784,7 @@ function makePlayerBody(accentColor){
     var hg=new THREE.Group(); hg.position.set(0.14,0.28,0.44); hg.visible=false; built.spine.add(hg); /* en las manos, colgando del tronco */
     function hb(w,h,d,material,px,py,pz,rx){ var ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material); ms.position.set(px,py,pz); if(rx)ms.rotation.x=rx; ms.castShadow=true; hg.add(ms); return ms; }
     function hcyl(r,len,material,px,py,pz){ var ms=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,10),material); ms.rotation.x=Math.PI/2; ms.position.set(px,py,pz); ms.castShadow=true; hg.add(ms); return ms; }
-    if(kind==='pistol'||kind==='autopistol'||kind==='revolver'||kind==='heavypistol'||kind==='sawed'){
+    if(kind==='pistol'||kind==='autopistol'||kind==='revolver'||kind==='heavypistol'||kind==='sawed'||kind==='machinepistol'){
       hb(0.07,0.09,0.27,M.black,0,0,0.02);
       hb(0.05,0.15,0.065,M.black,0,-0.09,0.1,0.3);
       if(kind==='revolver') hcyl(0.042,0.065,M.metalLight,0,0.005,-0.03);
@@ -2678,11 +2850,10 @@ var prevZPts=0, prevZPts2=0;
 /* barra de armas: solo el equipamiento (2 grandes + pistola) */
 function buildWeaponBar(){
   ui.wbar.innerHTML='';
-  var order=getLoadoutKeys().concat(bonusW1); /* Parte 14: las compradas en la tienda también salen en la barra */
-  var nLoad=getLoadoutKeys().length;
+  var order=carried1; /* Parte 15: la barra muestra lo que llevas encima (2 grandes + pistola, también lo de la caja) */
   order.forEach(function(k,idx){
     var w=WEAPONS[k];
-    var label=idx>=nLoad?'Tienda 🛒':((idx<2)?('Grande '+(idx+1)): 'Pistola');
+    var label=(w.type==='pistol')?'Pistola':'Grande';
     var d=document.createElement('div'); d.className='plate wslot'; d.id='wslot-'+k;
     d.innerHTML='<div class="wk">'+(idx+1)+' · '+label+'</div><div class="wn">'+w.name+'</div><div class="wa"></div>';
     d.addEventListener('click',function(){ if(game.playing) switchWeapon(k); });
@@ -2692,7 +2863,7 @@ function buildWeaponBar(){
 }
 buildWeaponBar();
 function refreshWeaponBar(){
-  getLoadoutKeys().concat(bonusW1).forEach(function(k){
+  carried1.forEach(function(k){
     var el=document.getElementById('wslot-'+k); if(!el) return;
     var st=(k===game.weapon)?{ammo:game.ammo,reserve:game.reserve}:weaponState[k];
     el.classList.toggle('active', k===game.weapon);
@@ -2785,7 +2956,7 @@ function updateHUD(){
   ui.wmode.textContent=cw.mode+' · '+cw.name;
   refreshWeaponBar();
   ui.kills.textContent=game.kills;
-  /* Parte 14: puntos de tienda 🪙 del J1, con su saltito al ganarlos */
+  /* Parte 15: puntos 🪙 del J1 para la caja misteriosa, con su saltito al ganarlos */
   if(ui.zpts){ var zp1=game.zpoints||0; ui.zpts.textContent=zp1;
     if(zp1!==prevZPts){ prevZPts=zp1; var zb1=document.getElementById('zPts'); if(zb1){ zb1.classList.remove('bump'); void zb1.offsetWidth; zb1.classList.add('bump'); } } }
   if(game.mode==='time'){ ui.waveLbl.textContent='Enemigos'; ui.wave.textContent=aliveCount(); }
@@ -2852,104 +3023,198 @@ function updateHUD2(){
 /* ================= DUELO 1vs1: DAÑO ENTRE JUGADORES (Parte 7) ================= */
 /* En el duelo las paredes SÍ paran las balas: si hay escenario más cerca
    que el cuerpo del rival, el tiro se queda en la pared. */
-/* ================= TIENDA DEL MODO ZOMBIS (Parte 14) =================
-   Los zombis sueltan 🪙 al caer (damageEnemy los suma a quien consigue
-   la baja) y con ellos se compra sin salir de la partida: munición,
-   botiquín, chaleco y armas que no llevabas en el equipamiento — esas
-   quedan tuyas el resto de la partida y entran en tu rueda de armas.
-   J1 abre con la tecla B (o el botón 🛒 en móvil) y J2 con el botón B
-   del mando; cada uno ve SU panel con SUS puntos. En 1 jugador el
-   mundo se pausa mientras la tienda está abierta (shopFrozen frena
-   el bucle); en pantalla dividida no se pausa, pero comprar es cosa
-   de dos toques para no quedarse vendido. */
-var shopOpen={1:false,2:false};
-var shopSel={1:0,2:0};
-var shopPadNavT=0;
-var SHOP_ITEMS=[
-  { id:'ammo', name:'Munición a tope', desc:'La reserva de TODAS tus armas vuelve a su máximo', price:150 },
-  { id:'heal', name:'Botiquín', desc:'+50 de salud al instante', price:100 },
-  { id:'vest', name:'Chaleco pesado', desc:'+50 de salud máxima y +50 de salud al momento', price:400 },
-  { id:'w1', name:'Ametralladora', desc:'Arma nueva para ti, cargada y lista para usar', price:600, weapon:'lmg' },
-  { id:'w2', name:'Escopeta auto', desc:'Arma nueva para ti, cargada y lista para usar', price:500, weapon:'autoshotgun' },
-  { id:'w3', name:'Francotirador', desc:'Arma nueva para ti, cargada y lista para usar', price:700, weapon:'sniper' },
-  { id:'w4', name:'Ballesta', desc:'Arma nueva para ti, cargada y lista para usar', price:800, weapon:'crossbow' }
-];
-function shopFrozen(){ return shopOpen[1]&&!splitMode&&game.playing; }
-function shopState(who){ return who===2?{ g:game2, ws:weaponState2, bonus:bonusW2 }:{ g:game, ws:weaponState, bonus:bonusW1 }; }
-function shopCanBuy(who,it){
-  var s=shopState(who);
-  if((s.g.zpoints||0)<it.price) return false;
-  if(it.id==='heal') return s.g.hp<s.g.maxHp;
-  if(it.id==='vest') return s.g.maxHp<250;
-  if(it.weapon) return !(who===2?isInLoadout2(it.weapon):isInLoadout(it.weapon))&&s.bonus.indexOf(it.weapon)<0;
-  return true;
+/* ================= CAJA MISTERIOSA DEL MODO ZOMBIS (Parte 15) =================
+   Como en Call of Duty: NO hay tienda ni lista de precios. En cada mapa
+   de Zombis hay UNA caja misteriosa en un lugar fijo, con su letrero,
+   su haz de luz dorado y su anillo en el suelo, que se ve desde lejos.
+   El jugador se acerca, pulsa E (J1, o el botón 🎁 en móvil) o el botón
+   B del mando (J2), paga 🪙 950 y la caja sortea un ARMA ALEATORIA de
+   todo el arsenal (también las 2 nuevas) mientras su tapa se abre y el
+   arma ganadora sube flotando sobre ella.
+   Reglas del sorteo:
+   · Nunca toca un arma que ya llevas: el sorteo elige entre las demás.
+   · El límite de siempre manda: 2 grandes + 1 pistola. Si el arma que
+     toca es de un tipo que ya va lleno, SUSTITUYE a la de ese tipo que
+     llevas en la mano (o a la primera de ese tipo si llevas la otra en
+     la mano). Nunca se llevan más de 2 grandes y 1 pequeña.
+   · Si ya llevas las 20 armas (no cabe ninguna), la caja devuelve
+     munición a tope para todo lo que llevas.
+   · En 1 jugador el mundo se PAUSA mientras la caja sortea (boxFrozen
+     frena el bucle, como hacía la tienda); en pantalla dividida el
+     mundo sigue y cada jugador usa la caja con SUS puntos. */
+var BOX_PRICE=950, BOX_RANGE=3.4;
+var boxPos=null, boxGroup=null, boxLid=null, boxLight=null, boxRing=null, boxBeam=null, boxDisplay=null, boxDisplayCache={};
+var boxRoll=null; /* {who,t,dur,key,swapT,cur,phase} */
+function boxFrozen(){ return !!boxRoll&&boxRoll.who===1&&!splitMode&&game.playing; }
+function boxDist(who){
+  if(!boxPos) return 1e9;
+  var p=who===2?player2.pos:player.pos;
+  return Math.hypot(p.x-boxPos.x,p.z-boxPos.z);
 }
-function shopWhy(who,it){
-  var s=shopState(who);
-  if(it.weapon&&((who===2?isInLoadout2(it.weapon):isInLoadout(it.weapon))||s.bonus.indexOf(it.weapon)>=0)) return 'Ya es tuya';
-  if(it.id==='heal'&&s.g.hp>=s.g.maxHp) return 'Salud llena';
-  if(it.id==='vest'&&s.g.maxHp>=250) return 'Al máximo';
-  return 'Te faltan 🪙';
+/* Letreros con texto: lienzo 2D a textura, como los carteles de
+   distancia del Campo de tiro. Lo usan la caja y el hospital. */
+function signTexture(text,bg,fg){
+  var c=document.createElement('canvas'); c.width=512; c.height=128; var x=c.getContext('2d');
+  x.fillStyle=bg; x.fillRect(0,0,512,128);
+  x.strokeStyle=fg; x.lineWidth=6; x.strokeRect(9,9,494,110);
+  x.fillStyle=fg; x.font='900 '+(text.length>10?46:64)+'px Arial'; x.textAlign='center'; x.textBaseline='middle';
+  x.fillText(text,256,68);
+  return new THREE.CanvasTexture(c);
 }
-function renderShop(who){
-  var grid=document.getElementById('shopGrid'+who); if(!grid) return;
-  var s=shopState(who);
-  var ptsEl=document.getElementById('shopPts'+who); if(ptsEl) ptsEl.textContent=s.g.zpoints||0;
-  grid.innerHTML='';
-  SHOP_ITEMS.forEach(function(it,idx){
-    var can=shopCanBuy(who,it);
-    var b=document.createElement('button'); b.type='button';
-    b.className='shopItem'+(shopSel[who]===idx?' sel':'')+(can?'':' cant');
-    b.innerHTML='<div class="siTop"><b>'+it.name+'</b><span class="price">🪙 '+it.price+'</span></div><span>'+it.desc+'</span>'+(can?'':'<span class="why">'+shopWhy(who,it)+'</span>')+(who===1?'<span class="key">Tecla '+(idx+1)+'</span>':'');
-    b.addEventListener('click',function(){ shopSel[who]=idx; buyShopItem(who,idx); });
-    grid.appendChild(b);
+function wallSign(text,x,y,z,ry,w,bg,fg){
+  var sm=new THREE.Mesh(new THREE.PlaneGeometry(w,w/4), new THREE.MeshBasicMaterial({map:signTexture(text,bg,fg)}));
+  sm.position.set(x,y,z); if(ry) sm.rotation.y=ry; mapGroup.add(sm); return sm;
+}
+/* La caja en sí: cofre de madera con bandas doradas, una placa con «?»
+   que brilla, la tapa que se abre al sortear, un poste con el letrero
+   CAJA MISTERIOSA, haz de luz hacia el cielo, luz cálida y anillo
+   dorado en el suelo. Su collider es pequeño y no tapa rutas: los
+   zombis la rodean con su A* como cualquier obstáculo. */
+function buildMysteryBox(x,z){
+  var g=new THREE.Group(); g.position.set(x,0,z); mapGroup.add(g);
+  var woodM=mat(0x4a3421,0.85), trimM=mat(0xd8a722,0.35,0.8), darkM=mat(0x1c1a16,0.7);
+  var base=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.95,1.05),woodM);
+  base.position.y=0.48; base.castShadow=true; base.receiveShadow=true; g.add(base);
+  [-0.56,0,0.56].forEach(function(bx){
+    var band=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.97,1.07),trimM); band.position.set(bx,0.48,0); g.add(band);
   });
+  var plate=new THREE.Mesh(new THREE.PlaneGeometry(0.52,0.52), new THREE.MeshBasicMaterial({map:signTexture('?','#3a2c07','#ffd94d')}));
+  plate.position.set(0,0.52,0.54); g.add(plate);
+  var lid=new THREE.Group(); lid.position.set(0,0.95,-0.5); g.add(lid);
+  var lidM=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.12,1.05),woodM);
+  lidM.position.set(0,0.06,0.5); lidM.castShadow=true; lid.add(lidM);
+  var lidBand=new THREE.Mesh(new THREE.BoxGeometry(1.74,0.13,0.12),trimM); lidBand.position.set(0,0.06,0.5); lid.add(lidBand);
+  var post=new THREE.Mesh(new THREE.BoxGeometry(0.12,1.7,0.12),darkM);
+  post.position.set(0,1.75,-0.66); post.castShadow=true; g.add(post);
+  var sign=new THREE.Mesh(new THREE.PlaneGeometry(3.6,0.9), new THREE.MeshBasicMaterial({map:signTexture('🎁 CAJA MISTERIOSA','#241a04','#ffd94d'),side:THREE.DoubleSide}));
+  sign.position.set(0,2.85,-0.66); g.add(sign);
+  var beam=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.55,7.5,12,1,true), new THREE.MeshBasicMaterial({color:0xffd94d,transparent:true,opacity:0.12,side:THREE.DoubleSide,depthWrite:false}));
+  beam.position.y=4.6; g.add(beam);
+  var li=new THREE.PointLight(0xffc94d,1.1,11); li.position.set(0,1.7,0.7); g.add(li);
+  var ring=new THREE.Mesh(new THREE.RingGeometry(1.3,1.55,28), new THREE.MeshBasicMaterial({color:0xffd94d,transparent:true,opacity:0.5,side:THREE.DoubleSide,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2; ring.position.y=0.03; g.add(ring);
+  var disp=new THREE.Group(); disp.position.set(0,1.6,0); g.add(disp);
+  addCollider(x,z,1.8,1.2);
+  boxGroup=g; boxPos={x:x,z:z}; boxLid=lid; boxLight=li; boxRing=ring; boxBeam=beam; boxDisplay=disp; boxDisplayCache={};
 }
-function openShop(who){
-  if(!game.playing||!curMode().zombies) return;
-  if(who===1&&game.dead) return;
-  if(who===2&&(!splitMode||game2.dead)) return;
-  shopOpen[who]=true; shopSel[who]=0;
-  if(who===1) firing=false; else firing2=false;
-  renderShop(who);
-  var p=document.getElementById('shop'+who); if(p){ p.classList.add('open'); p.setAttribute('aria-hidden','false'); }
-  sfxSwitch();
-}
-function closeShop(who){
-  if(!shopOpen[who]) return;
-  shopOpen[who]=false;
-  var p=document.getElementById('shop'+who); if(p){ p.classList.remove('open'); p.setAttribute('aria-hidden','true'); }
-}
-function toggleShop(who){ if(shopOpen[who]) closeShop(who); else openShop(who); }
-function buyShopItem(who,idx){
-  var it=SHOP_ITEMS[idx]; if(!it) return;
-  var s=shopState(who);
-  if(!shopCanBuy(who,it)){ sfxDry(); renderShop(who); return; }
-  s.g.zpoints=(s.g.zpoints||0)-it.price;
-  if(it.id==='ammo'){
-    for(var k in s.ws){ if(s.ws[k].reserve>=0) s.ws[k].reserve=WEAPONS[k].startReserve; }
-    if(s.ws[s.g.weapon].reserve>=0) s.g.reserve=s.ws[s.g.weapon].reserve;
-  } else if(it.id==='heal'){
-    s.g.hp=Math.min(s.g.maxHp,s.g.hp+50);
-  } else if(it.id==='vest'){
-    s.g.maxHp+=50; s.g.hp=Math.min(s.g.maxHp,s.g.hp+50);
-  } else if(it.weapon){
-    s.bonus.push(it.weapon);
-    s.ws[it.weapon]={ ammo:WEAPONS[it.weapon].mag, reserve:WEAPONS[it.weapon].startReserve };
-    if(who===1){ buildWeaponBar(); forceWeapon1(it.weapon); } else forceWeapon2(it.weapon);
+/* El arma que flota sobre la caja durante el sorteo: se reutiliza el
+   modelo de vista de cada arma, creado una vez por mapa y guardado. */
+function setBoxDisplay(kind){
+  if(!boxDisplay) return;
+  for(var k in boxDisplayCache) boxDisplayCache[k].visible=false;
+  if(!kind) return;
+  if(!boxDisplayCache[kind]){
+    var gm=makeGunModel(kind,boxDisplay);
+    gm.group.position.set(0,0,0); gm.group.rotation.set(0,0,0); gm.group.scale.set(1.5,1.5,1.5);
+    boxDisplayCache[kind]=gm.group;
   }
-  sfxSwitch(); playReal('weapon_pickup',0.45,1,0,0);
-  pushFeed((who===2?'J2 · ':'')+'🛒 '+it.name+' · −'+it.price+' 🪙','wave');
-  if(who===1) updateHUD(); else updateHUD2();
-  renderShop(who);
+  boxDisplayCache[kind].visible=true;
 }
-/* Teclas de la tienda del J1: dígitos compran al momento, flechas y
-   Enter para quien prefiera elegir antes de comprar */
-function shopKey1(code){
-  if(code==='ArrowUp'){ shopSel[1]=(shopSel[1]+SHOP_ITEMS.length-1)%SHOP_ITEMS.length; renderShop(1); }
-  else if(code==='ArrowDown'){ shopSel[1]=(shopSel[1]+1)%SHOP_ITEMS.length; renderShop(1); }
-  else if(code==='Enter'){ buyShopItem(1,shopSel[1]); }
-  else if(/^Digit[1-7]$/.test(code)){ var n=parseInt(code.slice(5),10)-1; shopSel[1]=n; buyShopItem(1,n); }
+function showBoxToast(who,txt,hold){
+  var el=document.getElementById(who===2?'boxToast2':'boxToast'); if(!el) return;
+  el.textContent=txt; el.classList.add('show');
+  if(el._t) clearTimeout(el._t);
+  el._t=setTimeout(function(){ el.classList.remove('show'); }, hold||2300);
+}
+function pickBoxWeapon(who){
+  var carried=who===2?carried2:carried1;
+  var pool=ALL_WEAPON_KEYS.filter(function(k){ return carried.indexOf(k)<0; });
+  if(!pool.length) return null; /* ya lo llevas todo: la caja dará munición */
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function tryUseBox(who){
+  if(!game.playing||!curMode().zombies||!boxPos) return;
+  var g=who===2?game2:game;
+  if(g.dead) return;
+  if(boxDist(who)>BOX_RANGE) return; /* solo junto a la caja */
+  if(boxRoll){ pushFeed('🎁 La caja está girando…',''); return; }
+  if((g.zpoints||0)<BOX_PRICE){ pushFeed((who===2?'J2 · ':'')+'🎁 Te faltan 🪙: la caja cuesta '+BOX_PRICE,''); sfxDry(); return; }
+  g.zpoints-=BOX_PRICE;
+  boxRoll={who:who,t:0,dur:2.3,key:pickBoxWeapon(who),swapT:0,cur:null,phase:'roll'};
+  if(who===1) firing=false; else firing2=false;
+  playReal('weapon_pickup',0.5,1,0,0);
+  if(who===1) updateHUD(); else updateHUD2();
+}
+function grantBoxWeapon(who,key){
+  var isP2=who===2, g=isP2?game2:game, ws=isP2?weaponState2:weaponState, carried=isP2?carried2:carried1;
+  if(!key){
+    carried.forEach(function(k){ ws[k].reserve=WEAPONS[k].startReserve; });
+    if(ws[g.weapon]) g.reserve=ws[g.weapon].reserve;
+    pushFeed((isP2?'J2 · ':'')+'🎁 ¡La caja te recarga TODA la munición!','wave');
+    showBoxToast(who,'🎁 ¡Munición a tope!');
+    playReal('weapon_pickup',0.6,1,0,0);
+    if(isP2) updateHUD2(); else updateHUD();
+    return;
+  }
+  var w=WEAPONS[key];
+  ws[key]={ammo:w.mag,reserve:w.startReserve};
+  var type=w.type, limit=(type==='pistol')?1:2, replaced=null;
+  var idxs=[]; carried.forEach(function(k,i){ if(WEAPONS[k].type===type) idxs.push(i); });
+  if(idxs.length<limit){
+    if(type==='pistol') carried.push(key);
+    else { var pi=carried.length; carried.forEach(function(k,i){ if(WEAPONS[k].type==='pistol') pi=Math.min(pi,i); }); carried.splice(pi,0,key); }
+  } else {
+    var heldIdx=carried.indexOf(g.weapon);
+    var slot=(heldIdx>=0&&WEAPONS[g.weapon].type===type)?heldIdx:idxs[0];
+    replaced=carried[slot]; carried[slot]=key;
+  }
+  pushFeed((isP2?'J2 · ':'')+'🎁 ¡Te ha tocado: '+w.name+'!'+(replaced?' (sustituye a '+WEAPONS[replaced].name+')':''),'wave');
+  showBoxToast(who,'🎁 ¡'+w.name+'!');
+  playReal('weapon_pickup',0.65,1,0,0);
+  if(replaced&&g.weapon===replaced){ if(isP2) forceWeapon2(key); else forceWeapon1(key); }
+  if(isP2) updateHUD2(); else { buildWeaponBar(); refreshWeaponBar(); updateHUD(); }
+}
+function cancelBoxRoll(){
+  if(!boxRoll) return;
+  boxRoll=null; setBoxDisplay(null);
+  if(boxLid) boxLid.rotation.x=0;
+}
+/* Cada fotograma: avisos de cercanía («Pulsa E…»), animación de la
+   caja (anillo, haz y luz respiran) y el sorteo en marcha — la tapa se
+   abre, las armas pasan flotando cada vez más despacio y al final la
+   ganadora se queda girando un momento sobre la caja. */
+function updateBox(dt){
+  var active=game.playing&&curMode().zombies&&!!boxPos;
+  if(boxGroup){
+    var tN=performance.now()/1000;
+    if(boxRing) boxRing.material.opacity=0.38+0.22*Math.sin(tN*3);
+    if(boxBeam) boxBeam.material.opacity=boxRoll?0.22:(0.11+0.04*Math.sin(tN*2.2));
+    if(boxLight) boxLight.intensity=boxRoll?1.9:(1.0+0.25*Math.sin(tN*5.3));
+    if(boxDisplay&&!boxRoll) boxDisplay.rotation.y+=dt*0.8;
+  }
+  function updPrompt(el,who){
+    if(!el) return;
+    var g=who===2?game2:game;
+    if(!active||g.dead||boxDist(who)>BOX_RANGE){ el.classList.remove('show'); return; }
+    var keyHtml=who===2?'<span class="kbd">B</span>':'<span class="kbd">E</span>';
+    if(boxRoll) el.innerHTML='🎁 La caja está girando…';
+    else if((g.zpoints||0)>=BOX_PRICE) el.innerHTML='Pulsa '+keyHtml+' para usar la <b>Caja misteriosa</b> · 🪙 '+BOX_PRICE;
+    else el.innerHTML='🎁 <b>Caja misteriosa</b> · cuesta 🪙 '+BOX_PRICE+' (tienes '+(g.zpoints||0)+')';
+    el.classList.add('show');
+  }
+  updPrompt(document.getElementById('boxPrompt'),1);
+  updPrompt(document.getElementById('boxPrompt2'),2);
+  var bb=document.getElementById('btnBox');
+  if(bb) bb.classList.toggle('show',!!(active&&!game.dead&&!boxRoll&&boxDist(1)<=BOX_RANGE));
+  if(!boxRoll) return;
+  var r=boxRoll; r.t+=dt;
+  if(boxLid) boxLid.rotation.x=-1.85*Math.min(1,r.t/0.45);
+  if(r.phase==='roll'){
+    r.swapT-=dt;
+    if(r.swapT<=0){
+      r.swapT=0.09+0.30*(r.t/r.dur); /* cada vez más despacio, como una ruleta */
+      r.cur=ALL_WEAPON_KEYS[Math.floor(Math.random()*ALL_WEAPON_KEYS.length)];
+      setBoxDisplay(r.cur);
+      playReal('dry_fire_click',0.28,1.4,0,0);
+      var tt=document.getElementById(r.who===2?'boxToast2':'boxToast');
+      if(tt){ tt.textContent='🎁 '+WEAPONS[r.cur].name+' …'; tt.classList.add('show'); if(tt._t) clearTimeout(tt._t); }
+    }
+    if(boxDisplay) boxDisplay.rotation.y+=dt*7;
+    if(r.t>=r.dur){ r.phase='show'; r.t=0; setBoxDisplay(r.key); grantBoxWeapon(r.who,r.key); }
+  } else {
+    if(boxDisplay) boxDisplay.rotation.y+=dt*1.6;
+    if(r.t>=1.5){ boxRoll=null; setBoxDisplay(null); if(boxLid) boxLid.rotation.x=0; }
+  }
 }
 
 function wallBlockPoint(rc,maxDist){
@@ -3250,7 +3515,7 @@ function showFinalStats(reason){
   updateHUD();
 }
 function endRun(reason){
-  closeShop(1); closeShop(2); /* Parte 14: al acabar, las tiendas se cierran */
+  cancelBoxRoll(); /* Parte 15: si la caja estaba girando, el sorteo se cancela */
   showScreen('home');
   game.ended=true; game.playing=false; firing=false; game.ads=false;
   if(document.exitPointerLock) document.exitPointerLock();
@@ -3311,10 +3576,11 @@ function resetGame(){
   for(var j=0;j<targets.length;j++){ targets[j].state='up'; targets[j].timer=0; targets[j].pivot.rotation.x=0; }
   game.score=0; game.hits=0; game.shots=0; game.streak=0; game.bestStreak=0; game.time=0;
   game.mode=selectedMode; game.headshots=0; game.targetHits=0; game.targetBonus=0; game.waveBonus=0;
-  /* Parte 14: la tienda empieza de cero en cada partida — sin puntos,
-     sin armas compradas y con el cartel de 🪙 solo en modo Zombis */
-  game.zpoints=0; game2.zpoints=0; bonusW1.length=0; bonusW2.length=0;
-  closeShop(1); closeShop(2);
+  /* Parte 15: cada partida empieza de cero — sin puntos 🪙, con el
+     equipamiento del Arsenal tal cual (2 grandes + 1 pistola) y la
+     caja misteriosa cerrada */
+  game.zpoints=0; game2.zpoints=0; carried1=getLoadoutKeys(); carried2=getLoadoutKeys2();
+  cancelBoxRoll();
   document.body.classList.toggle('zmode', !!curMode().zombies);
   game.combo=0; game.comboT=0; game.bestCombo=0; game.ended=false; game.bonusApplied=false;
   game.maxHp=curMode().maxHp;
@@ -3757,13 +4023,11 @@ addEventListener('keydown',function(e){
   keys[e.code]=true;
   if(e.code==='Space') e.preventDefault();
   if(!game.playing) return;
-  /* Parte 14: la tienda del J1 manda mientras está abierta — B la
-     abre y la cierra, y las demás teclas son para comprar, no para
-     cambiar de arma ni recargar a ciegas detrás del panel */
-  if(e.code==='KeyB'&&curMode().zombies){ toggleShop(1); return; }
-  if(shopOpen[1]){ shopKey1(e.code); return; }
+  /* Parte 15: la E es la tecla de interactuar — junto a la caja
+     misteriosa la usa; lejos de ella no hace nada */
+  if(e.code==='KeyE'&&curMode().zombies){ tryUseBox(1); return; }
   if(e.code==='KeyR') startReload();
-  var lo=getLoadoutKeys();
+  var lo=carried1;
   if(e.code==='Digit1'&&lo[0]) switchWeapon(lo[0]);
   if(e.code==='Digit2'&&lo[1]) switchWeapon(lo[1]);
   if(e.code==='Digit3'&&lo[2]) switchWeapon(lo[2]);
@@ -3776,7 +4040,7 @@ addEventListener('wheel',function(e){
 addEventListener('keyup',function(e){ keys[e.code]=false; });
 addEventListener('mousedown',function(e){
   if(!game.playing) return;
-  if(shopOpen[1]) return; /* Parte 14: con la tienda abierta los clics son para comprar, no para disparar */
+  if(boxFrozen()) return; /* Parte 15: mientras la caja sortea en solitario, los clics no disparan */
   if(e.button===0){ firing=true; if(!curWeapon().auto) shoot(performance.now()/1000); }
   if(e.button===2) game.ads=true;
 });
@@ -3889,7 +4153,7 @@ bindBtn('btnWeapon',function(){ if(game.playing) cycleWeapon(); });
 bindBtn('btnAds',function(){ game.ads=!game.ads; document.getElementById('btnAds').style.background=game.ads?'rgba(255,159,28,.55)':'rgba(10,10,10,.35)'; });
 bindBtn('btnJump',function(){ doJump(); });
 bindBtn('btnReload',function(){ startReload(); });
-bindBtn('btnShop',function(){ if(game.playing&&curMode().zombies) toggleShop(1); });
+bindBtn('btnBox',function(){ if(game.playing&&curMode().zombies) tryUseBox(1); });
 function doJump(){ if(player.onGround&&game.playing){ player.vel.y=5.4; player.onGround=false; } }
 
 /* ================= FLUJO DE JUEGO ================= */
@@ -4036,7 +4300,7 @@ function startGame(){
 }
 function pauseGame(){
   if(game.dead||game.ended) return;
-  closeShop(1); closeShop(2); /* Parte 14: al pausar, las tiendas se cierran */
+  cancelBoxRoll(); /* Parte 15: al pausar, el sorteo de la caja se cancela */
   showScreen('home');
   game.playing=false; firing=false; game.ads=false;
   document.getElementById('finalStats').style.display='none';
@@ -4078,11 +4342,12 @@ function animate(){
     var nowMs=performance.now();
     var dt=Math.min((nowMs-lastT)/1000,0.05); lastT=nowMs;
     var now=nowMs/1000;
-    /* Parte 14: con la tienda del J1 abierta en solitario, el mundo se
-       queda congelado (ni zombis, ni oleadas, ni regeneración avanzan)
-       para que nadie te muerda mientras compras; el render sigue para
-       que veas la partida detrás del panel */
-    if(game.playing&&!shopFrozen()){
+    /* Parte 15: mientras la caja misteriosa del J1 sortea en solitario,
+       el mundo se queda congelado (ni zombis, ni oleadas, ni
+       regeneración avanzan) para que nadie te muerda en mitad del
+       sorteo; el render y la animación de la caja siguen */
+    if(game.playing) updateBox(dt);
+    if(game.playing&&!boxFrozen()){
       game.time+=dt;
       /* --- movimiento --- */
       var fwd=0,strafe=0;
@@ -4157,19 +4422,11 @@ function animate(){
         var gp=getPad();
         /* Sin mando no se rompe nada: J2 espera quieto y el aviso queda visible hasta que se conecte uno. */
         if(padWarnEl) padWarnEl.style.display=gp?'none':'block';
-        /* Parte 14: la tienda del J2 se abre y se cierra con el botón
-           B del mando; mientras la tiene abierta, la cruceta elige y
-           A compra, y sus demás controles se quedan quietos para no
-           disparar ni saltar detrás del panel */
-        if(gp&&curMode().zombies&&padJust(gp,1)) toggleShop(2);
-        if(shopOpen[2]&&gp){
-          var navY2=padAxisAt(gp,1);
-          if(padJust(gp,12)||(navY2<-0.6&&shopPadNavT<=0)){ shopSel[2]=(shopSel[2]+SHOP_ITEMS.length-1)%SHOP_ITEMS.length; shopPadNavT=0.22; renderShop(2); }
-          else if(padJust(gp,13)||(navY2>0.6&&shopPadNavT<=0)){ shopSel[2]=(shopSel[2]+1)%SHOP_ITEMS.length; shopPadNavT=0.22; renderShop(2); }
-          if(padJust(gp,0)) buyShopItem(2,shopSel[2]);
-        }
-        if(shopPadNavT>0) shopPadNavT-=dt;
-        if(!game2.dead&&!shopOpen[2]){
+        /* Parte 15: el botón B del mando es el interactuar del J2 —
+           junto a la caja misteriosa la usa, con sus propios puntos;
+           el mundo no se pausa en pantalla dividida */
+        if(gp&&curMode().zombies&&padJust(gp,1)) tryUseBox(2);
+        if(!game2.dead){
           /* mirar: stick derecho */
           var lookX=padAxisAt(gp,2), lookY=padAxisAt(gp,3);
           var lookS=game2.ads?1.5:2.4;
@@ -4242,7 +4499,7 @@ function animate(){
         gun2.rotation.z=(game2.reloading?0.28*Math.sin(reloadP2*Math.PI):0)+game2.swayX*1.8+swK2*0.15+game2.kick;
         if(isDual2) animateDualSides(gunModels2[game2.weapon],game2,dt);
         gun2.rotation.y=game2.swayX*2.2;
-        var scoped2=game2.ads&&(game2.weapon==='sniper'||game2.weapon==='dmr'||game2.weapon==='battlerifle'||game2.weapon==='crossbow')&&!game2.dead;
+        var scoped2=game2.ads&&(game2.weapon==='sniper'||game2.weapon==='heavysniper'||game2.weapon==='dmr'||game2.weapon==='battlerifle'||game2.weapon==='crossbow')&&!game2.dead;
         ui2.scope.style.opacity=scoped2?'1':'0';
         gun2.visible=!scoped2&&!game2.dead&&(switchAnim2.t>=0.5||!switchAnim2.from);
         ui2.cross.style.opacity=game2.ads?'0':'1';
@@ -4366,9 +4623,9 @@ function animate(){
     var targetY=targetYBase+bobY2+game.swayY+breathY+airDip-landK-reloadDip+game.sprintK*0.09-(switchAnim.t<1&&!(switchAnim.t<0.5&&switchAnim.from)?swK*0.38:0);
     gun.position.x+=(targetX-gun.position.x)*Math.min(1,dt*16);
     gun.position.y+=(targetY-gun.position.y)*Math.min(1,dt*16);
-    var scoped=game.playing&&game.ads&&(game.weapon==='sniper');
+    var scoped=game.playing&&game.ads&&(game.weapon==='sniper'||game.weapon==='heavysniper');
     ui.scope.style.opacity=scoped?'1':'0';
-    if(game.weapon==='sniper') gun.visible=!scoped&&(switchAnim.t>=0.5||!switchAnim.from);
+    if(game.weapon==='sniper'||game.weapon==='heavysniper') gun.visible=!scoped&&(switchAnim.t>=0.5||!switchAnim.from);
     else if(switchAnim.t>=0.5||!switchAnim.from) gun.visible=true;
     ui.cross.style.opacity=game.ads?'0':'1';
     /* Mira dinámica y barra de recarga (Parte 10): la mira se abre al
