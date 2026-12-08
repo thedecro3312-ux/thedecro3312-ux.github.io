@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Juego FPS - Parte 7 · Duelos 1vs1, modos y armas nuevas</title>
+<title>Juego FPS - Parte 10 · Interfaz renovada y animaciones fluidas</title>
 <style>
   :root{
     --accent:#ff9f1c;
@@ -248,7 +248,7 @@
   .arsStats span b{display:block;color:#fff;font-size:12px;letter-spacing:0;}
   .arsNote{font-size:12px;color:#c9c4b2;background:rgba(255,255,255,.05);border:1px dashed rgba(232,227,213,.22);padding:8px 10px;line-height:1.45;margin:0 0 6px;}
   .arsNote b{color:var(--accent);}
-  #loadoutBar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px;}
+  #loadoutBar,#loadoutBar2{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px;}
   .loadSlot{flex:1;min-width:120px;border:1px solid var(--hud-line);background:#0f110c;padding:8px 9px;}
   .loadSlot small{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9d9887;}
   .loadSlot strong{display:block;font-size:13px;color:#fff;margin-top:2px;text-transform:uppercase;}
@@ -327,13 +327,102 @@
   #scope2 .vl{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(10,10,10,.92);}
   #scope2 .cdot{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#ff3b1f;transform:translate(-50%,-50%);}
   @media (max-width:640px){ #ammoBox2{min-width:110px;padding:6px 10px;} #ammoBig2{font-size:32px;} #healthBox2{min-width:148px;} }
+  /* ================= PARTE 10 · INTERFAZ RENOVADA Y ANIMACIONES =================
+     Placas con profundidad y esquinas suaves, salud y munición con
+     transiciones, barra de progreso de recarga, mira dinámica que se
+     abre o se cierra según lo que haces, registro de bajas a la
+     izquierda y menús con transiciones direccionales, tarjetas que se
+     elevan al pasar el cursor, marca de "elegido" y botón Jugar con
+     brillo y pulso. Todo con respeto a prefers-reduced-motion. */
+  :root{ --blue:#57b6ff; }
+  .plate{ border-radius:10px; background:linear-gradient(180deg,rgba(26,30,20,.85),var(--hud-bg)); box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+  #topbar .cell.bump .val{ animation:valBump .32s ease-out; }
+  @keyframes valBump{ 0%{transform:scale(1)} 35%{transform:scale(1.3);color:var(--accent)} 100%{transform:scale(1)} }
+  #healthBarWrap,#healthBarWrap2{ border-radius:99px; overflow:hidden; box-shadow:inset 0 1px 3px rgba(0,0,0,.55); }
+  #healthBar,#healthBar2{ transition:width .22s ease; border-radius:99px; }
+  #healthBar.low{ animation:hpPulse .8s ease-in-out infinite; }
+  @keyframes hpPulse{ 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.8)} }
+  #ammoBig,#ammoBig2{ display:inline-block; }
+  #ammoBig.low,#ammoBig2.low{ animation:ammoPulse .7s ease-in-out infinite; }
+  @keyframes ammoPulse{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+  #reloadBarWrap,#reloadBarWrap2{ height:5px; background:rgba(255,255,255,.14); border-radius:99px; margin-top:7px; opacity:0; transition:opacity .15s; overflow:hidden; }
+  #reloadBar{ height:100%; width:0%; background:var(--accent); border-radius:99px; }
+  #reloadBar2{ height:100%; width:0%; background:var(--blue); border-radius:99px; }
+  /* Mira dinámica: --gap lo actualiza el bucle según movimiento y disparos */
+  #cross,#cross2{ --gap:5px; }
+  #cross .t{ transform:translateX(-50%) translateY(calc(var(--gap) * -1)); }
+  #cross .b{ transform:translateX(-50%) translateY(var(--gap)); }
+  #cross .l{ transform:translateY(-50%) translateX(calc(var(--gap) * -1)); }
+  #cross .r{ transform:translateY(-50%) translateX(var(--gap)); }
+  #cross2 .t{ transform:translateX(-50%) translateY(calc(var(--gap) * -1)); }
+  #cross2 .b{ transform:translateX(-50%) translateY(var(--gap)); }
+  #cross2 .l{ transform:translateY(-50%) translateX(calc(var(--gap) * -1)); }
+  #cross2 .r{ transform:translateY(-50%) translateX(var(--gap)); }
+  /* Registro de bajas y eventos */
+  #feed{ position:absolute; top:54px; left:10px; display:flex; flex-direction:column; gap:5px; z-index:6; max-width:min(300px,72vw); }
+  body.split #feed{ top:88px; }
+  #waveBanner{ animation:bannerIn 2.4s ease both; }
+  .feedItem{ background:rgba(16,19,13,.78); border:1px solid var(--hud-line); border-left:3px solid var(--accent); border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; letter-spacing:.04em; color:#f2efe6; animation:feedIn .25s ease-out; box-shadow:0 4px 12px rgba(0,0,0,.3); }
+  .feedItem.head{ border-left-color:var(--danger); color:#ffd9d4; }
+  .feedItem.wave{ border-left-color:var(--ok); }
+  .feedItem.out{ opacity:0; transform:translateX(-8px); transition:opacity .3s, transform .3s; }
+  @keyframes feedIn{ from{opacity:0; transform:translateX(-12px)} to{opacity:1; transform:none} }
+  @media (max-width:640px){ #feed{display:none;} }
+  /* ---------- Menú Parte 10 ---------- */
+  #overlay::before{ inset:-70px; animation:gridDrift 8s linear infinite; }
+  @keyframes gridDrift{ from{transform:translate(0,0)} to{transform:translate(47px,47px)} }
+  #card{ border-radius:14px; animation:cardIn .38s cubic-bezier(.2,.9,.25,1) both; box-shadow:0 30px 80px rgba(0,0,0,.62); }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(16px) scale(.985)} to{opacity:1; transform:none} }
+  #menuNav .navBtn{ border-radius:10px; position:relative; transition:transform .16s, border-color .16s, background .16s, box-shadow .16s; animation:navIn .4s ease-out both; }
+  #menuNav .navBtn:nth-child(2){ animation-delay:.05s; } #menuNav .navBtn:nth-child(3){ animation-delay:.1s; }
+  #menuNav .navBtn:nth-child(4){ animation-delay:.15s; } #menuNav .navBtn:nth-child(5){ animation-delay:.2s; }
+  @keyframes navIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+  #menuNav .navBtn:hover{ transform:translateY(-2px); border-color:rgba(255,159,28,.7); }
+  #menuNav .navBtn.active{ box-shadow:0 6px 16px rgba(255,159,28,.18); }
+  #menuNav .navBtn.active::after{ content:""; position:absolute; left:50%; bottom:4px; width:16px; height:3px; margin-left:-8px; border-radius:99px; background:var(--accent); }
+  .menuScreen.active{ animation:screenIn .3s cubic-bezier(.2,.85,.25,1); }
+  @keyframes screenIn{ from{opacity:0; transform:translateX(calc(var(--dir,1) * 16px))} to{opacity:1; transform:none} }
+  .menuScreen.active>*{ animation:riseIn .38s ease-out both; }
+  .menuScreen.active>*:nth-child(2){ animation-delay:.04s; } .menuScreen.active>*:nth-child(3){ animation-delay:.08s; }
+  .menuScreen.active>*:nth-child(4){ animation-delay:.12s; } .menuScreen.active>*:nth-child(5){ animation-delay:.16s; }
+  .menuScreen.active>*:nth-child(6){ animation-delay:.2s; }
+  @keyframes riseIn{ from{opacity:0; transform:translateY(7px)} to{opacity:1; transform:none} }
+  .modeBtn,.mapBtn,.playersBtn,.homeCard,.arsCard{ border-radius:10px; position:relative; transition:transform .15s, border-color .15s, background .15s, box-shadow .15s; }
+  .modeBtn:hover,.mapBtn:hover,.playersBtn:hover,.homeCard:hover,.arsCard:hover{ transform:translateY(-2px); box-shadow:0 8px 18px rgba(0,0,0,.35); }
+  .modeBtn.active,.mapBtn.active,.arsCard.selected{ box-shadow:0 0 0 1px var(--accent), 0 8px 20px rgba(255,159,28,.15); }
+  .playersBtn.active{ box-shadow:0 0 0 1px var(--blue), 0 8px 20px rgba(87,182,255,.15); }
+  .modeBtn.active::after,.mapBtn.active::after,.playersBtn.active::after{ content:"✓"; position:absolute; top:6px; right:8px; width:17px; height:17px; border-radius:50%; background:var(--accent); color:#171204; font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .playersBtn.active::after{ background:var(--blue); color:#0a1520; }
+  .homeSummary .sumCell{ border-radius:10px; }
+  #finalScore{ border-radius:10px; }
+  #finalStats .rankRow{ border-radius:10px; }
+  #rankLetter{ animation:rankPop .5s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes rankPop{ from{transform:scale(.4); opacity:0} to{transform:scale(1); opacity:1} }
+  #playBtn{ border-radius:10px; background:linear-gradient(180deg,#ffb648,#ff9f1c 55%,#ef8b00); position:relative; overflow:hidden; transition:transform .12s, filter .15s; animation:playPulse 2.8s ease-in-out infinite; }
+  #playBtn:hover{ filter:brightness(1.07); }
+  @keyframes playPulse{ 0%,100%{box-shadow:0 10px 26px rgba(255,159,28,.25)} 50%{box-shadow:0 10px 34px rgba(255,159,28,.52)} }
+  #playBtn::after{ content:""; position:absolute; top:0; bottom:0; width:55px; left:-90px; background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent); transform:skewX(-18deg); animation:shineMove 3.4s ease-in-out infinite; }
+  @keyframes shineMove{ 0%,55%{left:-90px} 85%,100%{left:115%} }
+  .wslot{ border-radius:10px; transition:transform .15s, background .15s, border-color .15s, box-shadow .15s; }
+  .wslot.active{ transform:translateY(-3px); box-shadow:0 8px 18px rgba(255,159,28,.2); }
+  .backBtn{ border-radius:8px; transition:transform .15s, border-color .15s, color .15s; }
+  .backBtn:hover{ transform:translateX(-2px); }
+  .pill{ border-radius:99px; }
+  .loadSlot{ border-radius:10px; }
+  #scorePop,#scorePop2{ font-size:22px; }
+  .tbtn{ transition:transform .1s, background .1s; }
+  .tbtn:active{ transform:scale(.93); }
+  @media (prefers-reduced-motion: reduce){
+    #overlay::before,#playBtn,#playBtn::after,#card,#menuNav .navBtn,.menuScreen.active,.menuScreen.active>*,#healthBar.low,#ammoBig.low,#ammoBig2.low,.feedItem,#rankLetter{ animation:none !important; }
+  }
+
 </style>
 </head>
 <body class="in-menu">
 <div id="game"></div>
 
 <div id="hud">
-  <div id="partTag" class="plate">FPS · <b>Parte 7</b> — Duelos 1vs1 y modos nuevos</div>
+  <div id="partTag" class="plate">FPS · <b>Parte 10</b> — Interfaz renovada, mira dinámica y animaciones fluidas</div>
   <div id="p1Tag" class="plate pTag">J1 · Teclado + ratón</div>
   <div id="p2Tag" class="plate pTag">J2 · Mando</div>
   <div id="deadMsg1" class="plate">J1 caído · Reaparece en <span id="deadT1">5</span>s</div>
@@ -346,6 +435,7 @@
   </div>
   <div id="comboBox" class="plate"><div class="cl">Multiplicador por racha</div><div class="cv" id="uiCombo">×1</div><div id="comboBarWrap"><div id="comboBar"></div></div></div>
   <div id="waveInfo" class="plate">Pulsa jugar para empezar</div>
+  <div id="feed" aria-hidden="true"></div>
   <div id="padWarn" class="plate">🎮 <b>J2 sin mando:</b> conecta un mando y pulsa cualquier botón suyo para que el Jugador 2 pueda moverse y disparar. Mientras tanto, J1 puede seguir jugando.</div>
   <div id="hint" class="plate">J1: WASD moverse · Ratón mirar<br>Click disparar · Botón der. apuntar<br>1 · 2 armas grandes · 3 pistola<br>Q / rueda cambiar · R recargar</div>
   <div id="healthBox" class="plate">
@@ -357,6 +447,7 @@
     <div class="mode" id="weaponMode">Automático · Fusil</div>
     <div><span id="ammoBig">30</span> <span id="ammoRes">/ 120</span></div>
     <div id="reloadMsg"></div>
+    <div id="reloadBarWrap"><div id="reloadBar"></div></div>
   </div>
   <div id="weaponBar"></div>
   <div id="cross"><span class="t"></span><span class="b"></span><span class="l"></span><span class="r"></span><span class="dot"></span></div>
@@ -386,6 +477,7 @@
     <div class="mode" id="weaponMode2">Automático · Fusil</div>
     <div><span id="ammoBig2">30</span> <span id="ammoRes2">/ 120</span></div>
     <div id="reloadMsg2"></div>
+    <div id="reloadBarWrap2"><div id="reloadBar2"></div></div>
   </div>
   <div id="cross2"><span class="t"></span><span class="b"></span><span class="l"></span><span class="r"></span><span class="dot"></span></div>
   <div id="hitmark2"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
@@ -407,7 +499,7 @@
   <div id="card">
     <p class="menuLabel" id="menuLabel">Menú principal</p>
     <h1>Operación <em>Arsenal</em></h1>
-    <p class="sub" style="margin-bottom:0">Cada cosa tiene su propia ventana: entra en <b style="color:#fff">Partida</b> para el modo, el mapa y los jugadores, en <b style="color:var(--accent)">Arsenal</b> para tus armas, en <b style="color:#fff">Puntuación</b> para los puntos y en <b style="color:#fff">Controles</b> para las teclas y el mando. Novedad: <b style="color:#57b6ff">Duelo 1vs1</b> en pantalla dividida (J1 contra J2, sin enemigos), modos <b style="color:#fff">Juego de armas</b>, <b style="color:#fff">Solo sniper</b> y <b style="color:#fff">Una sola bala</b>, 2 mapas nuevos de duelo y 4 armas nuevas: <b style="color:var(--accent)">13 armas y 5 mapas</b> en total. El botón <b style="color:var(--accent)">Jugar</b> queda siempre abajo.</p>
+    <p class="sub" style="margin-bottom:0">Cada cosa tiene su propia ventana: entra en <b style="color:#fff">Partida</b> para el modo, el mapa y los jugadores, en <b style="color:var(--accent)">Arsenal</b> para tus armas, en <b style="color:#fff">Puntuación</b> para los puntos y en <b style="color:#fff">Controles</b> para las teclas y el mando. Novedad: <b style="color:#57b6ff">Duelo 1vs1</b> en pantalla dividida (J1 contra J2, sin enemigos), modos <b style="color:#fff">Juego de armas</b>, <b style="color:#fff">Solo sniper</b> y <b style="color:#fff">Una sola bala</b>, 2 mapas nuevos de duelo y <b style="color:var(--accent)">18 armas y 5 mapas</b> en total. El botón <b style="color:var(--accent)">Jugar</b> queda siempre abajo. <b style="color:var(--accent)">Parte 11:</b> 5 armas nuevas — <b style="color:#fff">Carabina</b>, <b style="color:#fff">Fusil bullpup</b>, <b style="color:#fff">Escopeta de palanca</b>, <b style="color:#fff">Pistola pesada</b> y <b style="color:#fff">Recortada</b> — y <b style="color:#57b6ff">arsenal propio para el Jugador 2</b>: en la ventana Arsenal cada jugador elige sus 2 grandes y su pistola.</p>
 
     <nav class="menuNav" id="menuNav" aria-label="Ventanas del menú">
       <button type="button" class="navBtn active" data-screen="home"><span>⌂</span><b>Inicio</b></button>
@@ -428,12 +520,13 @@
       <div class="homeSummary">
         <div class="sumCell"><small>Modo elegido</small><strong id="sumMode">Oleadas</strong></div>
         <div class="sumCell"><small>Mapa elegido</small><strong id="sumMap">Campo de tiro</strong></div>
-        <div class="sumCell"><small>Equipamiento</small><strong id="sumLoadout">Fusil · Subfusil <em>+ Pistola P9</em></strong></div>
+        <div class="sumCell"><small>Equipamiento J1</small><strong id="sumLoadout">Fusil · Subfusil <em>+ Pistola P9</em></strong></div>
+        <div class="sumCell"><small>Equipamiento J2</small><strong id="sumLoadout2">Fusil · Subfusil <em>+ Pistola P9</em></strong></div>
         <div class="sumCell"><small>Jugadores</small><strong id="sumPlayers">1 jugador</strong></div>
       </div>
       <div class="homeGrid">
         <button type="button" class="homeCard" data-go="play"><span class="hcIcon">🎯</span><b>Ventana de <em>Partida</em></b><span>Elige el modo (Oleadas, Contrarreloj, Extremo, Juego de armas, Solo sniper, Una sola bala o Duelo 1vs1), el mapa (5, con la Arena y la Azotea para duelos) y los jugadores.</span></button>
-        <button type="button" class="homeCard" data-go="arsenal"><span class="hcIcon">🔫</span><b>Ventana de <em>Arsenal</em></b><span>Elige tus armas: solo puedes llevar 2 grandes y 1 pistola, de las 13 que hay en total.</span></button>
+        <button type="button" class="homeCard" data-go="arsenal"><span class="hcIcon">🔫</span><b>Ventana de <em>Arsenal</em></b><span>Elige tus armas: 2 grandes y 1 pistola de las 18 que hay. Y el Jugador 2 elige las suyas en la misma ventana.</span></button>
         <button type="button" class="homeCard" data-go="scores"><span class="hcIcon">🏆</span><b>Ventana de <em>Puntuación</em></b><span>Cuánto vale cada baja, cada diana, las rachas, los bonus y los rangos de D a S.</span></button>
         <button type="button" class="homeCard" data-go="controls"><span class="hcIcon">🎮</span><b>Ventana de <em>Controles</em></b><span>Todas las teclas y botones: moverte, apuntar, disparar, recargar y cambiar de arma.</span></button>
       </div>
@@ -448,7 +541,7 @@
         <button type="button" class="modeBtn active" data-mode="waves"><b>🌊 Oleadas</b><span>El clásico: oleadas cada vez más duras hasta que caigas. Sin límite de tiempo.</span></button>
         <button type="button" class="modeBtn" data-mode="time"><b>⏱ Contrarreloj</b><span>90 segundos y enemigos sin parar. Al acabar el tiempo, se cierra tu puntuación.</span></button>
         <button type="button" class="modeBtn" data-mode="extreme"><b>💀 Extremo</b><span>Oleadas con 60 de salud, sin regeneración y más daño enemigo. Puntos ×2.</span></button>
-        <button type="button" class="modeBtn" data-mode="gungame"><b>🔫 Juego de armas</b><span>Cada baja te cambia el arma: pasa por las 13, de la Pistola P9 a la Ballesta. Quien complete la lista con la última baja, gana.</span></button>
+        <button type="button" class="modeBtn" data-mode="gungame"><b>🔫 Juego de armas</b><span>Cada baja te cambia el arma: pasa por las 18, de la Pistola P9 a la Ballesta. Quien complete la lista con la última baja, gana.</span></button>
         <button type="button" class="modeBtn" data-mode="sniper"><b>🎯 Solo sniper</b><span>Solo el Francotirador, con munición infinita y sin poder cambiar de arma. Oleadas de puntería pura.</span></button>
         <button type="button" class="modeBtn" data-mode="onebullet"><b>💥 Una sola bala</b><span>Tu primera arma del arsenal y 1 sola bala: cada baja te da otra. Si fallas, pulsa R y busca una bala (2 s) quedándote vendido.</span></button>
         <button type="button" class="modeBtn" data-mode="duel"><b>⚔️ Duelo 1vs1</b><span>J1 contra J2 en pantalla dividida, sin enemigos: os disparáis el uno al otro. Gana quien llegue a 10 bajas. Activa solo los 2 jugadores.</span></button>
@@ -472,9 +565,9 @@
 
     <!-- VENTANA: ARSENAL -->
     <section class="menuScreen" id="screen-arsenal" data-screen-panel="arsenal">
-      <div class="screenHead"><h2>Arsenal · <em>Tus armas</em></h2><button type="button" class="backBtn" data-go="home">← Inicio</button></div>
+      <div class="screenHead"><h2>Arsenal · <em>J1 y J2, cada uno el suyo</em></h2><button type="button" class="backBtn" data-go="home">← Inicio</button></div>
       <div class="arsenalHead" style="margin-top:0">
-        <p class="secLbl" style="margin:0">Tu equipamiento</p>
+        <p class="secLbl" style="margin:0">Tu equipamiento · Jugador 1</p>
         <div class="loadoutPills"><span class="pill" id="pillPrimary">Grandes <b>2 / 2</b></span><span class="pill" id="pillPistol">Pistola <b>1 / 1</b></span></div>
       </div>
       <p class="arsNote">Toca una arma grande para equiparla o quitarla. <b>Máximo 2 grandes.</b> Si ya llevas 2, quita una antes de poner otra. La pistola se elige con un toque y siempre llevas <b>1</b>.</p>
@@ -487,6 +580,20 @@
       <div class="arsGrid" id="primaryPick"></div>
       <p class="secLbl">Pistolas — elige 1</p>
       <div class="arsGrid" id="pistolPick"></div>
+      <div class="arsenalHead" style="margin-top:24px">
+        <p class="secLbl" style="margin:0">Equipamiento del <span style="color:#57b6ff">Jugador 2</span> · mando</p>
+        <div class="loadoutPills"><span class="pill" id="pillPrimary2">Grandes <b>2 / 2</b></span><span class="pill" id="pillPistol2">Pistola <b>1 / 1</b></span></div>
+      </div>
+      <p class="arsNote">El Jugador 2 ya no copia tu arsenal: elige <b>el suyo propio</b> para la pantalla dividida y el Duelo 1vs1. También 2 grandes y 1 pistola, pero las que él quiera de las 18. Cambia de arma en partida con <b>Y / △ o RB</b> del mando.</p>
+      <div id="loadoutBar2">
+        <div class="loadSlot"><small>J2 · Grande I</small><strong id="loadSlot21">Fusil</strong></div>
+        <div class="loadSlot"><small>J2 · Grande II</small><strong id="loadSlot22">Subfusil</strong></div>
+        <div class="loadSlot pistol"><small>J2 · Pistola</small><strong id="loadSlot23">Pistola P9</strong></div>
+      </div>
+      <p class="secLbl" style="margin-top:12px">Armas grandes de J2 — elige hasta 2</p>
+      <div class="arsGrid" id="primaryPick2"></div>
+      <p class="secLbl">Pistolas de J2 — elige 1</p>
+      <div class="arsGrid" id="pistolPick2"></div>
     </section>
 
     <!-- VENTANA: PUNTUACIÓN -->
@@ -502,7 +609,7 @@
         <div><span>Precisión final ≥ 50%</span><b>+500</b></div>
         <div><span>Precisión final ≥ 70%</span><b>+1.000</b></div>
         <div><span>Modo Extremo</span><b>Todo ×2</b></div>
-        <div><span>Juego de armas</span><b>13 armas seguidas</b></div>
+        <div><span>Juego de armas</span><b>18 armas seguidas</b></div>
         <div><span>Duelo 1vs1</span><b>Gana con 10 bajas</b></div>
         <div><span>Una sola bala</span><b>Cada baja = +1 bala</b></div>
         <div><span>Rangos</span><b>D · C · B · A · S</b></div>
@@ -524,6 +631,8 @@
         <div><span>Correr / Saltar</span><b>Shift / Espacio</b></div>
         <div><span>En móvil</span><b>Joystick + botones · «Arma» cambia</b></div>
         <div><span>Pausa</span><b>Esc</b></div>
+        <div><span>Menú · Cambiar de ventana</span><b>Teclas 1 – 5</b></div>
+        <div><span>Menú · Jugar</span><b>Enter</b></div>
         <div><span>Salud</span><b>Se regenera sola (no en Extremo)</b></div>
         <div><span>Enemigos</span><b>Según el arma · 1 a la cabeza con el fusil</b></div>
         <div><span>Modo y mapa</span><b>Se eligen en la ventana Partida</b></div>
@@ -542,14 +651,14 @@
         <div><span>J2 · Cambiar de arma</span><b>Y / △ o RB</b></div>
         <div><span>J2 · Saltar</span><b>A / ✕</b></div>
         <div><span>J2 · Correr</span><b>Pulsar stick izq. (L3)</b></div>
-        <div><span>J2 · Armas</span><b>El mismo arsenal que J1</b></div>
+        <div><span>J2 · Armas</span><b>Su propio arsenal, elegido en la ventana Arsenal</b></div>
         <div><span>J2 · Si cae</span><b>Reaparece en 5 s si J1 sigue en pie</b></div>
       </div>
     </section>
 
     <div id="playDock">
       <button id="playBtn">▶ Jugar</button>
-      <p class="foot">Estás en una ventana del menú · Cambia de ventana arriba y pulsa Jugar cuando estés listo.</p>
+      <p class="foot">Estás en una ventana del menú · Teclas 1–5 cambian de ventana · Enter para jugar · El botón Jugar queda siempre abajo.</p>
     </div>
   </div>
 </div>
@@ -584,7 +693,12 @@ function sfxShot(kind){ var ac=audio(); if(!ac)return; var t=ac.currentTime;
             autoshotgun:{f0:2000,f1:150,dur:0.2,vol:0.6,osc:100,odur:0.14},
             battlerifle:{f0:2700,f1:160,dur:0.24,vol:0.62,osc:95,odur:0.18},
             crossbow:{f0:1200,f1:300,dur:0.12,vol:0.42,osc:220,odur:0.08},
-            dual:{f0:3500,f1:400,dur:0.09,vol:0.36,osc:180,odur:0.06} }[kind||'rifle'];
+            dual:{f0:3500,f1:400,dur:0.09,vol:0.36,osc:180,odur:0.06},
+            carbine:{f0:3300,f1:340,dur:0.11,vol:0.44,osc:165,odur:0.08},
+            bullpup:{f0:3100,f1:280,dur:0.13,vol:0.5,osc:140,odur:0.1},
+            lever:{f0:2200,f1:160,dur:0.2,vol:0.62,osc:100,odur:0.15},
+            heavypistol:{f0:2600,f1:200,dur:0.2,vol:0.56,osc:110,odur:0.14},
+            sawed:{f0:1900,f1:120,dur:0.26,vol:0.7,osc:85,odur:0.19} }[kind||'rifle'];
   var src=ac.createBufferSource(); src.buffer=noiseBuf(ac);
   var f=ac.createBiquadFilter(); f.type='lowpass'; f.frequency.setValueAtTime(cfg.f0,t); f.frequency.exponentialRampToValueAtTime(cfg.f1,t+cfg.dur);
   var g=ac.createGain(); g.gain.setValueAtTime(cfg.vol,t); g.gain.exponentialRampToValueAtTime(0.001,t+cfg.dur+0.02);
@@ -605,6 +719,11 @@ function sfxDry(){ var ac=audio(); if(!ac)return; var t=ac.currentTime; var o=ac
 function sfxReload(stage){ var ac=audio(); if(!ac)return; var t=ac.currentTime; var o=ac.createOscillator(); o.type='square'; o.frequency.value=stage?520:340;
   var g=ac.createGain(); g.gain.setValueAtTime(0.1,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.05);
   o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.06); }
+/* Paso del jugador (Parte 10): roce corto y grave, más marcado al esprintar */
+function sfxStep(run){ var ac=audio(); if(!ac)return; var t=ac.currentTime; var src=ac.createBufferSource(); src.buffer=noiseBuf(ac);
+  var f=ac.createBiquadFilter(); f.type='lowpass'; f.frequency.value=run?540:430;
+  var g=ac.createGain(); g.gain.setValueAtTime(run?0.05:0.034,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.07);
+  src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t); src.stop(t+0.08); }
 function sfxEnemyShot(){ var ac=audio(); if(!ac)return; var t=ac.currentTime;
   var src=ac.createBufferSource(); src.buffer=noiseBuf(ac);
   var f=ac.createBiquadFilter(); f.type='lowpass'; f.frequency.setValueAtTime(1800,t); f.frequency.exponentialRampToValueAtTime(220,t+0.1);
@@ -635,7 +754,7 @@ var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-perfo
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap; /* Parte 8: sombras suaves, mejor calidad */
 /* El mapa de sombras se refresca UNA vez por fotograma (needsUpdate en el
    bucle), no en cada render(): en pantalla dividida — obligatoria en el
    Duelo 1vs1 — hay dos render() por fotograma, y el doble pase de sombras
@@ -644,7 +763,7 @@ renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.shadowMap.autoUpdate=false;
 if('outputColorSpace' in renderer) renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.05;
+renderer.toneMappingExposure=1.12;
 container.appendChild(renderer.domElement);
 /* Si la GPU pierde el contexto WebGL (pico de carga al activar la pantalla
    dividida del duelo), la partida vuelve al menú en vez de que la ventana
@@ -654,10 +773,11 @@ renderer.domElement.addEventListener('webglcontextlost',function(e){
   if(typeof game!=='undefined'&&game&&game.playing&&typeof pauseGame==='function') pauseGame();
 });
 
-var hemi=new THREE.HemisphereLight(0xcfe4ff,0x54503c,0.75); scene.add(hemi);
+var hemi=new THREE.HemisphereLight(0xcfe4ff,0x54503c,0.88); scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xfff2d8,2.0);
 sun.position.set(35,55,20); sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
+sun.shadow.normalBias=0.02;
 sun.shadow.camera.left=-55; sun.shadow.camera.right=55; sun.shadow.camera.top=55; sun.shadow.camera.bottom=-55; sun.shadow.camera.far=160;
 sun.shadow.bias=-0.0004;
 scene.add(sun);
@@ -683,7 +803,9 @@ function groundTexture(base,rgb){
   x.fillStyle=base; x.fillRect(0,0,256,256);
   for(var i=0;i<2600;i++){ x.fillStyle='rgba('+(rgb[0]+Math.random()*60|0)+','+(rgb[1]+Math.random()*55|0)+','+(rgb[2]+Math.random()*40|0)+','+(0.12+Math.random()*0.2)+')'; x.fillRect(Math.random()*256,Math.random()*256,2,2); }
   x.strokeStyle='rgba(30,30,25,0.25)'; x.lineWidth=2; x.strokeRect(1,1,254,254);
-  var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(30,30); return t;
+  var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(30,30);
+  t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); /* suelo nítido en ángulo, sin coste extra */
+  return t;
 }
 function groundMesh(base,rgb){
   var g=new THREE.Mesh(new THREE.PlaneGeometry(240,240), new THREE.MeshStandardMaterial({map:groundTexture(base,rgb),roughness:0.97}));
@@ -976,52 +1098,72 @@ function buildSoldier(accentColor,isEnemy){
     if(part) ms.userData.part=part;
     return ms;
   }
-  /* --- piernas articuladas desde la cadera (se balancean al andar) --- */
+  /* --- piernas con TRES articulaciones (Parte 9): cadera, rodilla y
+     tobillo. Antes la pierna era una sola pieza rígida y por eso el
+     personaje se veía tieso: ahora la rodilla se dobla al dar el paso,
+     en el aire y al aterrizar, y la bota compensa para pisar plano. --- */
   function makeLeg(side){
     var hip=new THREE.Group(); hip.position.set(0.13*side,0.86,0); g.add(hip);
     bx(hip,0.20,0.16,0.24,uniform,0,-0.04,0,'body');            /* muslo alto / bolsillo */
     bx(hip,0.18,0.30,0.20,uniformD,0,-0.24,0,'body');           /* muslo */
-    bx(hip,0.20,0.11,0.07,vestM,0,-0.40,0.10,'body');           /* rodillera */
-    bx(hip,0.16,0.32,0.18,uniformD,0,-0.58,0,'body');           /* espinillera */
-    bx(hip,0.17,0.06,0.20,bootM,0,-0.72,0,'body');              /* tobillo de la bota */
-    bx(hip,0.17,0.10,0.30,bootM,0,-0.80,0.05,'body');           /* bota */
-    bx(hip,0.18,0.05,0.10,bootM,0,-0.83,0.19,'body');           /* puntera */
     bx(hip,0.06,0.20,0.22,vestM,0.11*side,-0.22,0,'body');      /* bolsillo lateral */
-    return hip;
+    if(side>0){ bx(hip,0.07,0.22,0.13,vestM,0.145,-0.16,0.03,'body'); bx(hip,0.05,0.10,0.06,bootM,0.145,-0.05,0.06,'body'); } /* funda de pistola en el muslo derecho */
+    var knee=new THREE.Group(); knee.position.set(0,-0.42,0); hip.add(knee);
+    bx(knee,0.20,0.11,0.07,vestM,0,0.02,0.10,'body');           /* rodillera */
+    bx(knee,0.085,0.07,0.02,accentM,0,0.02,0.145,'body');       /* centro de la rodillera, color del equipo */
+    bx(knee,0.16,0.30,0.18,uniformD,0,-0.17,0,'body');          /* espinillera */
+    bx(knee,0.175,0.045,0.195,vestM,0,-0.09,0,'body');          /* correa de la espinillera */
+    var foot=new THREE.Group(); foot.position.set(0,-0.35,0); knee.add(foot);
+    bx(foot,0.17,0.07,0.20,bootM,0,0.05,0,'body');              /* tobillo de la bota */
+    bx(foot,0.17,0.10,0.30,bootM,0,-0.03,0.05,'body');          /* bota */
+    bx(foot,0.18,0.05,0.10,bootM,0,-0.06,0.19,'body');          /* puntera */
+    bx(foot,0.175,0.03,0.31,vestM,0,-0.075,0.05,'body');        /* suela: toca el suelo a ras (y=0) */
+    return { hip:hip, knee:knee, foot:foot };
   }
-  var legL=makeLeg(-1), legR=makeLeg(1);
-  /* --- pelvis, cinturón y torso con chaleco táctico --- */
+  var legLo=makeLeg(-1), legRo=makeLeg(1);
+  var legL=legLo.hip, legR=legRo.hip, kneeL=legLo.knee, kneeR=legRo.knee, footL=legLo.foot, footR=legRo.foot;
+  /* --- pelvis y cinturón (fijos a la raíz) --- */
   bx(g,0.46,0.20,0.27,uniformD,0,0.92,0,'body');                /* pelvis */
   bx(g,0.49,0.09,0.30,vestM,0,1.03,0,'body');                   /* cinturón */
   bx(g,0.12,0.06,0.03,M.metalLight,0,1.03,0.155,'body');        /* hebilla */
   bx(g,0.13,0.14,0.07,vestM,-0.27,1.0,0.06,'body');             /* bolsillo del cinturón */
   bx(g,0.13,0.14,0.07,vestM, 0.27,1.0,0.06,'body');
-  bx(g,0.54,0.52,0.30,uniform,0,1.27,0,'body');                 /* torso */
-  bx(g,0.58,0.40,0.36,vestM,0,1.28,0,'body');                   /* chaleco */
-  bx(g,0.11,0.17,0.06,uniformD,-0.15,1.20,0.20,'body');         /* bolsillos del chaleco */
-  bx(g,0.11,0.17,0.06,uniformD, 0.00,1.20,0.20,'body');
-  bx(g,0.11,0.17,0.06,uniformD, 0.15,1.20,0.20,'body');
-  bx(g,0.20,0.10,0.05,uniformD,0,1.42,0.19,'body');             /* bolsillo superior */
-  bx(g,0.16,0.035,0.02,accentM,0,1.335,0.195,'body');           /* cinta de identificación */
-  bx(g,0.05,0.12,0.05,darkM,-0.22,1.42,0.17,'body');            /* radio del pecho */
-  bx(g,0.07,0.30,0.34,vestM,-0.10,1.32,0, 'body',0,0, 0.18);    /* correa izquierda */
-  bx(g,0.07,0.30,0.34,vestM, 0.10,1.32,0, 'body',0,0,-0.18);    /* correa derecha */
-  bx(g,0.30,0.08,0.32,vestM,0,1.52,0,'body');                   /* cuello del chaleco */
-  bx(g,0.13,0.10,0.13,skin,0,1.55,0,'body');                    /* cuello */
-  /* mochila con saco superior y antena */
-  bx(g,0.42,0.46,0.16,uniformD,0,1.27,-0.25,'body');
-  bx(g,0.34,0.12,0.13,uniform,0,1.55,-0.25,'body');
-  bx(g,0.16,0.18,0.05,vestM,0,1.22,-0.345,'body');
-  bx(g,0.02,0.42,0.02,darkM,0.17,1.78,-0.28,'body');
+  /* --- tronco articulado (Parte 9): todo lo que va de la cintura para
+     arriba (chaleco, mochila, brazos, cabeza y el arma en las manos)
+     cuelga de este grupo, que pivota en la cintura: así el tronco se
+     inclina al correr, se agacha al aterrizar, respira en reposo y
+     acompaña la puntería, en vez de ir pegado y rígido a las piernas.
+     Las Y de estas piezas van relativas a la cintura (1,27 → 0,29). --- */
+  var spine=new THREE.Group(); spine.position.set(0,0.98,0); g.add(spine);
+  bx(spine,0.54,0.52,0.30,uniform,0,0.29,0,'body');              /* torso */
+  bx(spine,0.58,0.40,0.36,vestM,0,0.30,0,'body');                /* chaleco */
+  bx(spine,0.11,0.17,0.06,uniformD,-0.15,0.22,0.20,'body');      /* bolsillos del chaleco */
+  bx(spine,0.11,0.17,0.06,uniformD, 0.00,0.22,0.20,'body');
+  bx(spine,0.11,0.17,0.06,uniformD, 0.15,0.22,0.20,'body');
+  bx(spine,0.20,0.10,0.05,uniformD,0,0.44,0.19,'body');          /* bolsillo superior */
+  bx(spine,0.16,0.035,0.02,accentM,0,0.355,0.195,'body');        /* cinta de identificación */
+  bx(spine,0.05,0.12,0.05,darkM,-0.22,0.44,0.17,'body');         /* radio del pecho */
+  bx(spine,0.045,0.045,0.02,lensM,-0.22,0.545,0.185,'body');     /* luz de la radio: brilla con el color del equipo */
+  bx(spine,0.07,0.30,0.34,vestM,-0.10,0.34,0, 'body',0,0, 0.18); /* correa izquierda */
+  bx(spine,0.07,0.30,0.34,vestM, 0.10,0.34,0, 'body',0,0,-0.18); /* correa derecha */
+  bx(spine,0.30,0.08,0.32,vestM,0,0.54,0,'body');                /* cuello del chaleco */
+  bx(spine,0.13,0.10,0.13,skin,0,0.57,0,'body');                 /* cuello */
+  /* mochila con saco superior, panel del equipo y antena */
+  bx(spine,0.42,0.46,0.16,uniformD,0,0.29,-0.25,'body');
+  bx(spine,0.34,0.12,0.13,uniform,0,0.57,-0.25,'body');
+  bx(spine,0.16,0.18,0.05,vestM,0,0.24,-0.345,'body');
+  bx(spine,0.30,0.10,0.02,accentM,0,0.38,-0.345,'body');         /* panel trasero del equipo */
+  bx(spine,0.02,0.42,0.02,darkM,0.17,0.80,-0.28,'body');
   /* --- brazos en postura de agarre: las dos manos sujetan el arma ---
      Derecha en la empuñadura (codo bajo, antebrazo doblado hacia arriba)
      e izquierda adelantada bajo el guardamanos, cruzando el pecho. Los
      ángulos dejan los guantes justo sobre el arma del cuerpo. */
   function makeArm(side){
-    var sh=new THREE.Group(); sh.position.set(0.35*side,1.44,0.01); g.add(sh);
+    var sh=new THREE.Group(); sh.position.set(0.35*side,0.46,0.01); spine.add(sh);
     if(side>0){ sh.rotation.set(-0.20,-0.40,-0.11); }
     else      { sh.rotation.set(-1.18, 0.35, 0.50); }
     bx(sh,0.17,0.11,0.27,uniformD,0,0.03,0,'body');              /* hombrera */
+    bx(sh,0.19,0.05,0.29,accentM,0,0.095,0,'body');              /* tapa del hombro, color del equipo */
     bx(sh,0.05,0.045,0.02,accentM,0,0.045,0.135,'body');         /* franja de la hombrera */
     bx(sh,0.14,0.30,0.15,uniform,0,-0.17,0,'body');              /* brazo */
     bx(sh,0.155,0.10,0.165,vestM,0,-0.33,-0.01,'body');          /* codera */
@@ -1029,11 +1171,13 @@ function buildSoldier(accentColor,isEnemy){
     bx(fo,0.12,0.30,0.13,uniform,0,-0.14,0,'body');              /* antebrazo */
     bx(fo,0.125,0.05,0.135,gloveM,0,-0.27,0,'body');             /* muñequera */
     bx(fo,0.115,0.13,0.12,gloveM,0,-0.35,0,'body');              /* guante */
-    return sh;
+    bx(fo,0.12,0.04,0.125,accentM,0,-0.315,0,'body');            /* nudillera del equipo */
+    return { sh:sh, fo:fo };
   }
-  var armL=makeArm(-1), armR=makeArm(1);
+  var armLo=makeArm(-1), armRo=makeArm(1);
+  var armL=armLo.sh, armR=armRo.sh, foreL=armLo.fo, foreR=armRo.fo;
   /* --- cabeza con casco completo --- */
-  var hg=new THREE.Group(); hg.position.set(0,1.68,0); g.add(hg);
+  var hg=new THREE.Group(); hg.position.set(0,0.70,0); spine.add(hg);
   var head=bx(hg,0.30,0.32,0.30,skin,0,0,0,'head');
   bx(hg,0.20,0.09,0.28,skinD,0,-0.145,0.01,'head');             /* mandíbula */
   bx(hg,0.05,0.06,0.03,skinD,0,-0.04,0.16,'head');              /* nariz */
@@ -1047,23 +1191,97 @@ function buildSoldier(accentColor,isEnemy){
   bx(hg,0.06,0.17,0.24,helmM, 0.205,0.0,0,'head');
   bx(hg,0.07,0.05,0.07,darkM,0,0.335,0.10,'head');              /* linterna del casco */
   bx(hg,0.20,0.12,0.05,helmM,0,0.16,-0.20,'head');              /* bolsillo trasero */
-  return { group:g, legL:legL, legR:legR, armL:armL, armR:armR, headG:hg, head:head };
+  bx(hg,0.05,0.03,0.02,lensM,0.13,0.24,-0.20,'head');           /* luz trasera del casco */
+  return { group:g, spine:spine, spineY:0.98, legL:legL, legR:legR, kneeL:kneeL, kneeR:kneeR, footL:footL, footR:footR, armL:armL, armR:armR, foreL:foreL, foreR:foreR, headG:hg, head:head };
 }
-/* Balanceo de piernas y brazos al caminar (jugadores y enemigos) */
-function animateSoldierLimbs(s,bob,amp){
-  if(!s||!s.legL) return;
-  var sw=Math.sin(bob)*(amp||0.5);
-  s.legL.rotation.x=sw; s.legR.rotation.x=-sw;
-  /* los brazos NO se sueltan del arma: solo un balanceo mínimo de 0.03
-     alrededor de la postura de agarre de buildSoldier */
-  s.armL.rotation.x=-1.18+Math.sin(bob)*0.03;
-  s.armR.rotation.x=-0.20-Math.sin(bob)*0.03;
+/* ============ ANIMACIÓN COMPLETA DEL PERSONAJE (Parte 9) ============
+   Antes las piernas eran una pieza rígida con un balanceo fijo: el
+   personaje se veía tieso, en el aire se quedaba congelado a media
+   zancada y el compañero ni lo veía saltar. Ahora cada soldado lleva su
+   propio estado de animación y mezcla posturas según lo que hace:
+   · Caminar/correr: zancada con rodilla que se dobla al adelantar la
+     pierna y tobillo que compensa; la fase avanza con la velocidad real.
+   · En el aire: postura de salto (pierna adelantada recogida, la otra
+     atrás; al caer, las piernas se estiran buscando el suelo).
+   · Aterrizaje: agachada con las dos rodillas y el tronco inclinado,
+     que se recupera en medio segundo.
+   · Reposo: respiración, balanceo leve del tronco y micro-movimientos,
+     para que quieto tampoco parezca un maniquí.
+   · La cabeza y el tronco siguen la puntería (aimPitch): el compañero
+     ve si miras arriba o abajo. Al ametrallar de lado el tronco se
+     ladea, al recargar la mano derecha trabaja y al disparar el cuerpo
+     absorbe un poco del retroceso.
+   Devuelve el rebote vertical del cuerpo para sumarlo a la posición. */
+function animateSoldierLimbs(s,dt,o){
+  if(!s||!s.legL) return 0;
+  o=o||{}; dt=dt||0.016;
+  if(!s.anim) s.anim={ phase:Math.random()*6, speedK:0, airK:0, landK:0, wasAir:false, t:Math.random()*10 };
+  var a=s.anim; a.t+=dt;
+  var speed=o.speed||0, grounded=o.grounded!==false, velY=o.velY||0, dead=!!o.dead;
+  if(a.wasAir&&grounded&&!dead) a.landK=1;                 /* acaba de tocar el suelo */
+  a.wasAir=!grounded;
+  a.landK=Math.max(0,a.landK-dt*4.2);
+  var lk=a.landK, lkE=lk*lk*(3-2*lk);
+  var targetK=dead?0:(grounded?Math.min(1.3,speed/5.2):a.speedK);
+  a.speedK+=(targetK-a.speedK)*Math.min(1,dt*9);
+  var sk=a.speedK;
+  a.airK+=(((grounded||dead)?0:1)-a.airK)*Math.min(1,dt*8);
+  var ak=a.airK;
+  if(grounded&&speed>0.25&&!dead) a.phase+=dt*speed*1.8;   /* la zancada sigue a la velocidad real */
+  var ph=a.phase;
+  /* --- piernas caminando: muslo, rodilla (pico a media zancada) y tobillo --- */
+  var spK=Math.max(0,Math.min(1,(sk-0.85)/0.45)); /* esprint (Parte 10): zancada más amplia y cuerpo echado hacia adelante */
+  var wA=0.60*Math.min(1.15,sk)+0.28*spK, wB=1.05*Math.min(1,sk)+0.25*spK;
+  var thL=Math.sin(ph)*wA,            thR=-Math.sin(ph)*wA;
+  var knL=Math.max(0,-Math.cos(ph))*wB+0.04, knR=Math.max(0,Math.cos(ph))*wB+0.04;
+  /* --- postura en el aire: subiendo recoge, cayendo se estira --- */
+  var tuck=Math.max(-1,Math.min(1,velY/5.5));
+  var aThL=-0.55-0.22*Math.max(0,tuck),  aKnL=0.95+0.40*tuck;
+  var aThR= 0.48-0.14*Math.max(0,tuck),  aKnR=0.40-0.22*tuck;
+  thL=thL*(1-ak)+aThL*ak; thR=thR*(1-ak)+aThR*ak;
+  knL=knL*(1-ak)+aKnL*ak; knR=knR*(1-ak)+aKnR*ak;
+  /* --- aterrizaje: las dos rodillas ceden y el muslo adelanta --- */
+  thL-=0.38*lkE; thR-=0.38*lkE; knL+=0.80*lkE; knR+=0.80*lkE;
+  if(dead){ thL=0.10; thR=-0.06; knL=0.30; knR=0.18; }
+  s.legL.rotation.x=thL; s.legR.rotation.x=thR;
+  if(s.kneeL){ s.kneeL.rotation.x=knL; s.kneeR.rotation.x=knR; }
+  if(s.footL){
+    s.footL.rotation.x=-(thL+knL)*0.45+Math.sin(ph)*0.10*sk*(1-ak)+ak*0.15;
+    s.footR.rotation.x=-(thR+knR)*0.45-Math.sin(ph)*0.10*sk*(1-ak)+ak*0.10;
+  }
+  /* --- tronco: inclinación al correr y en el aire, agachada al caer,
+     respiración en reposo, ladeo al ametrallar y puntería --- */
+  var aimP=o.aimPitch||0, recoil=o.recoil||0, strafe=o.strafe||0;
+  if(s.spine){
+    s.spine.rotation.x=0.10*Math.min(1,sk)*(1-ak)+0.14*ak+0.22*lkE+Math.sin(a.t*1.8)*0.012-aimP*0.16-recoil*0.05+0.15*spK-(o.flinch||0)*0.30+(dead?0.05:0);
+    s.spine.rotation.z=-strafe*0.07*Math.min(1,sk)+Math.sin(ph)*0.035*sk*(1-ak)+Math.sin(a.t*0.45)*0.010;
+    s.spine.rotation.y=-strafe*0.05*Math.min(1,sk);
+    s.spine.position.y=(s.spineY||0.98)-lkE*0.13+Math.sin(ph*2)*0.018*sk*(1-ak)+Math.sin(a.t*1.8)*0.005;
+  }
+  /* --- brazos: no sueltan el arma, pero acompañan la zancada, suben un
+     poco en el aire, ceden al aterrizar y absorben el retroceso. Al
+     recargar, el antebrazo derecho hace el gesto de cambiar el cargador --- */
+  var armSway=Math.sin(ph)*0.045*sk*(1-ak)*(1+spK*1.7); var flK=o.flinch||0;
+  var rp=o.reloadP||0, rBend=(rp>0&&rp<1)?Math.sin(rp*Math.PI):0;
+  s.armL.rotation.x=-1.18+armSway-ak*0.14-lkE*0.10-recoil*0.04-flK*0.16+(dead?-0.55:0);
+  s.armR.rotation.x=-0.20-armSway-ak*0.10-lkE*0.10-recoil*0.06+rBend*0.30-flK*0.20+(dead?-0.10:0);
+  if(s.foreL) s.foreL.rotation.x=-0.31+Math.sin(ph)*0.05*sk*(1-ak)-ak*0.10;
+  if(s.foreR) s.foreR.rotation.x=-1.56-Math.sin(ph)*0.05*sk*(1-ak)-rBend*0.55-lkE*0.12;
+  /* --- cabeza: sigue la puntería, estabiliza el ladeo del tronco,
+     asiente con la zancada y se hunde un poco al aterrizar --- */
+  if(s.headG){
+    s.headG.rotation.x=-aimP*0.55+Math.sin(ph*2)*0.02*sk*(1-ak)+lkE*0.18+ak*0.06+rBend*0.22;
+    s.headG.rotation.z=-(s.spine?s.spine.rotation.z:0)*0.55+Math.sin(a.t*0.6)*0.008;
+    s.headG.rotation.y=-strafe*0.04+Math.sin(a.t*0.4+1.7)*0.06*(1-Math.min(1,sk))*(1-ak)*(dead?0:1); /* en reposo la mirada vaga un poco: nada de maniquí */
+  }
+  /* rebote vertical del cuerpo al andar (el salto lo pone la posición) */
+  return (1-ak)*Math.abs(Math.sin(ph))*0.05*Math.min(1,sk);
 }
 function makeEnemy(x,z,hpMul,speedMul){
   var built=buildSoldier(0xb3312a,true);
   var g=built.group;
   var head=built.head;
-  var eg=new THREE.Group(); eg.position.set(0.14,1.26,0.44); g.add(eg);
+  var eg=new THREE.Group(); eg.position.set(0.14,0.28,0.44); built.spine.add(eg); /* el arma cuelga del tronco: se mueve con él */
   var ebody=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.12,0.46), M.black); ebody.castShadow=true; eg.add(ebody);
   var ehand=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.09,0.20), M.oliveDark); ehand.position.set(-0.04,-0.07,0.14); eg.add(ehand);
   var egrip=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.13,0.06), M.black); egrip.position.set(0.03,-0.11,-0.04); eg.add(egrip);
@@ -1083,12 +1301,23 @@ function makeEnemy(x,z,hpMul,speedMul){
   var barFg=new THREE.Mesh(fgGeo, new THREE.MeshBasicMaterial({color:0x9bc53d,depthWrite:false}));
   barFg.position.set(-0.43,0,0.001); bar.add(barFg);
   g.position.set(x,0,z); scene.add(g);
-  var e={ group:g, head:head, bar:bar, barFg:barFg, muzzle:eMuzzle, flash:eFlash,
-          legL:built.legL, legR:built.legR, armL:built.armL, armR:built.armR, headG:built.headG,
+  /* Materiales del soldado para el destello rojo al recibir daño. Las
+     piezas que usan materiales compartidos (M.*) se clonan solo para
+     este enemigo: si no, el destello teñiría a todos a la vez. */
+  var mats=[], sharedMap={}, sharedMats=[]; for(var mk in M) sharedMats.push(M[mk]);
+  g.traverse(function(o){
+    if(!o.isMesh||!o.material) return;
+    var si=sharedMats.indexOf(o.material);
+    if(si>=0){ if(!sharedMap[si]) sharedMap[si]=o.material.clone(); o.material=sharedMap[si]; }
+    if(o.material.emissive&&mats.indexOf(o.material)<0) mats.push(o.material);
+  });
+  var e={ group:g, head:head, bar:bar, barFg:barFg, muzzle:eMuzzle, flash:eFlash, mats:mats, hitT:0, deathVX:0, deathVZ:0,
+          legL:built.legL, legR:built.legR, kneeL:built.kneeL, kneeR:built.kneeR, footL:built.footL, footR:built.footR,
+          armL:built.armL, armR:built.armR, foreL:built.foreL, foreR:built.foreR, headG:built.headG, spine:built.spine, spineY:built.spineY,
           hp:Math.round(100*hpMul), maxHp:Math.round(100*hpMul),
           speed:(2.1+Math.random()*0.9)*speedMul, state:'alive', deathT:0, flashT:0,
           shootT:1+Math.random()*1.6, burstLeft:0, burstT:0,
-          strafeDir:Math.random()<0.5?-1:1, strafeT:1.5+Math.random()*1.5, bobP:Math.random()*7 };
+          strafeDir:Math.random()<0.5?-1:1, strafeT:1.5+Math.random()*1.5, bobP:Math.random()*7, spawnT:0, stepSign:1 };
   g.traverse(function(o){ if(o.userData && o.userData.part){ o.userData.enemy=e; enemyHitList.push(o); } });
   enemies.push(e); return e;
 }
@@ -1100,15 +1329,20 @@ function damageEnemy(e,part,point,dmgBody,dmgHead,scorer){
   if(e.state!=='alive') return;
   var sg=scorer||game; var isP2=(sg===game2);
   var dmg=part==='head'?(dmgHead||100):(dmgBody||34);
-  e.hp-=dmg; e.flashT=0.09;
+  e.hp-=dmg; e.flashT=0.09; e.hitT=0.22; /* se encoge al recibir el impacto */
   spawnSparks(point, part==='head'?10:6);
   if(e.hp<=0){
     e.state='dying'; e.deathT=0; removeEnemyHitMeshes(e);
+    /* empuje del derribo: el cuerpo sale despedido alejándose del tirador */
+    var sp=(sg===game2)?player2.pos:player.pos;
+    var dvx=e.group.position.x-sp.x, dvz=e.group.position.z-sp.z, dl=Math.hypot(dvx,dvz)||1;
+    e.deathVX=dvx/dl; e.deathVZ=dvz/dl;
     if(part==='head') sg.headshots++;
     sg.combo++; sg.comboT=4; sg.bestCombo=Math.max(sg.bestCombo,sg.combo);
     var pts=Math.round((part==='head'?150:100)*(isP2?comboMult2():comboMult())*curMode().scoreMul);
     sg.score+=pts; sg.kills++; sg.streak++; sg.bestStreak=Math.max(sg.bestStreak,sg.streak);
     sfxKill();
+    pushFeed((isP2?'J2 · ':'')+(part==='head'?'Baja a la cabeza ':'Baja ')+'+'+pts, part==='head'?'head':'');
     if(isP2) showHitmark2(true,pts); else showHitmark(true,pts);
     /* Parte 7: en Juego de armas la baja cambia el arma; en Una sola
        bala, la baja devuelve una bala al cargador (hasta 6 guardadas) */
@@ -1138,6 +1372,26 @@ function spawnSparks(p,n){
     scene.add(s); sparks.push(s);
   }
 }
+/* ---------- Polvo de los pasos (Parte 10) ----------
+   Nubecillas que nacen a ras de suelo cuando un soldado apoya un pie:
+   dan peso a la zancada de enemigos y, en pantalla dividida, a la del
+   compañero. Se expanden, suben un poco y se desvanecen. */
+var dusts=[];
+var dustGeo=new THREE.SphereGeometry(0.09,6,5);
+function spawnDust(x,z){
+  if(dusts.length>36) return;
+  var m=new THREE.Mesh(dustGeo,new THREE.MeshBasicMaterial({color:0x9a917e,transparent:true,opacity:0.32,depthWrite:false}));
+  m.position.set(x+(Math.random()-0.5)*0.3,0.08,z+(Math.random()-0.5)*0.3);
+  m.userData.life=0.55; scene.add(m); dusts.push(m);
+}
+/* Detecta el cambio de apoyo (la fase de la zancada cambia de signo)
+   en el estado de animación de un soldado y suelta el polvo a sus pies */
+function stepDust(ud,pos,dead){
+  if(!ud||!ud.anim||dead) return;
+  var sg=Math.sin(ud.anim.phase)>=0?1:-1;
+  if(ud.stepSign===undefined){ ud.stepSign=sg; return; }
+  if(sg!==ud.stepSign){ ud.stepSign=sg; if(ud.anim.speedK>0.25) spawnDust(pos.x,pos.z); }
+}
 var tracers=[];
 function spawnTracer(a,b){
   var dir=new THREE.Vector3().subVectors(b,a); var len=dir.length();
@@ -1145,7 +1399,7 @@ function spawnTracer(a,b){
   var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:0.85}));
   m.position.copy(a).addScaledVector(dir,0.5);
   m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir.clone().normalize());
-  scene.add(m); tracers.push({mesh:m,life:0.055});
+  scene.add(m); tracers.push({mesh:m,life:0.075});
 }
 var holes=[];
 var holeGeo=new THREE.CircleGeometry(0.05,10);
@@ -1155,7 +1409,7 @@ function spawnHole(p,normal){
   h.position.copy(p).addScaledVector(normal,0.012);
   h.lookAt(p.clone().add(normal));
   scene.add(h); holes.push(h);
-  if(holes.length>60){ var old=holes.shift(); scene.remove(old); }
+  if(holes.length>80){ var old=holes.shift(); scene.remove(old); }
 }
 
 /* ================= ARMAS: CONFIGURACIÓN + ARSENAL (Parte 5) ================= */
@@ -1169,13 +1423,18 @@ var WEAPONS={
   autoshotgun:{ key:'autoshotgun', type:'primary', name:'Escopeta auto', mode:'Automático', mag:10, startReserve:50, interval:0.3, reload:2.6, dmgBody:11, dmgHead:22, pellets:6, spreadHip:0.045, spreadAds:0.03, auto:true, recoil:0.85, zoomFov:54, sightY:0.105, desc:'Escopeta automática con tambor: 10 cartuchos sin bombear. Terror en pasillos y en la Azotea.', power:66, rate:'Alta', range:'Muy corta' },
   battlerifle:{ key:'battlerifle', type:'primary', name:'Fusil pesado', mode:'Semiauto', mag:20, startReserve:100, interval:0.3, reload:2.0, dmgBody:55, dmgHead:135, pellets:1, spreadHip:0.012, spreadAds:0.0012, auto:false, recoil:1.0, zoomFov:38, sightY:0.135, desc:'Calibre pesado semiautomático con mira de aumento. Dos tiros al cuerpo y a dormir.', power:55, rate:'Media', range:'Larga' },
   crossbow:{ key:'crossbow', type:'primary', name:'Ballesta', mode:'Un tiro', mag:1, startReserve:20, interval:0.6, reload:1.5, dmgBody:150, dmgHead:300, pellets:1, spreadHip:0.004, spreadAds:0.0002, auto:false, recoil:0.7, zoomFov:36, sightY:0.125, desc:'Un virote que baja de un tiro al cuerpo. Silenciosa y letal, pero recarga tras cada disparo.', power:150, rate:'Muy baja', range:'Larga' },
+  carbine:{ key:'carbine', type:'primary', name:'Carabina', mode:'Automático', mag:24, startReserve:144, interval:0.085, reload:1.35, dmgBody:30, dmgHead:92, pellets:1, spreadHip:0.009, spreadAds:0.002, auto:true, recoil:0.42, zoomFov:48, sightY:0.12, desc:'Fusil corto y ligero: se saca y se recarga en un suspiro. La mejor amiga en mapas cerrados.', power:30, rate:'Muy alta', range:'Media' },
+  bullpup:{ key:'bullpup', type:'primary', name:'Fusil bullpup', mode:'Automático', mag:35, startReserve:175, interval:0.1, reload:1.85, dmgBody:32, dmgHead:97, pellets:1, spreadHip:0.008, spreadAds:0.0013, auto:true, recoil:0.45, zoomFov:44, sightY:0.13, desc:'Cargador detrás de la empuñadura y cañón largo en cuerpo corto: preciso como un fusil de precisión, rápido como un fusil.', power:32, rate:'Alta', range:'Media-larga' },
+  lever:  { key:'lever',   type:'primary', name:'Escopeta de palanca', mode:'Palanca', mag:7, startReserve:42, interval:0.68, reload:2.2, dmgBody:16, dmgHead:31, pellets:5, spreadHip:0.04, spreadAds:0.026, auto:false, recoil:1.0, zoomFov:54, sightY:0.10, desc:'5 perdigones por tiro y palanca rápida entre disparo y disparo. Del oeste, pero pega en serio.', power:80, rate:'Media', range:'Corta' },
   pistol: { key:'pistol',  type:'pistol', name:'Pistola P9',     mode:'Semiauto',   mag:15, startReserve:90, interval:0.21, reload:1.05, dmgBody:28, dmgHead:84, pellets:1, spreadHip:0.009, spreadAds:0.003, auto:false, recoil:0.34, zoomFov:52, sightY:0.095, desc:'La de respaldo de siempre: rápida al sacar, recarga en 1 segundo.', power:28, rate:'Media', range:'Corta' },
   revolver:{ key:'revolver', type:'pistol', name:'Revólver',     mode:'Simple acción', mag:6, startReserve:48, interval:0.52, reload:2.0, dmgBody:72, dmgHead:185, pellets:1, spreadHip:0.008, spreadAds:0.0014, auto:false, recoil:1.05, zoomFov:50, sightY:0.10, desc:'Solo 6 balas, pero cada una pega como un francotirador de cerca.', power:72, rate:'Baja', range:'Media' },
   autopistol:{ key:'autopistol', type:'pistol', name:'Pistola auto', mode:'Automático', mag:24, startReserve:144, interval:0.068, reload:1.3, dmgBody:19, dmgHead:57, pellets:1, spreadHip:0.015, spreadAds:0.0055, auto:true, recoil:0.26, zoomFov:52, sightY:0.09, desc:'Automática de bolsillo. Vacía el cargador en un parpadeo.', power:19, rate:'Muy alta', range:'Corta' },
-  dual:{ key:'dual', type:'pistol', name:'Pistolas dobles', mode:'Automático', mag:30, startReserve:150, interval:0.11, reload:1.9, dmgBody:23, dmgHead:69, pellets:1, spreadHip:0.016, spreadAds:0.007, auto:true, recoil:0.3, zoomFov:54, sightY:0.085, desc:'Una en cada mano: doble cadencia y 30 balas para repartir de cerca. Estilo puro.', power:23, rate:'Muy alta', range:'Corta' }
+  dual:{ key:'dual', type:'pistol', name:'Pistolas dobles', mode:'Automático', mag:30, startReserve:150, interval:0.11, reload:1.9, dmgBody:23, dmgHead:69, pellets:1, spreadHip:0.016, spreadAds:0.007, auto:true, recoil:0.3, zoomFov:54, sightY:0.085, desc:'Una en cada mano: doble cadencia y 30 balas para repartir de cerca. Estilo puro.', power:23, rate:'Muy alta', range:'Corta' },
+  heavypistol:{ key:'heavypistol', type:'pistol', name:'Pistola pesada', mode:'Semiauto', mag:8, startReserve:64, interval:0.3, reload:1.4, dmgBody:52, dmgHead:140, pellets:1, spreadHip:0.008, spreadAds:0.0018, auto:false, recoil:0.8, zoomFov:50, sightY:0.10, desc:'Calibre grueso en tamaño pistola: dos tiros al cuerpo y a dormir. Casi un revólver, pero con 8 balas.', power:52, rate:'Media', range:'Media' },
+  sawed:{ key:'sawed', type:'pistol', name:'Recortada', mode:'Doble cañón', mag:2, startReserve:30, interval:0.45, reload:1.8, dmgBody:12, dmgHead:24, pellets:6, spreadHip:0.06, spreadAds:0.045, auto:false, recoil:1.3, zoomFov:56, sightY:0.09, desc:'Escopeta recortada de dos cañones que cabe en la funda: 6 perdigones por tiro. Solo 2 disparos, pero de cerca no hay segunda oportunidad.', power:72, rate:'Baja', range:'Muy corta' }
 };
-var PRIMARY_KEYS=['rifle','smg','shotgun','sniper','lmg','dmr','autoshotgun','battlerifle','crossbow'];
-var PISTOL_KEYS=['pistol','revolver','autopistol','dual'];
+var PRIMARY_KEYS=['rifle','smg','shotgun','sniper','lmg','dmr','autoshotgun','battlerifle','crossbow','carbine','bullpup','lever'];
+var PISTOL_KEYS=['pistol','revolver','autopistol','dual','heavypistol','sawed'];
 var ALL_WEAPON_KEYS=PRIMARY_KEYS.concat(PISTOL_KEYS);
 /* Equipamiento: máximo 2 grandes + 1 pistola */
 var loadoutPrimaries=['rifle','smg'];
@@ -1183,6 +1442,14 @@ var loadoutPistol='pistol';
 var loadoutDirty=false;
 function getLoadoutKeys(){ var a=loadoutPrimaries.slice(); a.push(loadoutPistol); return a; }
 function isInLoadout(k){ return getLoadoutKeys().indexOf(k)>=0; }
+/* Equipamiento del Jugador 2 (Parte 11): SU propio arsenal, independiente
+   del de J1. En pantalla dividida y en el Duelo 1vs1 cada uno lleva lo
+   suyo: J2 elige sus 2 grandes y su pistola en la misma ventana Arsenal. */
+var loadoutPrimaries2=['rifle','smg'];
+var loadoutPistol2='pistol';
+var loadoutDirty2=false;
+function getLoadoutKeys2(){ var a=loadoutPrimaries2.slice(); a.push(loadoutPistol2); return a; }
+function isInLoadout2(k){ return getLoadoutKeys2().indexOf(k)>=0; }
 var WEAPON_ORDER=getLoadoutKeys();
 var weaponState={};
 function resetWeaponState(){
@@ -1328,14 +1595,106 @@ function makeGunModel(kind,parentCam){
     part(new THREE.CylinderGeometry(0.026,0.026,0.15,12), M.black, 0,0.125,-0.02, Math.PI/2);
     var cl=part(new THREE.CircleGeometry(0.019,12), new THREE.MeshBasicMaterial({color:0x7fd4ff}), 0,0.125,-0.1); cl.rotation.y=Math.PI;
     part(new THREE.BoxGeometry(0.024,0.04,0.024), M.black, 0,0.075,-0.02);
+  } else if(kind==='carbine'){
+    /* Carabina (Parte 11): fusil corto, asa de transporte con alza abierta
+       y culata compacta. Rápida de sacar y de recargar. */
+    part(new THREE.BoxGeometry(0.085,0.13,0.42), M.black, 0,0,0.02);
+    part(new THREE.CylinderGeometry(0.019,0.019,0.2,10), M.metal, 0,0.03,-0.3, Math.PI/2);
+    part(new THREE.CylinderGeometry(0.03,0.03,0.06,10), M.black, 0,0.03,-0.42, Math.PI/2);
+    part(new THREE.BoxGeometry(0.055,0.17,0.09), M.metal, 0,-0.145,-0.03).rotation.x=0.14;
+    part(new THREE.BoxGeometry(0.06,0.09,0.16), M.black, 0,-0.005,0.28);
+    part(new THREE.BoxGeometry(0.055,0.14,0.07), M.black, 0,-0.12,0.14).rotation.x=0.35;
+    part(new THREE.BoxGeometry(0.07,0.085,0.2), M.oliveDark, 0,-0.005,-0.2);
+    /* asa con alza abierta: dos postes y hueco en medio, poste delantero fino */
+    part(new THREE.BoxGeometry(0.05,0.025,0.3), M.black, 0,0.115,-0.02);
+    part(new THREE.BoxGeometry(0.013,0.045,0.03), M.black, -0.022,0.09,0.08);
+    part(new THREE.BoxGeometry(0.013,0.045,0.03), M.black, 0.022,0.09,0.08);
+    part(new THREE.BoxGeometry(0.008,0.04,0.016), M.black, 0,0.085,-0.34);
+    part(new THREE.SphereGeometry(0.009,8,8), mat(0xff9f1c,0.5), 0,0.108,-0.34);
+  } else if(kind==='bullpup'){
+    /* Fusil bullpup (Parte 11): cuerpo largo y bajo, cargador DETRÁS de la
+       empuñadura (junto a la culata) y mira de punto rojo alta. */
+    part(new THREE.BoxGeometry(0.09,0.15,0.6), mat(0x33382f,0.75), 0,0,0.02);
+    part(new THREE.CylinderGeometry(0.02,0.02,0.24,10), M.metal, 0,0.035,-0.5, Math.PI/2);
+    part(new THREE.CylinderGeometry(0.032,0.032,0.07,10), M.black, 0,0.035,-0.63, Math.PI/2);
+    part(new THREE.BoxGeometry(0.055,0.14,0.075), M.black, 0,-0.125,-0.08).rotation.x=0.32; /* empuñadura delantera */
+    part(new THREE.BoxGeometry(0.06,0.2,0.1), M.metal, 0,-0.155,0.16).rotation.x=-0.12;    /* cargador trasero */
+    part(new THREE.BoxGeometry(0.075,0.13,0.2), mat(0x33382f,0.75), 0,-0.01,0.36);          /* culata */
+    part(new THREE.BoxGeometry(0.06,0.03,0.34), M.metalLight, 0,0.09,-0.08);                /* riel superior */
+    /* punto rojo abierto, como el del fusil */
+    part(new THREE.BoxGeometry(0.062,0.014,0.055), M.black, 0,0.115,-0.1);
+    part(new THREE.BoxGeometry(0.062,0.014,0.055), M.black, 0,0.165,-0.1);
+    part(new THREE.BoxGeometry(0.014,0.064,0.055), M.black, -0.027,0.14,-0.1);
+    part(new THREE.BoxGeometry(0.014,0.064,0.055), M.black, 0.027,0.14,-0.1);
+    part(new THREE.PlaneGeometry(0.042,0.038), new THREE.MeshBasicMaterial({color:0xaaccee,transparent:true,opacity:0.10,side:THREE.DoubleSide,depthWrite:false}), 0,0.14,-0.108);
+    part(new THREE.CircleGeometry(0.0055,10), new THREE.MeshBasicMaterial({color:0xff2a18,side:THREE.DoubleSide,depthWrite:false}), 0,0.14,-0.1);
+    part(new THREE.BoxGeometry(0.07,0.09,0.22), M.oliveDark, 0,-0.005,-0.3);
+  } else if(kind==='lever'){
+    /* Escopeta de palanca (Parte 11): madera, depósito tubular y la
+       palanca de anilla bajo la caja, inconfundible. */
+    part(new THREE.BoxGeometry(0.09,0.125,0.5), mat(0x4a3826,0.8), 0,0,0);
+    part(new THREE.CylinderGeometry(0.03,0.03,0.4,12), M.metal, 0,0.04,-0.42, Math.PI/2);
+    part(new THREE.CylinderGeometry(0.024,0.024,0.36,10), M.metalLight, 0,-0.03,-0.4, Math.PI/2);
+    part(new THREE.BoxGeometry(0.075,0.085,0.17), mat(0x6d562e,0.85), 0,-0.025,-0.33);
+    var leverLoop=part(new THREE.TorusGeometry(0.055,0.011,8,18), M.metal, 0,-0.115,0.06); leverLoop.rotation.x=0.25; /* la anilla de la palanca */
+    part(new THREE.BoxGeometry(0.05,0.15,0.075), mat(0x5a3a22,0.85), 0,-0.125,0.14).rotation.x=0.38;
+    part(new THREE.BoxGeometry(0.068,0.115,0.22), mat(0x4a3826,0.8), 0,-0.005,0.35);
+    part(new THREE.SphereGeometry(0.016,8,8), mat(0xd8b25a,0.35,0.8), 0,0.095,-0.6); /* grano de latón */
+    part(new THREE.BoxGeometry(0.012,0.032,0.018), M.black, -0.019,0.088,0.12); part(new THREE.BoxGeometry(0.012,0.032,0.018), M.black, 0.019,0.088,0.12);
+  } else if(kind==='heavypistol'){
+    /* Pistola pesada (Parte 11): corredera maciza, cañón largo con
+       compensador y empuñadura gruesa. Pega casi como un revólver. */
+    part(new THREE.BoxGeometry(0.078,0.1,0.33), mat(0x3c4046,0.45,0.6), 0,0.025,-0.04);
+    part(new THREE.BoxGeometry(0.062,0.075,0.12), M.metal, 0,0.015,-0.25);
+    part(new THREE.BoxGeometry(0.07,0.045,0.07), M.black, 0,0.055,-0.31); /* compensador */
+    part(new THREE.BoxGeometry(0.06,0.18,0.075), M.black, 0,-0.095,0.07).rotation.x=0.26;
+    part(new THREE.BoxGeometry(0.055,0.085,0.13), mat(0x3c4046,0.45,0.6), 0,-0.015,0.17);
+    part(new THREE.BoxGeometry(0.05,0.1,0.055), M.metal, 0,-0.155,0.03); /* cargador que asoma */
+    part(new THREE.BoxGeometry(0.013,0.038,0.02), M.black, -0.021,0.105,0.1); part(new THREE.BoxGeometry(0.013,0.038,0.02), M.black, 0.021,0.105,0.1);
+    part(new THREE.BoxGeometry(0.008,0.032,0.015), M.black, 0,0.09,-0.33);
+    part(new THREE.SphereGeometry(0.011,8,8), mat(0xff9f1c,0.5), 0,0.108,-0.33);
+  } else if(kind==='sawed'){
+    /* Recortada (Parte 11): dos cañones cortos lado a lado y empuñadura
+       de pistola. Tamaño de pistola, alma de escopeta. */
+    var sb1=part(new THREE.CylinderGeometry(0.027,0.027,0.3,12), M.metal, -0.029,0.03,-0.2, Math.PI/2);
+    var sb2=part(new THREE.CylinderGeometry(0.027,0.027,0.3,12), M.metal, 0.029,0.03,-0.2, Math.PI/2);
+    part(new THREE.BoxGeometry(0.095,0.08,0.16), mat(0x4a3826,0.8), 0,0.01,-0.02);
+    part(new THREE.BoxGeometry(0.08,0.07,0.12), mat(0x6d562e,0.85), 0,-0.03,-0.22);
+    part(new THREE.BoxGeometry(0.055,0.16,0.07), mat(0x4a3826,0.8), 0,-0.1,0.09).rotation.x=0.42;
+    part(new THREE.SphereGeometry(0.014,8,8), mat(0xd8b25a,0.35,0.8), 0,0.075,-0.13);
+    part(new THREE.BoxGeometry(0.03,0.03,0.05), M.black, 0,0.075,0.03); /* palanca de apertura */
   } else if(kind==='dual'){
-    [-0.1,0.1].forEach(function(off){
-      part(new THREE.BoxGeometry(0.065,0.085,0.27), M.black, off,0.02,-0.02);
-      part(new THREE.BoxGeometry(0.055,0.07,0.09), M.metal, off,0.01,-0.19);
-      part(new THREE.BoxGeometry(0.05,0.15,0.065), M.black, off,-0.085,0.07).rotation.x=0.28;
-      part(new THREE.BoxGeometry(0.045,0.07,0.11), M.black, off,-0.01,0.15);
-      part(new THREE.BoxGeometry(0.008,0.028,0.014), M.black, off,0.082,-0.22);
-      part(new THREE.SphereGeometry(0.01,8,8), mat(0xff9f1c,0.5), off,0.088,-0.225);
+    /* Pistolas duales (Parte 8): cada pistola vive en su propio subgrupo,
+       UNA A CADA LADO DE LA CÁMARA (izquierda x=-0.31, derecha x=+0.31),
+       con su propia mano agarrándola por la empuñadura. Los subgrupos se
+       guardan en g.userData.dual para animar por separado el retroceso
+       de cada disparo y la recarga (primero una, luego la otra). */
+    g.userData.dual={};
+    [-1,1].forEach(function(side){
+      var sg=new THREE.Group();
+      sg.position.set(0.31*side,-0.02,0.02);
+      sg.rotation.y=-0.07*side; /* las puntas miran un poco hacia el centro */
+      g.add(sg);
+      function sp(geo,material,x,y,z,rx){
+        var ms=new THREE.Mesh(geo,material); ms.position.set(x,y,z); if(rx)ms.rotation.x=rx; ms.castShadow=true; sg.add(ms); return ms;
+      }
+      sp(new THREE.BoxGeometry(0.068,0.088,0.28), M.black, 0,0.03,-0.03);            /* corredera */
+      sp(new THREE.BoxGeometry(0.058,0.07,0.1), M.metal, 0,0.02,-0.21);               /* cañón */
+      sp(new THREE.BoxGeometry(0.05,0.16,0.068), M.black, 0,-0.078,0.06).rotation.x=0.28; /* empuñadura */
+      sp(new THREE.BoxGeometry(0.046,0.075,0.115), M.black, 0,-0.005,0.145);          /* armazón trasero */
+      sp(new THREE.BoxGeometry(0.011,0.034,0.018), M.black, -0.019,0.1,0.09);         /* alza izq */
+      sp(new THREE.BoxGeometry(0.011,0.034,0.018), M.black, 0.019,0.1,0.09);          /* alza der */
+      sp(new THREE.BoxGeometry(0.008,0.03,0.014), M.black, 0,0.088,-0.235);           /* punto de mira */
+      sp(new THREE.SphereGeometry(0.0105,8,8), mat(0xff9f1c,0.5), 0,0.095,-0.24);     /* fibra óptica */
+      /* la mano de ese lado, agarrando su pistola */
+      var gloveM2=mat(0x23241f,0.9), sleeveM2=mat(0x3a4034,0.9);
+      var hg=new THREE.Group(); hg.position.set(0,-0.118,0.078); hg.rotation.x=0.28; sg.add(hg);
+      var palm=new THREE.Mesh(new THREE.BoxGeometry(0.062,0.08,0.1), gloveM2); palm.castShadow=true; hg.add(palm);
+      var fing=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.054,0.054), gloveM2); fing.position.set(0,0.027,-0.057); hg.add(fing);
+      var sleeve=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.1,0.19), sleeveM2);
+      sleeve.position.set(0.012*side,-0.05,0.125); sleeve.rotation.x=0.5; sleeve.castShadow=true; hg.add(sleeve);
+      var cuff=new THREE.Mesh(new THREE.BoxGeometry(0.074,0.033,0.074), gloveM2); cuff.position.set(0,-0.012,0.06); hg.add(cuff);
+      g.userData.dual[side<0?'L':'R']=sg;
     });
   }
   /* Manos del personaje (Parte 7): guantes y mangas del uniforme que
@@ -1345,37 +1704,46 @@ function makeGunModel(kind,parentCam){
   (function(){
     var gloveM=mat(0x23241f,0.9), sleeveM=mat(0x3a4034,0.9);
     function hand(x,y,z,tilt){
+      /* Parte 8: manos un poco más grandes y adelantadas, para que se
+         vea bien el arma agarrada en las manos */
       var hg=new THREE.Group(); hg.position.set(x,y,z); hg.rotation.x=tilt||0; g.add(hg);
-      var palm=new THREE.Mesh(new THREE.BoxGeometry(0.058,0.075,0.095), gloveM); palm.castShadow=true; hg.add(palm);
-      var fing=new THREE.Mesh(new THREE.BoxGeometry(0.056,0.05,0.05), gloveM); fing.position.set(0,0.025,-0.055); hg.add(fing);
-      var sleeve=new THREE.Mesh(new THREE.BoxGeometry(0.075,0.095,0.17), sleeveM);
-      sleeve.position.set(0.01,-0.045,0.115); sleeve.rotation.x=0.5; sleeve.castShadow=true; hg.add(sleeve);
-      var cuff=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.03,0.07), gloveM); cuff.position.set(0,-0.01,0.055); hg.add(cuff);
+      var palm=new THREE.Mesh(new THREE.BoxGeometry(0.066,0.085,0.108), gloveM); palm.castShadow=true; hg.add(palm);
+      var fing=new THREE.Mesh(new THREE.BoxGeometry(0.064,0.057,0.057), gloveM); fing.position.set(0,0.028,-0.063); hg.add(fing);
+      var sleeve=new THREE.Mesh(new THREE.BoxGeometry(0.086,0.108,0.2), sleeveM);
+      sleeve.position.set(0.01,-0.05,0.13); sleeve.rotation.x=0.5; sleeve.castShadow=true; hg.add(sleeve);
+      var cuff=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.034,0.08), gloveM); cuff.position.set(0,-0.011,0.063); hg.add(cuff);
     }
     if(kind==='dual'){
-      hand(-0.1,-0.11,0.07,0.28);           /* una pistola en cada mano */
-      hand(0.1,-0.11,0.07,0.28);
-    } else if(kind==='pistol'||kind==='autopistol'||kind==='revolver'){
+      /* sin manos extra aquí: cada pistola dual ya lleva la suya dentro
+         de su subgrupo, una a cada lado de la cámara */
+    } else if(kind==='pistol'||kind==='autopistol'||kind==='revolver'||kind==='heavypistol'||kind==='sawed'){
       hand(0,-0.115,0.085,0.28);            /* una mano en la empuñadura */
       hand(-0.028,-0.135,0.075,0.28);       /* la otra apoyando debajo */
     } else {
       hand(0,-0.125,0.155,0.35);            /* empuñadura */
-      var frontZ=kind==='smg'?-0.17:((kind==='shotgun'||kind==='autoshotgun')?-0.33:(kind==='battlerifle'?-0.34:(kind==='crossbow'?-0.26:-0.30)));
-      var frontY=(kind==='shotgun'||kind==='autoshotgun')?-0.075:-0.095;
+      var frontZ=kind==='smg'?-0.17:((kind==='shotgun'||kind==='autoshotgun'||kind==='lever')?-0.33:(kind==='battlerifle'?-0.34:(kind==='crossbow'?-0.26:-0.30)));
+      var frontY=(kind==='shotgun'||kind==='autoshotgun'||kind==='lever')?-0.075:-0.095;
       hand(0,frontY,frontZ,-0.15);          /* guardamanos / bomba */
     }
   })();
   var mz=new THREE.Object3D();
   var MZDEF={ sniper:[0.03,-0.9], shotgun:[0.045,-0.66], autoshotgun:[0.05,-0.68], lmg:[0.035,-0.74], dmr:[0.035,-0.74],
               battlerifle:[0.04,-0.78], revolver:[0.045,-0.42], crossbow:[0.03,-0.44], dual:[0.03,-0.3],
-              pistol:[0.03,-0.3], autopistol:[0.03,-0.3] };
+              pistol:[0.03,-0.3], autopistol:[0.03,-0.3],
+              carbine:[0.03,-0.48], bullpup:[0.035,-0.7], lever:[0.04,-0.66], heavypistol:[0.028,-0.36], sawed:[0.03,-0.38] };
   var mzDef=MZDEF[kind]||[0.035,-0.62];
   mz.position.set(0, mzDef[0], mzDef[1]);
+  if(kind==='dual'){ mz.position.set(0.31,0.055,-0.34); } /* la bocacha empieza en la pistola derecha; al disparar alterna de lado */
   g.add(mz);
   var fl=new THREE.Mesh(new THREE.PlaneGeometry(kind==='sniper'||kind==='shotgun'?0.44:0.32, kind==='sniper'||kind==='shotgun'?0.44:0.32), new THREE.MeshBasicMaterial({color:0xffc46b,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
   fl.position.copy(mz.position); g.add(fl);
   var li=new THREE.PointLight(0xffb84d,0,9); li.position.copy(mz.position); g.add(li);
-  g.position.set(0.24,-0.24,-0.45);
+  /* Parte 8: el arma va más cerca de la cámara y un poco más alta, para
+     que se vea grande en las manos. Las duales se centran (x=0) porque
+     cada pistola ya va a su lado dentro del grupo. */
+  if(kind==='dual') g.position.set(0,-0.20,-0.44);
+  else g.position.set(0.25,-0.215,-0.42);
+  g.userData.hipY=(kind==='dual'?-0.20:-0.215);
   g.visible=false;
   (parentCam||camera).add(g);
   return {group:g, muzzle:mz, flash:fl, light:li};
@@ -1390,6 +1758,38 @@ var gunModels2={};
 ALL_WEAPON_KEYS.forEach(function(k){ gunModels2[k]=makeGunModel(k,camera2); });
 var gun2=gunModels2.rifle.group, muzzle2=gunModels2.rifle.muzzle, flash2=gunModels2.rifle.flash, flashLight2=gunModels2.rifle.light;
 scene.add(camera2);
+/* ================= DUALES: DISPARO ALTERNADO Y ANIMACIÓN POR LADO (Parte 8) =================
+   Cada disparo sale de una pistola distinta: la bocacha, el fogonazo y la
+   luz se mueven a la pistola que toca, y esa pistola retrocede sola. */
+function aimDualMuzzle(gm,sg){
+  sg.dualSide=-((sg.dualSide==null)?-1:sg.dualSide); /* alterna -1 / +1 en cada tiro */
+  var x=0.31*sg.dualSide;
+  gm.muzzle.position.set(x,0.055,-0.34);
+  gm.flash.position.copy(gm.muzzle.position);
+  gm.light.position.copy(gm.muzzle.position);
+  var u=gm.group.userData;
+  if(sg.dualSide<0) u.recL=1; else u.recR=1;
+}
+/* Animación de los dos subgrupos de las duales: retroceso independiente,
+   acercamiento al apuntar y recarga escalonada (izquierda, luego derecha) */
+function animateDualSides(gm,sg,dt){
+  var u=gm.group.userData; if(!u.dual) return;
+  u.recL=Math.max(0,(u.recL||0)-dt*7); u.recR=Math.max(0,(u.recR||0)-dt*7);
+  u.adsK=((u.adsK||0)+(((sg.ads&&!sg.reloading)?1:0)-(u.adsK||0))*Math.min(1,dt*10));
+  var rp=sg.reloading?Math.min(1,sg.reloadT/Math.max(0.01,sg.reloadDur)):0;
+  var dipL=sg.reloading?Math.sin(Math.min(1,rp*1.7)*Math.PI):0;
+  var dipR=sg.reloading?Math.sin(Math.max(0,Math.min(1,(rp-0.3)/0.7))*Math.PI):0;
+  applyDualSide(u.dual.L,-1,u.recL,dipL,u.adsK);
+  applyDualSide(u.dual.R, 1,u.recR,dipR,u.adsK);
+}
+function applyDualSide(sg,side,rec,dip,adsK){
+  sg.position.x=side*(0.31-0.085*adsK);        /* al apuntar se juntan un poco hacia el centro */
+  sg.position.y=-0.02-dip*0.17+adsK*0.035;
+  sg.position.z=0.02+rec*0.06-dip*0.02;
+  sg.rotation.x=rec*0.17-dip*0.55;
+  sg.rotation.y=-0.07*side-0.05*side*adsK;
+  sg.rotation.z=dip*0.32*side;
+}
 /* Animación de cambio de arma: bajar / subir */
 var switchAnim={t:1,dur:0.38,from:null};
 function switchWeapon(key){
@@ -1472,8 +1872,9 @@ var MODES={
   onebullet:{ key:'onebullet', name:'Una sola bala', maxHp:100, regen:true, scoreMul:1, dmgMul:1, duration:0, lockWeapon:'loadout', oneBullet:true },
   duel:   { key:'duel',    name:'Duelo 1vs1',   maxHp:100, regen:true,  scoreMul:1, dmgMul:1,   duration:0, duel:true }
 };
-/* Escalera del Juego de armas: de la más floja a la Ballesta final */
-var GUN_LADDER=['pistol','dual','autopistol','smg','rifle','battlerifle','autoshotgun','shotgun','lmg','dmr','sniper','revolver','crossbow'];
+/* Escalera del Juego de armas: de la más floja a la Ballesta final.
+   Parte 11: las 18 armas, con las 5 nuevas repartidas por la escalera. */
+var GUN_LADDER=['pistol','dual','autopistol','heavypistol','sawed','smg','carbine','rifle','bullpup','battlerifle','lever','autoshotgun','shotgun','lmg','dmr','sniper','revolver','crossbow'];
 var DUEL_TARGET=10;
 var currentMode='waves', selectedMode='waves';
 function curMode(){ return MODES[game.mode||'waves']; }
@@ -1489,7 +1890,8 @@ var game={ playing:false, started:false, dead:false, score:0, hits:0, shots:0, s
            ammo:30, reserve:120, reloading:false, reloadT:0, reloadDur:1.6, lastShot:0, ads:false, recoil:0, bobT:0,
            hp:100, maxHp:100, lastHurt:-99, kills:0, wave:0, waveState:'idle', waveT:0, weapon:'rifle',
            mode:'waves', headshots:0, targetHits:0, targetBonus:0, waveBonus:0, combo:0, comboT:0, bestCombo:0, ended:false,
-           swayX:0, swayY:0, swayTX:0, swayTY:0, prevYaw:0, prevPitch:0, landDip:0, wasAir:false, sprintK:0, breathT:0 };
+           swayX:0, swayY:0, swayTX:0, swayTY:0, prevYaw:0, prevPitch:0, landDip:0, wasAir:false, sprintK:0, breathT:0,
+           kick:0, lean:0, dualSide:1 };
 
 /* ================= JUGADOR 2 · PANTALLA DIVIDIDA (Parte 6) ================= */
 var splitMode=false, selectedPlayers=1;
@@ -1497,7 +1899,7 @@ var player2={ pos:new THREE.Vector3(3,1.7,16), vel:new THREE.Vector3(), yaw:0, p
 var game2={ score:0, hits:0, shots:0, streak:0, bestStreak:0, ammo:30, reserve:120, reloading:false, reloadT:0, reloadDur:1.6,
             lastShot:0, ads:false, recoil:0, bobT:0, hp:100, maxHp:100, lastHurt:-99, kills:0, weapon:'rifle',
             headshots:0, combo:0, comboT:0, bestCombo:0, dead:false, respawnT:0,
-            swayX:0, swayY:0, prevYaw:0, prevPitch:0, breathT:0 };
+            swayX:0, swayY:0, prevYaw:0, prevPitch:0, breathT:0, kick:0, dualSide:1 };
 var weaponState2={};
 function resetWeaponState2(){
   weaponState2={};
@@ -1514,7 +1916,7 @@ function comboMult2(){
 var switchAnim2={t:1,dur:0.38,from:null};
 function switchWeapon2(key){
   if(game2.weaponLocked) return;
-  if(!WEAPONS[key]||key===game2.weapon||!isInLoadout(key)) return;
+  if(!WEAPONS[key]||key===game2.weapon||!isInLoadout2(key)) return;
   if(switchAnim2.t<0.45) return;
   weaponState2[game2.weapon].ammo=game2.ammo; weaponState2[game2.weapon].reserve=game2.reserve;
   var oldGun=gun2;
@@ -1527,7 +1929,7 @@ function switchWeapon2(key){
   sfxSwitch(); updateHUD2();
 }
 function cycleWeapon2(){
-  var order=getLoadoutKeys();
+  var order=getLoadoutKeys2();
   var i=order.indexOf(game2.weapon);
   if(i<0) i=0;
   switchWeapon2(order[(i+1)%order.length]);
@@ -1560,20 +1962,62 @@ function makePlayerBody(accentColor){
   var built=buildSoldier(accentColor,false);
   var g=built.group;
   g.userData.legL=built.legL; g.userData.legR=built.legR;
-  g.userData.armL=built.armL; g.userData.armR=built.armR; g.userData.headG=built.headG;
-  /* arma en las manos: empuñadura en el guante derecho y guardamanos
-     bajo el guante izquierdo, con la culata apoyada en el hombro */
-  var pg=new THREE.Group(); pg.position.set(0.14,1.26,0.44); g.add(pg);
-  function pb(w,h,d,material,px,py,pz,rx){ var ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material); ms.position.set(px,py,pz); if(rx)ms.rotation.x=rx; ms.castShadow=true; pg.add(ms); return ms; }
-  pb(0.08,0.12,0.46,M.black,0,0,0);
-  pb(0.13,0.09,0.20,M.oliveDark,-0.04,-0.07,0.14);
-  pb(0.05,0.13,0.06,M.black,0.03,-0.11,-0.04);
-  var pbar=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.26,8), M.metal); pbar.rotation.x=Math.PI/2; pbar.position.set(0,0.03,0.34); pg.add(pbar);
-  var pbrk=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,0.07,8), M.black); pbrk.rotation.x=Math.PI/2; pbrk.position.set(0,0.03,0.48); pg.add(pbrk);
-  pb(0.05,0.17,0.09,M.metal,0,-0.13,-0.02,0.16);
-  pb(0.06,0.10,0.18,M.black,0,-0.02,-0.30);
-  pb(0.03,0.06,0.10,M.black,0,0.10,-0.05);
+  g.userData.kneeL=built.kneeL; g.userData.kneeR=built.kneeR; g.userData.footL=built.footL; g.userData.footR=built.footR;
+  g.userData.armL=built.armL; g.userData.armR=built.armR; g.userData.foreL=built.foreL; g.userData.foreR=built.foreR;
+  g.userData.headG=built.headG; g.userData.spine=built.spine; g.userData.spineY=built.spineY;
+  /* El arma QUE LLEVA EQUIPADA, en las manos (Parte 8): hay un modelo
+     simplificado por arma y solo se muestra el de la equipada, para que
+     el compañero vea en tu cuerpo el arma que llevas de verdad: fusil,
+     escopeta, francotirador con mira, ballesta, pistola… y con las
+     duales, una pistola en cada mano. setHeldWeapon() cambia el modelo
+     visible cuando el jugador cambia de arma. */
+  var heldGroups={};
+  function heldModel(kind){
+    var hg=new THREE.Group(); hg.position.set(0.14,0.28,0.44); hg.visible=false; built.spine.add(hg); /* en las manos, colgando del tronco */
+    function hb(w,h,d,material,px,py,pz,rx){ var ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material); ms.position.set(px,py,pz); if(rx)ms.rotation.x=rx; ms.castShadow=true; hg.add(ms); return ms; }
+    function hcyl(r,len,material,px,py,pz){ var ms=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,10),material); ms.rotation.x=Math.PI/2; ms.position.set(px,py,pz); ms.castShadow=true; hg.add(ms); return ms; }
+    if(kind==='pistol'||kind==='autopistol'||kind==='revolver'||kind==='heavypistol'||kind==='sawed'){
+      hb(0.07,0.09,0.27,M.black,0,0,0.02);
+      hb(0.05,0.15,0.065,M.black,0,-0.09,0.1,0.3);
+      if(kind==='revolver') hcyl(0.042,0.065,M.metalLight,0,0.005,-0.03);
+      if(kind==='autopistol') hb(0.045,0.13,0.055,M.metal,0,-0.17,0.03);
+      if(kind==='heavypistol'){ hb(0.075,0.1,0.36,M.metal,0,0.005,-0.03); hb(0.05,0.09,0.05,M.metal,0,-0.16,0.03); }
+      if(kind==='sawed'){ hcyl(0.026,0.3,M.metal,-0.028,0.02,0.12); hcyl(0.026,0.3,M.metal,0.028,0.02,0.12); hb(0.09,0.07,0.13,M.crateDark,0,0,-0.02); }
+    } else if(kind==='dual'){
+      hb(0.07,0.09,0.27,M.black,0,0,0.02);                 /* derecha, en la empuñadura */
+      hb(0.05,0.15,0.065,M.black,0,-0.09,0.1,0.3);
+      var hg2=new THREE.Group(); hg2.position.set(-0.33,-0.04,0.1); hg2.rotation.y=0.38; hg.add(hg2); /* izquierda, adelantada */
+      var m2=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.09,0.27),M.black); m2.castShadow=true; hg2.add(m2);
+      var gr2=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.15,0.065),M.black); gr2.position.set(0,-0.09,0.08); gr2.rotation.x=0.3; hg2.add(gr2);
+    } else if(kind==='crossbow'){
+      hb(0.07,0.1,0.52,M.crateDark,0,0,0);
+      hb(0.64,0.04,0.08,M.black,0,0.03,0.27);
+      hb(0.05,0.14,0.07,M.black,0,-0.11,0.12,0.32);
+      hcyl(0.026,0.14,M.black,0,0.12,-0.02);
+    } else {
+      var isShot=(kind==='shotgun'||kind==='autoshotgun'||kind==='lever'), isSnipe=(kind==='sniper'||kind==='dmr'||kind==='battlerifle');
+      hb(0.08,0.12,isSnipe?0.58:0.46,M.black,0,0,0);
+      hb(0.13,0.09,0.2,M.oliveDark,-0.04,-0.07,0.14);
+      hb(0.05,0.13,0.06,M.black,0.03,-0.11,-0.04);
+      hcyl(isShot?0.033:0.016,isSnipe?0.4:0.26,M.metal,0,0.03,isSnipe?0.47:0.34);
+      hb(0.05,0.17,0.09,M.metal,0,-0.13,-0.02,0.16);
+      hb(0.06,0.1,0.18,M.black,0,-0.02,-0.3);
+      if(isSnipe) hcyl(0.03,0.17,M.black,0,0.12,-0.02);
+      else hb(0.03,0.06,0.1,M.black,0,0.1,-0.05);
+      if(kind==='lmg') hb(0.12,0.17,0.19,M.oliveDark,0,-0.17,-0.02);
+      if(kind==='autoshotgun') hcyl(0.1,0.16,M.oliveDark,0,-0.17,-0.02);
+      if(kind==='smg') hcyl(0.045,0.12,M.black,0,0.03,0.42);
+    }
+    return hg;
+  }
+  ALL_WEAPON_KEYS.forEach(function(k){ heldGroups[k]=heldModel(k); });
+  g.userData.held=heldGroups;
   g.visible=false; scene.add(g); return g;
+}
+/* Muestra en el cuerpo solo el modelo del arma equipada */
+function setHeldWeapon(body,key){
+  var h=body.userData.held; if(!h) return;
+  for(var k in h) h[k].visible=(k===key);
 }
 var bodyP1=makePlayerBody(0xd86f1e), bodyP2=makePlayerBody(0x2a6db3);
 /* Piezas impactables de cada cuerpo para el Duelo 1vs1 (Parte 7): las
@@ -1616,44 +2060,59 @@ function refreshWeaponBar(){
     var wa=el.querySelector('.wa'); if(wa) wa.textContent=st.ammo+' / '+st.reserve;
   });
 }
-/* ---------- Arsenal UI ---------- */
+/* ---------- Arsenal UI (Parte 11: un equipamiento por jugador) ----------
+   La misma construcción sirve para los dos lados: J1 arriba con su
+   equipamiento y J2 debajo con el suyo, cada uno con sus tarjetas, sus
+   contadores y sus huecos. Tocar una tarjeta cambia SOLO ese lado. */
 function buildArsenal(){
-  var pp=document.getElementById('primaryPick'); var pi=document.getElementById('pistolPick');
-  if(!pp||!pi) return;
-  pp.innerHTML=''; pi.innerHTML='';
-  function card(k,container,isPistol){
-    var w=WEAPONS[k];
-    var selected=isPistol?(loadoutPistol===k):(loadoutPrimaries.indexOf(k)>=0);
-    var locked=!selected && !isPistol && loadoutPrimaries.length>=2;
-    var b=document.createElement('button'); b.type='button'; b.className='arsCard'+(selected?' selected':'')+(locked?' locked':'');
-    b.innerHTML='<span class="top"><b>'+w.name+'</b><span class="tag">'+(selected?'Equipada':(locked?'Hueco lleno':(isPistol?'Pistola':'Grande')))+'</span></span><span class="desc">'+w.desc+'</span><span class="arsStats"><span>Daño<b>'+w.power+'</b></span><span>Cargador<b>'+w.mag+'</b></span><span>Cadencia<b>'+w.rate+'</b></span><span>Alcance<b>'+w.range+'</b></span></span>';
-    b.addEventListener('click',function(){
-      if(isPistol){ loadoutPistol=k; loadoutDirty=true; }
-      else {
-        var idx=loadoutPrimaries.indexOf(k);
-        if(idx>=0){ if(loadoutPrimaries.length>1){ loadoutPrimaries.splice(idx,1); loadoutDirty=true; } }
-        else if(loadoutPrimaries.length<2){ loadoutPrimaries.push(k); loadoutDirty=true; }
-        else { /* lleno: parpadea el contador */
-          var pill=document.getElementById('pillPrimary'); if(pill){ pill.style.background='rgba(255,77,61,.35)'; setTimeout(function(){ pill.style.background=''; },350); }
-          return;
+  function side(o){
+    var pp=document.getElementById(o.pp), pi=document.getElementById(o.pi);
+    if(!pp||!pi) return;
+    pp.innerHTML=''; pi.innerHTML='';
+    function card(k,container,isPistol){
+      var w=WEAPONS[k];
+      var selected=isPistol?(o.getPistol()===k):(o.prim.indexOf(k)>=0);
+      var locked=!selected && !isPistol && o.prim.length>=2;
+      var b=document.createElement('button'); b.type='button'; b.className='arsCard'+(selected?' selected':'')+(locked?' locked':'');
+      b.innerHTML='<span class="top"><b>'+w.name+'</b><span class="tag">'+(selected?'Equipada':(locked?'Hueco lleno':(isPistol?'Pistola':'Grande')))+'</span></span><span class="desc">'+w.desc+'</span><span class="arsStats"><span>Daño<b>'+w.power+'</b></span><span>Cargador<b>'+w.mag+'</b></span><span>Cadencia<b>'+w.rate+'</b></span><span>Alcance<b>'+w.range+'</b></span></span>';
+      b.addEventListener('click',function(){
+        if(isPistol){ o.setPistol(k); o.markDirty(); }
+        else {
+          var idx=o.prim.indexOf(k);
+          if(idx>=0){ if(o.prim.length>1){ o.prim.splice(idx,1); o.markDirty(); } }
+          else if(o.prim.length<2){ o.prim.push(k); o.markDirty(); }
+          else { /* lleno: parpadea el contador de ESE jugador */
+            var pill=document.getElementById(o.pillP); if(pill){ pill.style.background='rgba(255,77,61,.35)'; setTimeout(function(){ pill.style.background=''; },350); }
+            return;
+          }
         }
-      }
-      WEAPON_ORDER=getLoadoutKeys();
-      if(!isInLoadout(game.weapon)){ game.weapon=getLoadoutKeys()[0]; }
-      buildArsenal(); buildWeaponBar(); refreshWeaponBar(); updateHUD();
-      var names=MAP_NAMES;
-      playBtn.textContent='▶ Jugar · '+names[selectedMap]+' · '+MODES[selectedMode].name+' (partida nueva)';
-    });
-    container.appendChild(b);
+        o.afterChange();
+        buildArsenal(); buildWeaponBar(); refreshWeaponBar(); updateHUD(); updateHUD2();
+        var names=MAP_NAMES;
+        playBtn.textContent='▶ Jugar · '+names[selectedMap]+' · '+MODES[selectedMode].name+' (partida nueva)';
+      });
+      container.appendChild(b);
+    }
+    PRIMARY_KEYS.forEach(function(k){ card(k,pp,false); });
+    PISTOL_KEYS.forEach(function(k){ card(k,pi,true); });
+    var pillP=document.getElementById(o.pillP);
+    pillP.innerHTML='Grandes <b>'+o.prim.length+' / 2</b>';
+    pillP.classList.toggle('full', o.prim.length>=2);
+    document.getElementById(o.pillPi).innerHTML='Pistola <b>1 / 1</b>';
+    document.getElementById(o.slots[0]).textContent=o.prim[0]?WEAPONS[o.prim[0]].name:'—';
+    document.getElementById(o.slots[1]).textContent=o.prim[1]?WEAPONS[o.prim[1]].name:'Vacío';
+    document.getElementById(o.slots[2]).textContent=WEAPONS[o.getPistol()].name;
   }
-  PRIMARY_KEYS.forEach(function(k){ card(k,pp,false); });
-  PISTOL_KEYS.forEach(function(k){ card(k,pi,true); });
-  document.getElementById('pillPrimary').innerHTML='Grandes <b>'+loadoutPrimaries.length+' / 2</b>';
-  document.getElementById('pillPrimary').classList.toggle('full', loadoutPrimaries.length>=2);
-  document.getElementById('pillPistol').innerHTML='Pistola <b>1 / 1</b>';
-  document.getElementById('loadSlot1').textContent=loadoutPrimaries[0]?WEAPONS[loadoutPrimaries[0]].name:'—';
-  document.getElementById('loadSlot2').textContent=loadoutPrimaries[1]?WEAPONS[loadoutPrimaries[1]].name:'Vacío';
-  document.getElementById('loadSlot3').textContent=WEAPONS[loadoutPistol].name;
+  side({ pp:'primaryPick', pi:'pistolPick', prim:loadoutPrimaries,
+         getPistol:function(){ return loadoutPistol; }, setPistol:function(k){ loadoutPistol=k; },
+         markDirty:function(){ loadoutDirty=true; },
+         pillP:'pillPrimary', pillPi:'pillPistol', slots:['loadSlot1','loadSlot2','loadSlot3'],
+         afterChange:function(){ WEAPON_ORDER=getLoadoutKeys(); if(!isInLoadout(game.weapon)){ game.weapon=getLoadoutKeys()[0]; } } });
+  side({ pp:'primaryPick2', pi:'pistolPick2', prim:loadoutPrimaries2,
+         getPistol:function(){ return loadoutPistol2; }, setPistol:function(k){ loadoutPistol2=k; },
+         markDirty:function(){ loadoutDirty2=true; },
+         pillP:'pillPrimary2', pillPi:'pillPistol2', slots:['loadSlot21','loadSlot22','loadSlot23'],
+         afterChange:function(){ if(!isInLoadout2(game2.weapon)){ game2.weapon=getLoadoutKeys2()[0]; } } });
   refreshHomeSummary();
 }
 buildArsenal();
@@ -1661,10 +2120,13 @@ var hitmarkT=0, popT=0, bannerT=0, hurtT=0;
 function showBanner(main,sub){
   ui.banner.innerHTML=main+(sub?'<em>'+sub+'</em>':'');
   ui.banner.style.opacity='1'; bannerT=2.4;
+  /* Parte 10: el anuncio entra con su animación de escala cada vez */
+  ui.banner.style.animation='none'; void ui.banner.offsetWidth; ui.banner.style.animation='';
 }
 function fmtTime(s){ var m=Math.floor(s/60), ss=Math.floor(s%60); return m+':'+(ss<10?'0':'')+ss; }
 function updateHUD(){
   ui.score.textContent=game.score;
+  if(game.score!==prevScoreShown){ prevScoreShown=game.score; var scCell=ui.score.parentNode; if(scCell){ scCell.classList.remove('bump'); void scCell.offsetWidth; scCell.classList.add('bump'); } }
   ui.hits.innerHTML=game.hits+'<em>/'+game.shots+'</em>';
   var md=curMode();
   if(game.mode==='time'){ ui.time.textContent=fmtTime(Math.max(0,md.duration-game.time)); ui.timeLbl.textContent='Quedan'; }
@@ -1706,6 +2168,18 @@ var ui2={ score:document.getElementById('uiScore2'), ammo:document.getElementByI
           hp:document.getElementById('uiHp2'), hpBar:document.getElementById('healthBar2'), wmode:document.getElementById('weaponMode2'),
           cross:document.getElementById('cross2'), scope:document.getElementById('scope2'), dmg:document.getElementById('dmgFlash2') };
 var hitmark2T=0, pop2T=0, hurt2T=0;
+/* ---------- Parte 10: registro de eventos y barras de recarga ---------- */
+var feedEl=document.getElementById('feed');
+var reloadWrap1=document.getElementById('reloadBarWrap'), reloadFill1=document.getElementById('reloadBar');
+var reloadWrap2=document.getElementById('reloadBarWrap2'), reloadFill2=document.getElementById('reloadBar2');
+var prevScoreShown=0;
+function pushFeed(txt,cls){
+  if(!feedEl) return;
+  var d=document.createElement('div'); d.className='feedItem '+(cls||''); d.textContent=txt;
+  feedEl.appendChild(d);
+  while(feedEl.children.length>4) feedEl.removeChild(feedEl.firstChild);
+  setTimeout(function(){ d.classList.add('out'); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); },360); },2600);
+}
 function showHitmark2(bull,pts){
   ui2.hitmark.className=bull?'bull':''; ui2.hitmark.style.opacity='1'; hitmark2T=0.18;
   ui2.pop.textContent='+'+pts; ui2.pop.style.opacity='1'; pop2T=0.7;
@@ -1785,9 +2259,12 @@ function shoot(now){
   game.lastShot=now; game.ammo--; game.shots++;
   sfxShot(w.key);
   game.recoil=Math.min(game.recoil+w.recoil,1.6);
+  game.kick=(Math.random()-0.5)*0.055; /* giro seco del arma al disparar, se recupera solo */
   player.pitch+=(0.004+w.recoil*0.008)+Math.random()*0.003;
   player.yaw+=(Math.random()-0.5)*0.0022;
+  if(w.key==='dual') aimDualMuzzle(gunModels[game.weapon],game); /* cada tiro sale de una pistola */
   flash.material.opacity=0.95; flash.rotation.z=Math.random()*Math.PI; flashLight.intensity=26;
+  flash.scale.set(0.85+Math.random()*0.5,0.85+Math.random()*0.5,1);
   var spread=game.ads?w.spreadAds:w.spreadHip;
   var origin=camera.getWorldPosition(new THREE.Vector3());
   var faces=targets.filter(function(t){return t.state==='up';}).map(function(t){return t.face;});
@@ -1847,9 +2324,12 @@ function shoot2(now){
   game2.lastShot=now; game2.ammo--; game2.shots++;
   sfxShot(w.key);
   game2.recoil=Math.min(game2.recoil+w.recoil,1.6);
+  game2.kick=(Math.random()-0.5)*0.055;
   player2.pitch+=(0.004+w.recoil*0.008)+Math.random()*0.003;
   player2.yaw+=(Math.random()-0.5)*0.0022;
+  if(w.key==='dual') aimDualMuzzle(gunModels2[game2.weapon],game2);
   flash2.material.opacity=0.95; flash2.rotation.z=Math.random()*Math.PI; flashLight2.intensity=26;
+  flash2.scale.set(0.85+Math.random()*0.5,0.85+Math.random()*0.5,1);
   var spread=game2.ads?w.spreadAds:w.spreadHip;
   var origin=camera2.getWorldPosition(new THREE.Vector3());
   var faces=targets.filter(function(t){return t.state==='up';}).map(function(t){return t.face;});
@@ -2047,6 +2527,7 @@ function startWave(n){
     makeEnemy(p[0]+(Math.random()*3-1.5), p[1]+(Math.random()*3-1.5), hpMul, speedMul);
   }
   showBanner('Oleada '+n, count+' enemigos en camino');
+  pushFeed('Oleada '+n+' · '+count+' enemigos','wave');
   sfxWave(); updateHUD();
 }
 function resetGame(){
@@ -2065,17 +2546,17 @@ function resetGame(){
   game.weapon=firstKey; var gm0=gunModels[firstKey]; gun=gm0.group; muzzle=gm0.muzzle; flash=gm0.flash; flashLight=gm0.light; gun.visible=true;
   switchAnim.t=0; switchAnim.from=null;
   game.ammo=WEAPONS[firstKey].mag; game.reserve=WEAPONS[firstKey].startReserve; game.reloading=false; game.ads=false;
-  game.swayX=0; game.swayY=0; game.landDip=0; loadoutDirty=false;
+  game.swayX=0; game.swayY=0; game.landDip=0; loadoutDirty=false; loadoutDirty2=false;
   game.hp=game.maxHp; game.lastHurt=-99; game.kills=0; game.wave=0; game.waveState='idle'; game.waveT=0;
   player.pos.set(playerStart.x,1.7,playerStart.z); player.vel.set(0,0,0); player.yaw=0; player.pitch=0;
-  /* Jugador 2: mismo modo y arsenal, nace a 4 m del J1 mirando al campo */
+  /* Jugador 2: mismo modo, pero SU propio arsenal (Parte 11); nace a 4 m del J1 mirando al campo */
   game.respawnT=0;
   resetWeaponState2();
   game2.score=0; game2.hits=0; game2.shots=0; game2.streak=0; game2.bestStreak=0; game2.kills=0;
   game2.headshots=0; game2.combo=0; game2.comboT=0; game2.bestCombo=0; game2.dead=false; game2.respawnT=0;
   game2.maxHp=game.maxHp; game2.hp=game2.maxHp; game2.lastHurt=-99; game2.reloading=false; game2.ads=false; game2.recoil=0;
   ALL_WEAPON_KEYS.forEach(function(k){ gunModels2[k].group.visible=false; });
-  var firstKey2=getLoadoutKeys()[0];
+  var firstKey2=getLoadoutKeys2()[0];
   game2.weapon=firstKey2; var gm2=gunModels2[firstKey2]; gun2=gm2.group; muzzle2=gm2.muzzle; flash2=gm2.flash; flashLight2=gm2.light; gun2.visible=true;
   switchAnim2.t=0; switchAnim2.from=null;
   game2.ammo=WEAPONS[firstKey2].mag; game2.reserve=WEAPONS[firstKey2].startReserve;
@@ -2159,7 +2640,8 @@ function updateEnemies(dt){
       var dp=Math.min(1,e.deathT/0.38); var ease=1-Math.pow(1-dp,3);
       g.rotation.x=-ease*(Math.PI/2)*0.94;
       g.rotation.z=Math.sin(ease*Math.PI)*0.08;
-      if(e.deathT>1.25) g.position.y=-(e.deathT-1.25)*0.8;
+      g.position.x+=e.deathVX*dt*1.5*(1-dp); g.position.z+=e.deathVZ*dt*1.5*(1-dp); /* resbala hacia atrás al caer */
+      g.position.y=Math.sin(ease*Math.PI)*0.05-((e.deathT>1.25)?(e.deathT-1.25)*0.8:0); /* saltito al desplomarse y luego se hunde */
       e.bar.visible=false;
       if(e.deathT>1.7){ scene.remove(g); enemies.splice(i,1); }
       continue;
@@ -2171,6 +2653,9 @@ function updateEnemies(dt){
     e.barFg.scale.x=ratio;
     e.barFg.material.color.setHex(ratio>0.55?0x9bc53d:(ratio>0.28?0xffb02e:0xff4d3d));
     if(e.flashT>0){ e.flashT-=dt; e.flash.material.opacity=Math.max(0,e.flash.material.opacity-dt*10); }
+    /* destello rojo del cuerpo al recibir daño: se enciende y se apaga */
+    var flK=Math.max(0,Math.min(1,e.flashT/0.09));
+    for(var mi=0;mi<e.mats.length;mi++) e.mats[mi].emissive.setRGB(flK*0.65,flK*0.1,flK*0.06);
     /* movimiento: acercarse al objetivo, mantener distancia y ametrallar de lado */
     var dx=tgt.pos.x-g.position.x, dz=tgt.pos.z-g.position.z;
     var dist=Math.hypot(dx,dz)||0.001; dx/=dist; dz/=dist;
@@ -2184,11 +2669,30 @@ function updateEnemies(dt){
     var vl=Math.hypot(vx,vz); if(vl>1){ vx/=vl; vz/=vl; }
     var nx=g.position.x+vx*e.speed*dt, nz=g.position.z+vz*e.speed*dt;
     var rr=collide(nx,nz); g.position.x=rr[0]; g.position.z=rr[1];
-    e.bobP+=dt*7; g.position.y=Math.abs(Math.sin(e.bobP))*0.05;
-    /* Personajes detallados: las piernas se balancean al andar y los
-       brazos acompañan un poco, sin soltar el arma */
-    animateSoldierLimbs(e,e.bobP,0.5);
-    if(e.headG) e.headG.rotation.z=Math.sin(e.bobP*0.5)*0.03;
+    /* Reacción al impacto (Parte 10): hk se calcula antes para
+       pasarlo a la animación del cuerpo: el tronco se echa atrás
+       con el tiro, no solo la cabeza */
+    var hk=0;
+    if(e.hitT>0){ e.hitT-=dt; hk=Math.sin(Math.max(0,Math.min(1,e.hitT/0.22))*Math.PI); }
+    /* Animación completa (Parte 9): zancada con rodillas según la
+       velocidad real, tronco que se inclina y respiración en reposo */
+    g.position.y=animateSoldierLimbs(e,dt,{ speed:Math.min(vl,1)*e.speed, grounded:true, strafe:(dist<=17?e.strafeDir*0.7:0), flinch:hk });
+    /* Entrada en escena (Parte 10): el enemigo crece al aparecer y se
+       encoge un instante al recibir un impacto */
+    e.spawnT+=dt;
+    var spE=Math.min(1,e.spawnT/0.35); spE=1-Math.pow(1-spE,3);
+    var scE=0.82+0.18*spE;
+    g.scale.set(scE, scE*(1-hk*0.05), scE);
+    /* Polvo en los pasos (Parte 10): una nubecilla al apoyar cada pie */
+    if(e.anim&&vl>0.3){
+      var sgnE=Math.sin(e.anim.phase)>=0?1:-1;
+      if(sgnE!==e.stepSign){ e.stepSign=sgnE; spawnDust(g.position.x,g.position.z); }
+    }
+    /* inclinación al avanzar y al ametrallar de lado + encogimiento al
+       recibir un impacto (hitT lo activa damageEnemy) */
+    g.rotation.x=vl*0.05-hk*0.15;
+    g.rotation.z=-e.strafeDir*vl*0.045;
+    if(e.headG) e.headG.rotation.x+=-hk*0.35; /* encogimiento de la cabeza al recibir el tiro */
     /* disparo en ráfagas */
     if(dist<48){
       if(e.burstLeft>0){
@@ -2341,8 +2845,18 @@ function doJump(){ if(player.onGround&&game.playing){ player.vel.y=5.4; player.o
 var overlay=document.getElementById('overlay'), playBtn=document.getElementById('playBtn'), finalScore=document.getElementById('finalScore');
 /* ---------- Ventanas separadas del menú ---------- */
 function showScreen(name){
+  /* Parte 10: la ventana nueva entra deslizándose desde el lado hacia
+     el que te mueves en la barra de navegación */
+  var order=['home','play','arsenal','scores','controls'];
+  var dir=1;
+  if(showScreen._last!=null&&showScreen._last!==name) dir=order.indexOf(name)>=order.indexOf(showScreen._last)?1:-1;
+  showScreen._last=name;
   var panels=document.querySelectorAll('[data-screen-panel]');
-  for(var i=0;i<panels.length;i++) panels[i].classList.toggle('active', panels[i].getAttribute('data-screen-panel')===name);
+  for(var i=0;i<panels.length;i++){
+    var on=panels[i].getAttribute('data-screen-panel')===name;
+    if(on){ panels[i].style.setProperty('--dir',dir); panels[i].classList.remove('active'); void panels[i].offsetWidth; panels[i].classList.add('active'); }
+    else panels[i].classList.remove('active');
+  }
   var navs=document.querySelectorAll('#menuNav .navBtn');
   for(var j=0;j<navs.length;j++) navs[j].classList.toggle('active', navs[j].getAttribute('data-screen')===name);
   var cardEl=document.getElementById('card'); if(cardEl) cardEl.scrollTop=0;
@@ -2357,6 +2871,11 @@ function refreshHomeSummary(){
     var prim=loadoutPrimaries.map(function(k){ return WEAPONS[k].name; }).join(' · ')||'Sin grandes';
     sl.innerHTML=prim+' <em>+ '+WEAPONS[loadoutPistol].name+'</em>';
   }
+  var sl2=document.getElementById('sumLoadout2');
+  if(sl2){
+    var prim2=loadoutPrimaries2.map(function(k){ return WEAPONS[k].name; }).join(' · ')||'Sin grandes';
+    sl2.innerHTML=prim2+' <em>+ '+WEAPONS[loadoutPistol2].name+'</em>';
+  }
   var sp=document.getElementById('sumPlayers');
   if(sp) sp.innerHTML=selectedPlayers===2?'2 · Pantalla dividida <em>J1 teclado+ratón · J2 mando</em>':'1 jugador';
 }
@@ -2365,6 +2884,18 @@ function refreshHomeSummary(){
   for(var i=0;i<navs.length;i++) navs[i].addEventListener('click',function(){ showScreen(this.getAttribute('data-screen')); });
   var gos=document.querySelectorAll('[data-go]');
   for(var j=0;j<gos.length;j++) gos[j].addEventListener('click',function(){ showScreen(this.getAttribute('data-go')); });
+})();
+/* Atajos del menú (Parte 10): con el menú visible, las teclas 1–5
+   cambian de ventana y Enter juega. En partida no hacen nada aquí:
+   esas mismas teclas son las de las armas. */
+(function(){
+  var screenOrder=['home','play','arsenal','scores','controls'];
+  addEventListener('keydown',function(e){
+    if(game.playing||!document.body.classList.contains('in-menu')) return;
+    if(e.code==='Enter'){ e.preventDefault(); startGame(); return; }
+    var n=parseInt((e.code||'').replace('Digit',''),10);
+    if(n>=1&&n<=5) showScreen(screenOrder[n-1]);
+  });
 })();
 /* selector de mapa del menú */
 var mapBtns=document.querySelectorAll('#mapPick .mapBtn');
@@ -2420,7 +2951,7 @@ function startGame(){
   var prWanted=Math.min(window.devicePixelRatio||1, splitMode?1.5:2);
   if(renderer.getPixelRatio()!==prWanted){ renderer.setPixelRatio(prWanted); renderer.setSize(innerWidth,innerHeight); }
   if(padWarnEl) padWarnEl.style.display='none'; /* el bucle lo muestra si falta el mando del J2 */
-  if(game.ended||(game.dead&&!splitMode)||!game.started||selectedMap!==currentMap||selectedMode!==currentMode||loadoutDirty||playersChanged){
+  if(game.ended||(game.dead&&!splitMode)||!game.started||selectedMap!==currentMap||selectedMode!==currentMode||loadoutDirty||loadoutDirty2||playersChanged){
     if(selectedMap!==currentMap) loadMap(selectedMap);
     currentMode=selectedMode;
     resetGame(); game.dead=false; game.started=true;
@@ -2497,6 +3028,8 @@ function animate(){
       if(player.pos.y<=1.7){ player.pos.y=1.7; player.vel.y=0; player.onGround=true; }
       var moving=ml>0.12&&player.onGround;
       if(moving) game.bobT+=dt*(sprint?11:8); else game.bobT*=0.9;
+      /* Pasos (Parte 10): un roce suave cada vez que apoya un pie */
+      if(moving){ var sgnS=Math.sin(game.bobT)>=0?1:-1; if(game.stepSign!==undefined&&sgnS!==game.stepSign) sfxStep(sprint); game.stepSign=sgnS; }
       if(firing&&curWeapon().auto) shoot(now);
       if(game.reloading){ game.reloadT+=dt; if(game.reloadT>=game.reloadDur) finishReload(); }
       /* --- multiplicador por racha: caduca a los 4 s sin bajas --- */
@@ -2603,30 +3136,59 @@ function animate(){
         if(Math.abs(camera2.fov-fov2)>0.1){ camera2.fov+=(fov2-camera2.fov)*Math.min(1,dt*14); camera2.updateProjectionMatrix(); }
         var bobX2=Math.sin(game2.bobT)*0.014*(game2.ads?0.25:1), bobY2v=-Math.abs(Math.sin(game2.bobT))*0.011*(game2.ads?0.2:1);
         var reloadP2=game2.reloading?Math.min(1,game2.reloadT/game2.reloadDur):0;
-        var tX2=(game2.ads?0:0.24)+game2.swayX+Math.sin(game2.breathT*1.15)*0.0025+bobX2;
-        var tY2=(game2.ads?-curWeapon2().sightY:-0.24)+bobY2v+game2.swayY+Math.sin(game2.breathT*1.7)*0.0035-(game2.reloading?Math.sin(reloadP2*Math.PI)*0.13:0)-(switchAnim2.t<1&&!(switchAnim2.t<0.5&&switchAnim2.from)?swK2*0.38:0);
+        var isDual2=game2.weapon==='dual';
+        var airDip2=Math.max(-0.045,Math.min(0.045,-player2.vel.y*0.006)); /* el arma acompaña al salto y la caída */
+        var tX2=(isDual2?0:(game2.ads?0:0.25))+game2.swayX+Math.sin(game2.breathT*1.15)*0.0025+bobX2;
+        var tY2=(game2.ads?(isDual2?-0.10:-curWeapon2().sightY):(isDual2?-0.20:-0.215))+bobY2v+game2.swayY+airDip2+Math.sin(game2.breathT*1.7)*0.0035-(game2.reloading?Math.sin(reloadP2*Math.PI)*0.13*(isDual2?0.4:1):0)-(switchAnim2.t<1&&!(switchAnim2.t<0.5&&switchAnim2.from)?swK2*0.38:0);
         gun2.position.x+=(tX2-gun2.position.x)*Math.min(1,dt*16);
         gun2.position.y+=(tY2-gun2.position.y)*Math.min(1,dt*16);
-        gun2.position.z=-0.45+game2.recoil*0.075+(game2.reloading?0.045:0);
+        gun2.position.z=(isDual2?-0.44:-0.42)+game2.recoil*0.075+(game2.reloading?0.045:0);
+        game2.kick+=(0-game2.kick)*Math.min(1,dt*13);
         gun2.rotation.x=game2.recoil*0.13-(game2.reloading?Math.sin(reloadP2*Math.PI*1.15)*0.42*0.55:0)+swK2*0.33;
-        gun2.rotation.z=(game2.reloading?0.28*Math.sin(reloadP2*Math.PI):0)+game2.swayX*1.8+swK2*0.15;
+        gun2.rotation.z=(game2.reloading?0.28*Math.sin(reloadP2*Math.PI):0)+game2.swayX*1.8+swK2*0.15+game2.kick;
+        if(isDual2) animateDualSides(gunModels2[game2.weapon],game2,dt);
         gun2.rotation.y=game2.swayX*2.2;
         var scoped2=game2.ads&&(game2.weapon==='sniper'||game2.weapon==='dmr'||game2.weapon==='battlerifle'||game2.weapon==='crossbow')&&!game2.dead;
         ui2.scope.style.opacity=scoped2?'1':'0';
         gun2.visible=!scoped2&&!game2.dead&&(switchAnim2.t>=0.5||!switchAnim2.from);
         ui2.cross.style.opacity=game2.ads?'0':'1';
+        /* Mira dinámica y recarga del J2 (Parte 10) */
+        ui2.cross.style.setProperty('--gap',(game2.ads?1.5:(5+game2.recoil*13+Math.hypot(padMove.x,padMove.y)*5)).toFixed(1)+'px');
+        if(reloadFill2) reloadFill2.style.width=(game2.reloading?Math.min(100,game2.reloadT/Math.max(0.01,game2.reloadDur)*100):0)+'%';
+        if(reloadWrap2) reloadWrap2.style.opacity=game2.reloading?'1':'0';
         if(flash2.material.opacity>0){ flash2.material.opacity=Math.max(0,flash2.material.opacity-dt*9); flashLight2.intensity=Math.max(0,flashLight2.intensity-dt*320); }
         if(hitmark2T>0){ hitmark2T-=dt; if(hitmark2T<=0) ui2.hitmark.style.opacity='0'; }
         if(pop2T>0){ pop2T-=dt; if(pop2T<=0) ui2.pop.style.opacity='0'; }
         /* cuerpos del compañero: +PI para que el pecho y el arma miren
-           hacia donde apunta cada jugador, no la espalda */
-        bodyP2.position.set(player2.pos.x,0,player2.pos.z); bodyP2.rotation.y=player2.yaw+Math.PI;
-        bodyP2.rotation.x=game2.dead?-Math.PI/2*0.94:0; bodyP2.position.y=game2.dead?0.25:Math.abs(Math.sin(game2.bobT))*0.05;
-        bodyP1.position.set(player.pos.x,0,player.pos.z); bodyP1.rotation.y=player.yaw+Math.PI;
-        bodyP1.rotation.x=game.dead?-Math.PI/2*0.94:0; bodyP1.position.y=game.dead?0.25:Math.abs(Math.sin(game.bobT))*0.05;
-        /* balanceo de piernas y brazos de los cuerpos detallados */
-        animateSoldierLimbs(bodyP1.userData,game.bobT,game.dead?0:0.5);
-        animateSoldierLimbs(bodyP2.userData,game2.bobT,game2.dead?0:0.5);
+           hacia donde apunta cada jugador, no la espalda.
+           Parte 9: la altura del cuerpo sale de la posición real del
+           jugador (pos.y − 1,7 = los pies), así que desde la cámara del
+           otro SÍ se ve cuando saltas, caes y aterrizas; antes el cuerpo
+           se quedaba pegado al suelo aunque el jugador estuviera en el
+           aire. Y la animación ya no es un balanceo fijo: recibe la
+           velocidad, si está en el aire, la velocidad vertical, la
+           puntería y la recarga reales de cada jugador. */
+        var spd1=game.dead?0:Math.min((typeof ml==='number'?ml:0),1)*(typeof speed==='number'?speed:0);
+        var bobB1=animateSoldierLimbs(bodyP1.userData,dt,{ speed:spd1, grounded:player.onGround, velY:player.vel.y,
+          aimPitch:player.pitch, strafe:(typeof strafe==='number'?strafe:0), recoil:game.recoil,
+          reloadP:game.reloading?game.reloadT/Math.max(0.01,game.reloadDur):0, dead:game.dead });
+        bodyP1.position.set(player.pos.x, game.dead?0.25:(player.pos.y-1.7)+bobB1, player.pos.z);
+        bodyP1.rotation.y=player.yaw+Math.PI;
+        bodyP1.rotation.x=game.dead?-Math.PI/2*0.94:0;
+        var spd2=game2.dead?0:Math.min((typeof ml2==='number'?ml2:0),1)*(typeof speed2==='number'?speed2:0);
+        var bobB2=animateSoldierLimbs(bodyP2.userData,dt,{ speed:spd2, grounded:player2.onGround, velY:player2.vel.y,
+          aimPitch:player2.pitch, strafe:padMove.x, recoil:game2.recoil,
+          reloadP:game2.reloading?game2.reloadT/Math.max(0.01,game2.reloadDur):0, dead:game2.dead });
+        bodyP2.position.set(player2.pos.x, game2.dead?0.25:(player2.pos.y-1.7)+bobB2, player2.pos.z);
+        bodyP2.rotation.y=player2.yaw+Math.PI;
+        bodyP2.rotation.x=game2.dead?-Math.PI/2*0.94:0;
+        /* Polvo en los pasos del compañero (Parte 10): desde tu cámara
+           se ve la nubecilla que levanta el otro al caminar y correr */
+        stepDust(bodyP1.userData,player.pos,game.dead);
+        stepDust(bodyP2.userData,player2.pos,game2.dead);
+        /* cada cuerpo sujeta el arma que su jugador lleva equipada */
+        setHeldWeapon(bodyP1,game.weapon);
+        setHeldWeapon(bodyP2,game2.weapon);
       }
     }
     /* --- destello de daño y aviso de oleada --- */
@@ -2642,11 +3204,17 @@ function animate(){
     /* --- cámara y arma --- */
     camera.position.copy(player.pos);
     camera.position.y+=Math.sin(game.bobT*2)*0.028*(game.playing?1:0);
+    camera.position.y-=Math.sin(Math.min(1,(game.landDip||0)/0.09)*Math.PI)*0.05; /* Parte 10: la cámara también absorbe el aterrizaje */
     camera.rotation.order='YXZ';
-    camera.rotation.y=player.yaw; camera.rotation.x=player.pitch; camera.rotation.z=(splitMode&&game.dead)?-0.5:0;
-    fovTarget=game.ads?curWeapon().zoomFov:72;
+    camera.rotation.y=player.yaw; camera.rotation.x=player.pitch;
+    /* inclinación lateral suave al ametrallar (strafe): la vista se ladea un poco */
+    var leanT=(game.playing&&!game.dead&&typeof strafe!=='undefined')?-strafe*0.013:0;
+    game.lean+=(leanT-game.lean)*Math.min(1,dt*8);
+    camera.rotation.z=(splitMode&&game.dead)?-0.5:game.lean;
+    fovTarget=game.ads?curWeapon().zoomFov:72+(game.sprintK||0)*5; /* Parte 10: al esprintar la vista se abre un poco */
     if(Math.abs(camera.fov-fovTarget)>0.1){ camera.fov+=(fovTarget-camera.fov)*Math.min(1,dt*14); camera.updateProjectionMatrix(); }
     game.recoil=Math.max(0,game.recoil-dt*6.2);
+    game.kick+=(0-game.kick)*Math.min(1,dt*13); /* el giro del disparo se recupera suave */
     /* --- Animaciones pulidas (Parte 5) --- */
     /* Balanceo por mirada (sway): el arma se retrasa un poco al girar */
     var dYaw=player.yaw-game.prevYaw, dPitch=player.pitch-game.prevPitch;
@@ -2680,16 +3248,20 @@ function animate(){
       swRot=swK*0.55;
       /* Durante la primera mitad se ve el arma vieja bajando; en la segunda, la nueva subiendo */
       var activeGun=(switchAnim.t<0.5&&switchAnim.from)?switchAnim.from:gun;
-      if(switchAnim.from&&switchAnim.t<0.5){ activeGun.position.y=-0.24-swK*0.38; activeGun.rotation.x=-swK*0.7; }
+      if(switchAnim.from&&switchAnim.t<0.5){ activeGun.position.y=(activeGun.userData.hipY||-0.215)-swK*0.38; activeGun.rotation.x=-swK*0.7; }
     }
     var adsK=game.ads?1:0;
+    var isDual=game.weapon==='dual';
     var bobX=Math.sin(game.bobT)*0.014*(game.ads?0.25:1), bobY2=-Math.abs(Math.sin(game.bobT))*0.011*(game.ads?0.2:1);
-    var targetX=(adsK?0:0.24)+game.swayX+breathX+bobX+game.sprintK*0.06;
-    var targetYBase=game.ads?-curWeapon().sightY:-0.24;
+    /* Duales: el grupo va centrado (cada pistola ya está a su lado) y al
+       apuntar no se centran en la mira: suben un poco y se juntan */
+    var targetX=(isDual?0:(adsK?0:0.25))+game.swayX+breathX+bobX+game.sprintK*0.06;
+    var targetYBase=game.ads?(isDual?-0.10:-curWeapon().sightY):(isDual?-0.20:-0.215);
+    var airDip=Math.max(-0.045,Math.min(0.045,-player.vel.y*0.006)); /* el arma acompaña al salto y la caída */
     var reloadP=game.reloading?Math.min(1,game.reloadT/game.reloadDur):0;
-    var reloadDip=game.reloading?Math.sin(reloadP*Math.PI)*0.13:0;
+    var reloadDip=game.reloading?Math.sin(reloadP*Math.PI)*0.13*(isDual?0.4:1):0;
     var reloadTilt=game.reloading?Math.sin(reloadP*Math.PI*1.15)*0.42:0;
-    var targetY=targetYBase+bobY2+game.swayY+breathY-landK-reloadDip+game.sprintK*0.09-(switchAnim.t<1&&!(switchAnim.t<0.5&&switchAnim.from)?swK*0.38:0);
+    var targetY=targetYBase+bobY2+game.swayY+breathY+airDip-landK-reloadDip+game.sprintK*0.09-(switchAnim.t<1&&!(switchAnim.t<0.5&&switchAnim.from)?swK*0.38:0);
     gun.position.x+=(targetX-gun.position.x)*Math.min(1,dt*16);
     gun.position.y+=(targetY-gun.position.y)*Math.min(1,dt*16);
     var scoped=game.playing&&game.ads&&(game.weapon==='sniper');
@@ -2697,12 +3269,22 @@ function animate(){
     if(game.weapon==='sniper') gun.visible=!scoped&&(switchAnim.t>=0.5||!switchAnim.from);
     else if(switchAnim.t>=0.5||!switchAnim.from) gun.visible=true;
     ui.cross.style.opacity=game.ads?'0':'1';
+    /* Mira dinámica y barra de recarga (Parte 10): la mira se abre al
+       moverse, esprintar, saltar y disparar, y se cierra al apuntar;
+       la barra bajo la munición muestra cuánto falta de la recarga */
+    var gapT=game.ads?1.5:(5+game.recoil*13+(!player.onGround?7:0)+((Math.abs((typeof mx!=='undefined'?mx:0))>0.15||Math.abs((typeof mz!=='undefined'?mz:0))>0.15)?5:0)+(game.sprintK||0)*5);
+    if(game.crossGap==null) game.crossGap=gapT;
+    game.crossGap+=(gapT-game.crossGap)*Math.min(1,dt*18);
+    ui.cross.style.setProperty('--gap',game.crossGap.toFixed(1)+'px');
+    if(reloadFill1) reloadFill1.style.width=(game.reloading?Math.min(100,game.reloadT/Math.max(0.01,game.reloadDur)*100):0)+'%';
+    if(reloadWrap1) reloadWrap1.style.opacity=game.reloading?'1':'0';
     /* DMR, Fusil pesado y Ballesta también usan la lente al apuntar: reutiliza scope con zoom menor */
     if(game.playing&&game.ads&&(game.weapon==='dmr'||game.weapon==='battlerifle'||game.weapon==='crossbow')){ ui.scope.style.opacity='0.92'; gun.visible=false; }
-    gun.position.z=-0.45+game.recoil*0.075+(game.reloading?0.045:0)+game.sprintK*0.04;
+    gun.position.z=(isDual?-0.44:-0.42)+game.recoil*0.075+(game.reloading?0.045:0)+game.sprintK*0.04;
     gun.rotation.x=game.recoil*0.13-reloadTilt*0.55+swRot*0.6+game.sprintK*0.32+game.swayY*1.6;
-    gun.rotation.z=(game.reloading?0.28*Math.sin(reloadP*Math.PI):0)+game.swayX*1.8+game.sprintK*0.22+swRot*0.25;
+    gun.rotation.z=(game.reloading?0.28*Math.sin(reloadP*Math.PI):0)+game.swayX*1.8+game.sprintK*0.22+swRot*0.25+game.kick+Math.sin(game.bobT)*0.012*(game.playing?1:0); /* Parte 10: el arma cabecea con la zancada */
     gun.rotation.y=game.swayX*2.2+game.sprintK*0.18;
+    if(isDual) animateDualSides(gunModels[game.weapon],game,dt);
     if(flash.material.opacity>0){ flash.material.opacity=Math.max(0,flash.material.opacity-dt*9); flashLight.intensity=Math.max(0,flashLight.intensity-dt*320); }
     /* --- dianas --- */
     for(var i=0;i<targets.length;i++){ var t=targets[i];
@@ -2713,7 +3295,10 @@ function animate(){
     for(var j=sparks.length-1;j>=0;j--){ var s=sparks[j]; s.userData.life-=dt;
       if(s.userData.life<=0){ scene.remove(s); sparks.splice(j,1); continue; }
       s.userData.v.y-=9*dt; s.position.addScaledVector(s.userData.v,dt); }
-    for(var k=tracers.length-1;k>=0;k--){ tracers[k].life-=dt; tracers[k].mesh.material.opacity=Math.max(0,tracers[k].life/0.055)*0.85;
+    for(var dj=dusts.length-1;dj>=0;dj--){ var dm=dusts[dj]; dm.userData.life-=dt;
+      if(dm.userData.life<=0){ scene.remove(dm); dm.material.dispose(); dusts.splice(dj,1); continue; }
+      dm.position.y+=dt*0.35; var dsc=1+dt*1.6; dm.scale.set(dm.scale.x*dsc,dm.scale.y*dsc,dm.scale.z*dsc); dm.material.opacity=Math.max(0,dm.userData.life/0.55)*0.32; }
+    for(var k=tracers.length-1;k>=0;k--){ tracers[k].life-=dt; tracers[k].mesh.material.opacity=Math.max(0,tracers[k].life/0.075)*0.85;
       if(tracers[k].life<=0){ scene.remove(tracers[k].mesh); tracers[k].mesh.geometry.dispose(); tracers.splice(k,1); } }
     if(hitmarkT>0){ hitmarkT-=dt; if(hitmarkT<=0) ui.hitmark.style.opacity='0'; }
     if(popT>0){ popT-=dt; ui.pop.style.transform='translateX(-50%) translateY('+((0.7-popT)*-16)+'px)'; if(popT<=0) ui.pop.style.opacity='0'; }
