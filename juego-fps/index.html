@@ -539,13 +539,14 @@
       <p class="secLbl">Modo de juego</p>
       <div class="modePick" id="modePick">
         <button type="button" class="modeBtn active" data-mode="waves"><b>🌊 Oleadas</b><span>El clásico: oleadas cada vez más duras hasta que caigas. Sin límite de tiempo.</span></button>
+        <!-- Zombis va segundo, no el último: al final de la rejilla quedaba bajo el pliegue de la tarjeta y tras la barra fija de Jugar, y Decro no lo veía en la ventana Partida. -->
+        <button type="button" class="modeBtn" data-mode="zombies"><b>🧟 Zombis</b><span>Estilo Call of Duty: oleadas de zombis que vienen andando a por ti y pegan cuerpo a cuerpo, sin disparar. Cada oleada trae más, más rápidos y con más vida, con corredores veloces y brutos enormes que aguantan lo que sea. Al cerrar cada oleada, pausa y bonus como en Oleadas. Tiene 2 mapas propios: el Cementerio y la Ciudad en ruinas.</span></button>
         <button type="button" class="modeBtn" data-mode="time"><b>⏱ Contrarreloj</b><span>90 segundos y enemigos sin parar. Al acabar el tiempo, se cierra tu puntuación.</span></button>
         <button type="button" class="modeBtn" data-mode="extreme"><b>💀 Extremo</b><span>Oleadas con 60 de salud, sin regeneración y más daño enemigo. Puntos ×2.</span></button>
         <button type="button" class="modeBtn" data-mode="gungame"><b>🔫 Juego de armas</b><span>Cada baja te cambia el arma: pasa por las 18, de la Pistola P9 a la Ballesta. Quien complete la lista con la última baja, gana.</span></button>
         <button type="button" class="modeBtn" data-mode="sniper"><b>🎯 Solo sniper</b><span>Solo el Francotirador, con munición infinita y sin poder cambiar de arma. Oleadas de puntería pura.</span></button>
         <button type="button" class="modeBtn" data-mode="onebullet"><b>💥 Una sola bala</b><span>Tu primera arma del arsenal y 1 sola bala: cada baja te da otra. Si fallas, pulsa R y busca una bala (2 s) quedándote vendido.</span></button>
         <button type="button" class="modeBtn" data-mode="duel"><b>⚔️ Duelo 1vs1</b><span>J1 contra J2 en pantalla dividida, sin enemigos: os disparáis el uno al otro. Gana quien llegue a 10 bajas. Activa solo los 2 jugadores.</span></button>
-        <button type="button" class="modeBtn" data-mode="zombies"><b>🧟 Zombis</b><span>Estilo Call of Duty: oleadas de zombis que vienen andando a por ti y pegan cuerpo a cuerpo, sin disparar. Cada oleada trae más, más rápidos y con más vida, con corredores veloces y brutos enormes que aguantan lo que sea. Al cerrar cada oleada, pausa y bonus como en Oleadas. Tiene 2 mapas propios: el Cementerio y la Ciudad en ruinas.</span></button>
       </div>
       <p class="secLbl">Jugadores</p>
       <div class="playersPick" id="playersPick">
@@ -777,6 +778,11 @@ renderer.domElement.addEventListener('webglcontextlost',function(e){
   e.preventDefault();
   if(typeof game!=='undefined'&&game&&game.playing&&typeof pauseGame==='function') pauseGame();
 });
+/* Al restaurarse el contexto, three.js repone solo los búferes de la GPU;
+   basta marcar las sombras como sucias para que se recalculen en el
+   siguiente fotograma y la escena no quede con sombras rotas. */
+var shadowDirty=true;
+renderer.domElement.addEventListener('webglcontextrestored',function(){ shadowDirty=true; });
 
 var hemi=new THREE.HemisphereLight(0xcfe4ff,0x54503c,0.88); scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xfff2d8,2.0);
@@ -1184,8 +1190,36 @@ var MAPS={
 };
 var MAP_NAMES={ range:'Campo de tiro', warehouse:'Almacén', desert:'Ruinas del desierto', arena:'Arena de duelos', rooftop:'Azotea', cemetery:'Cementerio', city:'Ciudad en ruinas' };
 var currentMap='range', selectedMap='range';
+/* Liberación de memoria de vídeo (reparación del cierre aleatorio):
+   three.js NO libera la GPU al quitar un objeto de la escena; sin
+   dispose(), la geometría y los materiales de cada enemigo muerto y de
+   cada mapa sustituido se quedaban en la memoria de vídeo para siempre.
+   En los modos sin fin (Oleadas, Zombis, Contrarreloj, Extremo) nacen
+   cientos de enemigos por partida, así que la memoria crecía sin parar
+   hasta que el controlador gráfico mataba el contexto WebGL y la ventana
+   se cerraba sola en cualquier momento, a veces nada más abrir si ya
+   venía cargada de una partida anterior. disposeGroup libera un grupo
+   entero sin tocar los materiales compartidos M.* ni la textura
+   compartida de las dianas, que siguen vivos en el siguiente mapa. */
+var SHARED_MATS=[]; for(var smk in M) SHARED_MATS.push(M[smk]);
+function disposeGroup(root){
+  if(!root) return;
+  root.traverse(function(o){
+    if(o.geometry) o.geometry.dispose();
+    if(o.material){
+      var ms=Array.isArray(o.material)?o.material:[o.material];
+      for(var i=0;i<ms.length;i++){
+        var m=ms[i];
+        if(SHARED_MATS.indexOf(m)>=0) continue;
+        if(m.map&&m.map!==targetTex) m.map.dispose();
+        m.dispose();
+      }
+    }
+  });
+}
 function loadMap(id){
   currentMap=id; selectedMap=id;
+  disposeGroup(mapGroup); /* el mapa viejo sale también de la GPU, no solo de la escena */
   scene.remove(mapGroup);
   mapGroup=new THREE.Group(); scene.add(mapGroup);
   colliders.length=0; targets.length=0;
@@ -1196,6 +1230,7 @@ function loadMap(id){
   scene.fog=new THREE.Fog(cfg.sky,cfg.fog[0],cfg.fog[1]);
   sun.intensity=cfg.sun; sun.color.setHex(cfg.sunColor); hemi.intensity=cfg.hemi;
   cfg.build();
+  shadowDirty=true; /* mapa nuevo: sus sombras se calculan aunque aún estemos en el menú */
   var btns=document.querySelectorAll('#mapPick .mapBtn');
   for(var b=0;b<btns.length;b++) btns[b].classList.toggle('active', btns[b].getAttribute('data-map')===id);
 }
@@ -2803,7 +2838,7 @@ function startZombieWave(n){
   sfxWave(); updateHUD();
 }
 function resetGame(){
-  for(var i=enemies.length-1;i>=0;i--) scene.remove(enemies[i].group);
+  for(var i=enemies.length-1;i>=0;i--){ scene.remove(enemies[i].group); disposeGroup(enemies[i].group); }
   enemies.length=0; enemyHitList.length=0;
   for(var j=0;j<targets.length;j++){ targets[j].state='up'; targets[j].timer=0; targets[j].pivot.rotation.x=0; }
   game.score=0; game.hits=0; game.shots=0; game.streak=0; game.bestStreak=0; game.time=0;
@@ -2919,7 +2954,7 @@ function updateEnemies(dt){
         g.position.x+=e.deathVX*dt*1.1*(1-zdp2); g.position.z+=e.deathVZ*dt*1.1*(1-zdp2);
         g.position.y=-((e.deathT>1.0)?(e.deathT-1.0)*0.9:0);
         e.bar.visible=false;
-        if(e.deathT>1.5){ scene.remove(g); enemies.splice(i,1); }
+        if(e.deathT>1.5){ scene.remove(g); disposeGroup(g); enemies.splice(i,1); }
         continue;
       }
       var dp=Math.min(1,e.deathT/0.38); var ease=1-Math.pow(1-dp,3);
@@ -2928,7 +2963,7 @@ function updateEnemies(dt){
       g.position.x+=e.deathVX*dt*1.5*(1-dp); g.position.z+=e.deathVZ*dt*1.5*(1-dp); /* resbala hacia atrás al caer */
       g.position.y=Math.sin(ease*Math.PI)*0.05-((e.deathT>1.25)?(e.deathT-1.25)*0.8:0); /* saltito al desplomarse y luego se hunde */
       e.bar.visible=false;
-      if(e.deathT>1.7){ scene.remove(g); enemies.splice(i,1); }
+      if(e.deathT>1.7){ scene.remove(g); disposeGroup(g); enemies.splice(i,1); }
       continue;
     }
     /* barra de salud mirando a la cámara del jugador más cercano */
@@ -3369,7 +3404,12 @@ function collide(px,pz){
 var fovTarget=72;
 function animate(){
   requestAnimationFrame(animate);
-  renderer.shadowMap.needsUpdate=true; /* un solo pase de sombras por fotograma, aunque en pantalla dividida se renderice dos veces */
+  /* Un solo pase de sombras por fotograma, y solo en partida (o justo tras
+     cargar un mapa): en el menú la escena está quieta, y recalcular el mapa
+     de sombras de 2048 en cada fotograma también con el menú abierto era
+     carga de GPU constante desde el arranque, sumada a la fuga de memoria
+     de vídeo que acababa cerrando la ventana en equipos modestos. */
+  if(game.playing||shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; }
   try{
     var nowMs=performance.now();
     var dt=Math.min((nowMs-lastT)/1000,0.05); lastT=nowMs;
@@ -3681,7 +3721,7 @@ function animate(){
       if(dm.userData.life<=0){ scene.remove(dm); dm.material.dispose(); dusts.splice(dj,1); continue; }
       dm.position.y+=dt*0.35; var dsc=1+dt*1.6; dm.scale.set(dm.scale.x*dsc,dm.scale.y*dsc,dm.scale.z*dsc); dm.material.opacity=Math.max(0,dm.userData.life/0.55)*0.32; }
     for(var k=tracers.length-1;k>=0;k--){ tracers[k].life-=dt; tracers[k].mesh.material.opacity=Math.max(0,tracers[k].life/0.075)*0.85;
-      if(tracers[k].life<=0){ scene.remove(tracers[k].mesh); tracers[k].mesh.geometry.dispose(); tracers.splice(k,1); } }
+      if(tracers[k].life<=0){ scene.remove(tracers[k].mesh); tracers[k].mesh.geometry.dispose(); tracers[k].mesh.material.dispose(); tracers.splice(k,1); } }
     if(hitmarkT>0){ hitmarkT-=dt; if(hitmarkT<=0) ui.hitmark.style.opacity='0'; }
     if(popT>0){ popT-=dt; ui.pop.style.transform='translateX(-50%) translateY('+((0.7-popT)*-16)+'px)'; if(popT<=0) ui.pop.style.opacity='0'; }
     if(splitMode){
