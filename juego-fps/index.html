@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:," />
-<title>Juego FPS - Parte 17 · Recargas reales, hospital detallado, Zombis con pistola, minimapa y granadas</title>
+<title>Juego FPS - Parte 18 · Rendimiento adaptativo, HUD compacto, hospital claro y 2 mapas nuevos de Zombis</title>
 <style>
   :root{
     --accent:#ff9f1c;
@@ -547,13 +547,80 @@
     #boxPrompt.show,#boxPrompt2.show,#boxToast.show,#boxToast2.show{ animation:none !important; }
   }
 
+  /* ================= PARTE 18 · HUD COMPACTO =================
+     El HUD ocupaba demasiado: la placa de la parte y la ayuda de
+     teclas salen de la pantalla de juego (las teclas siguen en su
+     ventana de Controles), el minimapa sube a la esquina que dejaba
+     libre la ayuda, y el resto de placas se encogen y se pegan a los
+     bordes: barra superior fina, salud y munición bajas y pequeñas.
+     Solo cambian tamaño y posición: cada contador enseña lo mismo. */
+  #partTag,#hint{ display:none !important; }
+  #topbar{ top:8px; padding:2px 4px; }
+  #topbar .cell{ padding:3px 11px 2px; min-width:0; }
+  #topbar .lbl{ font-size:9px; }
+  #topbar .val{ font-size:19px; }
+  #waveInfo{ top:44px; font-size:11px; padding:4px 11px; }
+  #comboBox{ top:76px; padding:4px 12px 5px; }
+  #comboBox .cv{ font-size:16px; }
+  #comboBarWrap{ min-width:110px; }
+  #feed{ top:10px; }
+  body.split #feed{ top:42px; }
+  #p1Tag{ top:8px; }
+  #padWarn{ top:76px; }
+  #healthBox{ left:12px; bottom:62px; min-width:158px; padding:7px 11px 8px; }
+  #healthBarWrap{ height:8px; margin-top:4px; }
+  #streakBox{ left:12px; bottom:12px; padding:6px 11px; }
+  #streakBox .val{ font-size:16px; }
+  #zPts{ left:12px; bottom:116px; padding:6px 11px; font-size:14px; }
+  #ammoBox{ right:12px; bottom:12px; min-width:118px; padding:8px 12px 7px; }
+  #ammoBox .mode{ font-size:9px; }
+  #ammoBig{ font-size:36px; }
+  #ammoRes{ font-size:14px; }
+  #reloadMsg{ height:14px; font-size:11px; }
+  #grenBox{ right:12px; bottom:112px; padding:6px 11px; font-size:14px; }
+  #minimap{ top:10px; right:12px; width:132px; height:132px; }
+  #weaponBar{ bottom:12px; }
+  .wslot{ padding:5px 8px 4px; min-width:74px; }
+  .wslot .wn{ font-size:11.5px; }
+  /* Jugador 2, misma dieta */
+  #healthBox2{ left:12px; bottom:12px; min-width:158px; padding:7px 11px 8px; }
+  #healthBarWrap2{ height:8px; margin-top:4px; }
+  #ammoBox2{ right:12px; bottom:12px; min-width:118px; padding:8px 12px 7px; }
+  #ammoBig2{ font-size:36px; }
+  #ammoRes2{ font-size:14px; }
+  #reloadMsg2{ height:14px; font-size:11px; }
+  #scoreBox2{ bottom:12px; padding:5px 12px 4px; }
+  #scoreBox2 .val{ font-size:17px; }
+  #zPts2{ left:12px; bottom:64px; padding:6px 11px; font-size:14px; }
+  #grenBox2{ right:12px; bottom:112px; padding:6px 11px; font-size:14px; }
+  #minimap2{ width:110px; height:110px; right:12px; }
+  /* Pantalla dividida: la mitad de J1 se reajusta a los tamaños nuevos */
+  body.split #ammoBox{ top:calc(50% - 100px); }
+  body.split #healthBox{ top:calc(50% - 150px); }
+  body.split #streakBox{ top:calc(50% - 54px); }
+  body.split #weaponBar{ top:calc(50% - 44px); }
+  body.split #zPts{ top:calc(50% - 202px); }
+  body.split #waveInfo{ top:44px; }
+  body.split #comboBox{ top:76px; }
+  /* Táctil: sin la placa de ayuda, el minimapa sube a la esquina */
+  body.is-touch #healthBox{ top:56px; }
+  body.is-touch #minimap{ top:10px; }
+  body.is-touch #zPts{ top:104px; }
+  body.is-touch #grenBox{ top:152px; }
+  @media (max-width:640px){
+    #topbar .cell{ padding:3px 7px 2px; } #topbar .val{ font-size:16px; }
+    #waveInfo{ top:40px; }
+    #minimap{ width:96px; height:96px; }
+    #healthBox{ min-width:132px; }
+  }
+
 </style>
 </head>
 <body class="in-menu">
 <div id="game"></div>
 
 <div id="hud">
-  <div id="partTag" class="plate">FPS · <b>Parte 17</b> — Recargas reales, hospital detallado, Zombis con pistola, minimapa y granadas</div>
+  <div id="partTag" class="plate">FPS · <b>Parte 18</b> — Rendimiento adaptativo, HUD compacto y 2 mapas nuevos de Zombis</div>
   <div id="p1Tag" class="plate pTag">J1 · Teclado + ratón</div>
   <div id="p2Tag" class="plate pTag">J2 · Mando</div>
   <div id="deadMsg1" class="plate">J1 caído · Reaparece en <span id="deadT1">5</span>s</div>
@@ -645,7 +712,7 @@
   <div id="card">
     <p class="menuLabel" id="menuLabel">Menú principal</p>
     <h1>Operación <em>Arsenal</em></h1>
-    <p class="sub" style="margin-bottom:0">Sigue los <b style="color:#fff">4 pasos</b> de la ventana de <b style="color:var(--accent)">Inicio</b> y entrarás sin perderte: elige modo, elige mapa, elige armas y a jugar. Todo lo demás (puntos, controles, la caja misteriosa de Zombis 🎁, el Duelo 1vs1 y las 20 armas) sigue donde estaba, en su ventana. <b style="color:#ffd94d">Parte 17:</b> recargas con <b style="color:#fff">grabaciones reales de armas de verdad</b> (M4, G36C, MP7, M60, 1911…), el <b style="color:#fff">Hospital abandonado</b> lleno de detalle, en <b style="color:#fff">Zombis se empieza solo con la pistola</b> (las grandes salen de la caja 🎁), <b style="color:#fff">minimapa</b> en la esquina y <b style="color:#fff">granadas</b> con la tecla <b style="color:#fff">G</b>.</p>
+    <p class="sub" style="margin-bottom:0">Sigue los <b style="color:#fff">4 pasos</b> de la ventana de <b style="color:var(--accent)">Inicio</b> y entrarás sin perderte: elige modo, elige mapa, elige armas y a jugar. Todo lo demás (puntos, controles, la caja misteriosa de Zombis 🎁, el Duelo 1vs1 y las 20 armas) sigue donde estaba, en su ventana. <b style="color:#ffd94d">Parte 18:</b> el juego va <b style="color:#fff">más fluido</b> — la resolución se adapta sola a tu equipo (ajustable en Controles) y las oleadas de zombis ya no dan tirones —, el <b style="color:#fff">HUD es más compacto</b>, el <b style="color:#fff">Hospital abandonado</b> se ve por fin claro, y Zombis estrena <b style="color:#fff">2 mapas: el Puerto abandonado y La granja</b> (6 en total).</p>
 
     <nav class="menuNav" id="menuNav" aria-label="Ventanas del menú">
       <button type="button" class="navBtn active" data-screen="home"><span>⌂</span><b>Inicio</b></button>
@@ -679,7 +746,7 @@
         <div class="sumCell"><small>Lo básico para moverte</small><strong>WASD + ratón · Shift correr · C al correr: deslizarse</strong></div>
       </div>
       <div class="homeGrid">
-        <button type="button" class="homeCard" data-go="play"><span class="hcIcon">🎯</span><b>Ventana de <em>Partida</em></b><span>Elige el modo (Oleadas, Contrarreloj, Extremo, Juego de armas, Solo sniper, Una sola bala, Duelo 1vs1 o Zombis), el mapa (los 5 de siempre, o los 4 de Zombis — Cementerio, Ciudad en ruinas, Hospital y Base militar — si eliges Zombis) y los jugadores.</span></button>
+        <button type="button" class="homeCard" data-go="play"><span class="hcIcon">🎯</span><b>Ventana de <em>Partida</em></b><span>Elige el modo (Oleadas, Contrarreloj, Extremo, Juego de armas, Solo sniper, Una sola bala, Duelo 1vs1 o Zombis), el mapa (los 5 de siempre, o los 6 de Zombis — Cementerio, Ciudad en ruinas, Hospital, Base militar, Puerto y Granja — si eliges Zombis) y los jugadores.</span></button>
         <button type="button" class="homeCard" data-go="arsenal"><span class="hcIcon">🔫</span><b>Ventana de <em>Arsenal</em></b><span>Elige tus armas: 2 grandes y 1 pistola de las 20 que hay. Y el Jugador 2 elige las suyas en la misma ventana.</span></button>
         <button type="button" class="homeCard" data-go="scores"><span class="hcIcon">🏆</span><b>Ventana de <em>Puntuación</em></b><span>Cuánto vale cada baja, cada diana, las rachas, los bonus y los rangos de D a S.</span></button>
         <button type="button" class="homeCard" data-go="controls"><span class="hcIcon">🎮</span><b>Ventana de <em>Controles</em></b><span>Todas las teclas y botones: moverte, apuntar, disparar, recargar y cambiar de arma.</span></button>
@@ -694,7 +761,7 @@
       <div class="modePick" id="modePick">
         <button type="button" class="modeBtn active" data-mode="waves"><b>🌊 Oleadas</b><span>El clásico: oleadas cada vez más duras hasta que caigas. Sin límite de tiempo.</span></button>
         <!-- Zombis va segundo, no el último: al final de la rejilla quedaba bajo el pliegue de la tarjeta y tras la barra fija de Jugar, y Decro no lo veía en la ventana Partida. -->
-        <button type="button" class="modeBtn" data-mode="zombies"><b>🧟 Zombis</b><span>Estilo Call of Duty: oleadas de zombis que vienen andando a por ti y pegan cuerpo a cuerpo, sin disparar. Cada oleada trae más, más rápidos y con más vida, con corredores veloces y brutos enormes que aguantan lo que sea. Al cerrar cada oleada, pausa y bonus como en Oleadas. Cada baja suelta puntos 🪙 para la <b style="color:#ffd94d">caja misteriosa</b> 🎁: está en un lugar fijo de cada mapa, con su letrero y su haz de luz; acércate y pulsa <b style="color:#fff">E</b> para pagar 🪙 950 y que te toque un arma aleatoria del arsenal. Tiene 4 mapas propios: el Cementerio, la Ciudad en ruinas, el Hospital abandonado y la Base militar.</span></button>
+        <button type="button" class="modeBtn" data-mode="zombies"><b>🧟 Zombis</b><span>Estilo Call of Duty: oleadas de zombis que vienen andando a por ti y pegan cuerpo a cuerpo, sin disparar. Cada oleada trae más, más rápidos y con más vida, con corredores veloces y brutos enormes que aguantan lo que sea. Al cerrar cada oleada, pausa y bonus como en Oleadas. Cada baja suelta puntos 🪙 para la <b style="color:#ffd94d">caja misteriosa</b> 🎁: está en un lugar fijo de cada mapa, con su letrero y su haz de luz; acércate y pulsa <b style="color:#fff">E</b> para pagar 🪙 950 y que te toque un arma aleatoria del arsenal. Tiene 6 mapas propios: el Cementerio, la Ciudad en ruinas, el Hospital abandonado, la Base militar, el Puerto abandonado y La granja.</span></button>
         <button type="button" class="modeBtn" data-mode="time"><b>⏱ Contrarreloj</b><span>90 segundos y enemigos sin parar. Al acabar el tiempo, se cierra tu puntuación.</span></button>
         <button type="button" class="modeBtn" data-mode="extreme"><b>💀 Extremo</b><span>Oleadas con 60 de salud, sin regeneración y más daño enemigo. Puntos ×2.</span></button>
         <button type="button" class="modeBtn" data-mode="gungame"><b>🔫 Juego de armas</b><span>Cada baja te cambia el arma: pasa por las 20, de la Pistola P9 a la Ballesta. Quien complete la lista con la última baja, gana.</span></button>
@@ -719,8 +786,10 @@
         <button type="button" class="mapBtn" data-map="city" data-zmap="1" style="display:none"><b>🏚️ Ciudad en ruinas</b><span>Solo Zombis: calles con coches abandonados, edificios derruidos y escombros. Atrinchérate en la plaza central; ellos llegan por todas las calles.</span></button>
         <button type="button" class="mapBtn" data-map="hospital" data-zmap="1" style="display:none"><b>🏥 Hospital abandonado</b><span>Solo Zombis: un hospital de verdad por dentro — urgencias con las ambulancias fuera, recepción, sala de espera, habitaciones con camas, quirófano y farmacia. Defiende la recepción y que no te encierren en un pasillo.</span></button>
         <button type="button" class="mapBtn" data-map="base" data-zmap="1" style="display:none"><b>🪖 Base militar</b><span>Solo Zombis: barracones, torre de vigilancia, camiones y líneas de sacos bajo la luz del atardecer. Defiende la plaza de armas central; llegan por las dos puertas de la empalizada.</span></button>
+        <button type="button" class="mapBtn" data-map="port" data-zmap="1" style="display:none"><b>⚓ Puerto abandonado</b><span>Solo Zombis: un muelle al anochecer, con filas de contenedores de colores que forman calles, una grúa pórtico y el agua al norte. Defiende la plaza de la grúa; llegan por los extremos del muelle y entre contenedores.</span></button>
+        <button type="button" class="mapBtn" data-map="farm" data-zmap="1" style="display:none"><b>🚜 La granja</b><span>Solo Zombis: el granero rojo con su silo, la casa, corrales con vallas, pacas de heno y el tractor en el cruce de caminos. La caja está en el cruce; ellos llegan cruzando los campos desde todos los bordes.</span></button>
       </div>
-      <p class="arsNote" id="mapNote" style="display:none">El modo <b>Zombis</b> se juega en <b>sus 4 mapas propios</b>: el Cementerio, la Ciudad en ruinas, el Hospital abandonado y la Base militar. Los demás modos siguen con sus 5 mapas de siempre.</p>
+      <p class="arsNote" id="mapNote" style="display:none">El modo <b>Zombis</b> se juega en <b>sus 6 mapas propios</b>: el Cementerio, la Ciudad en ruinas, el Hospital abandonado, la Base militar, el Puerto abandonado y La granja. Los demás modos siguen con sus 5 mapas de siempre.</p>
       <p class="arsNote">Cambiar de modo o de mapa empieza una <b>partida nueva</b> al pulsar Jugar. Tu arsenal se mantiene tal como lo dejaste en su ventana.</p>
     </section>
 
@@ -829,6 +898,13 @@
         <div><span>J2 · Caja misteriosa (solo Zombis)</span><b>Botón B / ○ junto a la caja, con sus puntos</b></div>
         <div><span>J2 · La caja da</span><b>Un arma aleatoria por 🪙 950</b></div>
       </div>
+      <p class="secLbl" style="margin-top:14px">Rendimiento · Calidad gráfica</p>
+      <div class="mapPick" id="qualPick">
+        <button type="button" class="mapBtn qualBtn active" data-q="auto"><b>⚙️ Automática</b><span>La resolución se adapta sola a tu equipo: si los fps bajan, se aligera hasta que vaya fluido, y vuelve a subir cuando sobra potencia. La recomendada.</span></button>
+        <button type="button" class="mapBtn qualBtn" data-q="alta"><b>🔆 Alta</b><span>Resolución completa y sombras en cada fotograma, sin adaptar nada. Para equipos potentes.</span></button>
+        <button type="button" class="mapBtn qualBtn" data-q="baja"><b>🍃 Baja</b><span>Resolución reducida y sombras ligeras. Para equipos modestos o para el móvil.</span></button>
+      </div>
+      <p class="arsNote">Con muchos zombis en pantalla, la <b>Automática</b> mantiene el juego fluido sin que tengas que tocar nada. El ajuste vale para esta sesión.</p>
       <p style="margin-top:16px;font-size:12px;opacity:.55">Sonidos: vinish.dev (CC BY 4.0) · Recargas reales y explosión de granada: Freesound — GFL7, nioczkus, AugustSandberg, Dredile, nettimato, serøutōnin y Kinoton (CC0) y Bratish (CC BY 3.0)</p>
     </section>
 
@@ -1120,6 +1196,50 @@ sun.shadow.camera.left=-55; sun.shadow.camera.right=55; sun.shadow.camera.top=55
 sun.shadow.bias=-0.0004;
 scene.add(sun);
 var fill=new THREE.DirectionalLight(0xbcd2ff,0.35); fill.position.set(-30,20,-25); scene.add(fill);
+
+/* ================= PARTE 18 · RENDIMIENTO =================
+   El tirón gordo llegaba con la pantalla llena de zombis: la GPU no
+   daba abasto a resolución completa y el juego se trababa justo en
+   lo peor de la oleada. Ahora la resolución de renderizado se adapta
+   sola a los fps reales (ajuste «Automática» de la ventana de
+   Controles): si la media baja de 50 fps, se baja un escalón (hasta
+   0,7) y el juego respira; si sobra potencia, vuelve a subir hasta
+   el tope. Los ajustes «Alta» y «Baja» fijan el comportamiento:
+   Alta nunca adapta; Baja renderiza a resolución 1 con sombras
+   ligeras de 1024. En pantalla dividida el tope es 1,5, como antes. */
+var qualityMode='auto'; /* auto | alta | baja */
+var prCapBase=Math.min(window.devicePixelRatio||1,2);
+var prCur=prCapBase, perfAcc=0, perfFrames=0, perfCool=0;
+function prCapWanted(){
+  if(qualityMode==='baja') return 1;
+  var c=prCapBase;
+  if(typeof splitMode!=='undefined'&&splitMode) c=Math.min(c,1.5);
+  return c;
+}
+function applyPR(v){ prCur=v; renderer.setPixelRatio(v); renderer.setSize(innerWidth,innerHeight); }
+function perfReset(){ perfAcc=0; perfFrames=0; perfCool=0; var cap=prCapWanted(); if(Math.abs(prCur-cap)>0.01) applyPR(cap); else prCur=cap; }
+function perfTick(dt){
+  if(qualityMode!=='auto'||typeof game==='undefined'||!game||!game.playing) return;
+  perfAcc+=dt; perfFrames++;
+  if(perfAcc<0.8) return;
+  var fps=perfFrames/perfAcc; perfAcc=0; perfFrames=0;
+  if(perfCool>0){ perfCool--; return; }
+  var cap=prCapWanted();
+  if(fps<50&&prCur>0.71){ applyPR(Math.max(0.7,prCur*0.85)); perfCool=1; }
+  else if(fps>58.5&&prCur<cap-0.01){ applyPR(Math.min(cap,prCur*1.12)); perfCool=2; }
+}
+function setQuality(q){
+  qualityMode=q;
+  var sz=(q==='baja')?1024:2048;
+  if(sun.shadow.mapSize.x!==sz){ sun.shadow.mapSize.set(sz,sz); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } shadowDirty=true; }
+  perfReset();
+  var btns=document.querySelectorAll('#qualPick .qualBtn');
+  for(var i=0;i<btns.length;i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-q')===q);
+}
+(function(){
+  var qb=document.querySelectorAll('#qualPick .qualBtn');
+  for(var i=0;i<qb.length;i++) qb[i].addEventListener('click',function(){ setQuality(this.getAttribute('data-q')); });
+})();
 /* Grupo del mapa activo (Parte 3): todo lo del escenario vive aquí y se reconstruye al cambiar de mapa */
 var mapGroup=new THREE.Group(); scene.add(mapGroup);
 
@@ -1525,8 +1645,8 @@ function buildCity(){
    Todas las puertas tienen 2,6 m o más y los pasillos 5–6 m: la
    rejilla A* de los zombis encuentra camino por todo el hospital. */
 function buildHospital(){
-  groundMesh('#3f4443',[50,54,50]);
-  var wallM=mat(0x707a74,0.95), wallD=mat(0x59625c,0.95), teal=mat(0x4e6e6a,0.9), bedD=mat(0x39424a,0.8);
+  groundMesh('#4b5251',[58,62,58]); /* Parte 18: suelo más claro */
+  var wallM=mat(0x87938b,0.95), wallD=mat(0x6d7a72,0.95), teal=mat(0x4e6e6a,0.9), bedD=mat(0x39424a,0.8); /* Parte 18: paredes más claras */
   function wX(cx,z,w,h){ box(w,h||4.4,1.0,wallM,cx,(h||4.4)/2,z,0,true); }   /* muro a lo largo de X */
   function wZ(x,cz,d,h){ box(1.0,h||4.4,d,wallM,x,(h||4.4)/2,cz,0,true); }   /* muro a lo largo de Z */
   function pillarH(x,z){ var p=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.62,5.2,10),wallM); p.position.set(x,2.6,z); p.castShadow=true; p.receiveShadow=true; mapGroup.add(p); addCollider(x,z,1.25,1.25); }
@@ -1575,7 +1695,7 @@ function buildHospital(){
   }
 
   /* ---------- FUERA: aparcamiento de URGENCIAS ---------- */
-  var lot=new THREE.Mesh(new THREE.PlaneGeometry(120,16), mat(0x33373a,0.97));
+  var lot=new THREE.Mesh(new THREE.PlaneGeometry(120,16), mat(0x45494e,0.97)); /* Parte 18: asfalto menos negro */
   lot.rotation.x=-Math.PI/2; lot.position.set(0,0.02,34); lot.receiveShadow=true; mapGroup.add(lot);
   for(var li=-3;li<=3;li++){ var ln=new THREE.Mesh(new THREE.PlaneGeometry(0.25,9), M.white); ln.rotation.x=-Math.PI/2; ln.position.set(li*8,0.04,36.5); ln.receiveShadow=true; mapGroup.add(ln); }
   ambulance(-16,35,0.12); ambulance(15,35.5,-0.1); /* las ambulancias, FUERA */
@@ -1583,7 +1703,8 @@ function buildHospital(){
   box(120,3,1.2,wallD,0,1.5,42,0,true); box(120,3,1.2,wallD,0,1.5,-60,0,true);
   box(1.2,3,103,wallD,-60,1.5,-9,0,true); box(1.2,3,103,wallD,60,1.5,-9,0,true);
   /* marquesina y letrero de la entrada de urgencias */
-  box(15,0.35,7,wallD,0,3.7,29.5,0,false);
+  box(15,0.3,5,mat(0x9aa39c,0.9),0,3.7,28.5,0,false); /* Parte 18: más corta y clara: su parte de abajo tapaba la entrada como una losa negra */
+  var entryLight=new THREE.PointLight(0xffe2b0,0.9,13); entryLight.position.set(0,3.1,29); mapGroup.add(entryLight); /* Parte 18: luz cálida de la entrada */
   box(0.35,3.7,0.35,M.metal,-6.8,1.85,32.4,0,true); box(0.35,3.7,0.35,M.metal,6.8,1.85,32.4,0,true);
   wallSign('URGENCIAS',0,4.85,25.35,0,11,'#7a1610','#ffffff');
   box(1.5,0.5,0.2,M.red,-5.5,4.85,25.4,0,false); box(0.5,1.5,0.2,M.red,-5.5,4.85,25.4,0,false); /* cruz roja junto al letrero */
@@ -1681,7 +1802,7 @@ function buildHospital(){
   box(2.6,0.95,1.2,M.metalLight,0,0.48,-47,0,true); /* mesa de operaciones */
   var lamp=new THREE.Mesh(new THREE.CylinderGeometry(0.85,1.05,0.3,14), mat(0xd8dee2,0.4,0.6));
   lamp.position.set(0,3.6,-47); mapGroup.add(lamp);
-  var opLight=new THREE.PointLight(0xcfe8ff,0.85,13); opLight.position.set(0,3.3,-47); mapGroup.add(opLight);
+  var opLight=new THREE.PointLight(0xcfe8ff,1.15,13); opLight.position.set(0,3.3,-47); mapGroup.add(opLight);
   box(1.1,1.0,0.7,teal,-4,0.5,-44,-0.2,true); box(1.1,1.0,0.7,teal,4,0.5,-50,0.15,true); box(1.1,1.0,0.7,teal,-4,0.5,-50,0.1,true);
   /* sala de curas (noroeste): más camas y una camilla */
   wallSign('SALA DE CURAS',-22.5,3.3,-37.4,0,8,'#274b47','#eafaf5');
@@ -1803,12 +1924,12 @@ function buildHospital(){
   /* luces que parpadean: el tubo roto del vestíbulo y el del quirófano */
   var tubeMat1=new THREE.MeshBasicMaterial({color:0xeaf4ff});
   box(1.7,0.09,0.32,tubeMat1,-10.1,3.55,20,0,false);
-  var flLi1=new THREE.PointLight(0xd8e8ff,1.15,16); flLi1.position.set(-10.1,3.2,20.9); mapGroup.add(flLi1);
-  mapFlicker.push({li:flLi1,base:1.15,seed:2.3,mode:'flicker',mat:tubeMat1});
+  var flLi1=new THREE.PointLight(0xd8e8ff,1.5,16); flLi1.position.set(-10.1,3.2,20.9); mapGroup.add(flLi1);
+  mapFlicker.push({li:flLi1,base:1.5,seed:2.3,mode:'flicker',mat:tubeMat1});
   var tubeMat2=new THREE.MeshBasicMaterial({color:0xeaf4ff});
   box(1.7,0.09,0.32,tubeMat2,0,3.55,-34.85,0,false);
-  var flLi2=new THREE.PointLight(0xd8e8ff,0.95,15); flLi2.position.set(0,3.1,-36.4); mapGroup.add(flLi2);
-  mapFlicker.push({li:flLi2,base:0.95,seed:5.1,mode:'flicker',mat:tubeMat2});
+  var flLi2=new THREE.PointLight(0xd8e8ff,1.3,15); flLi2.position.set(0,3.1,-36.4); mapGroup.add(flLi2);
+  mapFlicker.push({li:flLi2,base:1.3,seed:5.1,mode:'flicker',mat:tubeMat2});
   /* el abandono: manchas en el suelo y baldosas rotas o levantadas */
   stain(0,20.5,2.6); stain(-14,16,1.8); stain(6,-6,2.2); stain(-1.5,-24,1.6); stain(18,-11,2.4);
   stain(-24,-11.2,1.7); stain(3,-40,1.9); stain(-28,-2,1.5); stain(26,4,1.8); stain(0,-52,2.1,0x4a2320); stain(-8,30,2.4);
@@ -1899,6 +2020,131 @@ function buildBase(){
   duelSpawns=[{x:0,z:30,yaw:0},{x:0,z:-52,yaw:Math.PI}];
 }
 
+/* ================= MAPA 10: PUERTO ABANDONADO (Parte 18 · solo Zombis) =================
+   Un muelle al anochecer: filas de contenedores de colores que forman
+   calles, una grúa pórtico sobre la plaza central, un camión aparcado
+   junto al agua y el mar oscuro al norte. La plaza de la grúa, con la
+   caja misteriosa, es el punto fuerte; los zombis llegan por los
+   extremos del muelle y por las calles entre contenedores. */
+function buildPort(){
+  groundMesh('#43484c',[52,56,60]);
+  var cA=mat(0x9c4a2f,0.8,0.15), cB=mat(0x2f5d8a,0.8,0.15), cC=mat(0x707a3a,0.8,0.15), cD=mat(0x7d7f82,0.8,0.2), cE=mat(0x8a6d2f,0.8,0.15);
+  /* el agua, fuera del recinto (al norte): una lámina oscura y metálica */
+  var water=new THREE.Mesh(new THREE.PlaneGeometry(240,64), mat(0x1d3038,0.35,0.4));
+  water.rotation.x=-Math.PI/2; water.position.set(0,0.06,-94); mapGroup.add(water);
+  /* muelle de hormigón claro junto al agua */
+  var dock=new THREE.Mesh(new THREE.PlaneGeometry(120,15), mat(0x5d6066,0.95));
+  dock.rotation.x=-Math.PI/2; dock.position.set(0,0.03,-52.5); dock.receiveShadow=true; mapGroup.add(dock);
+  /* contenedores de 6,2 × 2,6 × 2,6; con stackM llevan otro encima */
+  function container(x,z,vertical,m,stackM){
+    if(vertical) box(2.6,2.6,6.2,m,x,1.3,z,0,true); else box(6.2,2.6,2.6,m,x,1.3,z,0,true);
+    if(stackM){ if(vertical) box(2.6,2.6,6.2,stackM,x,3.9,z,0,false); else box(6.2,2.6,2.6,stackM,x,3.9,z,0,false); }
+  }
+  /* tres calles de contenedores a lo largo del muelle, con pasos entre ellas */
+  container(-38,-34,false,cA,cB); container(-24,-34,false,cC); container(-12,-34,true,cD); container(12,-34,true,cC); container(24,-34,false,cB,cA); container(38,-34,false,cE);
+  container(-38,-12,true,cB); container(-24,-12,false,cE,cC); container(24,-12,false,cA); container(38,-12,true,cC,cD);
+  container(-38,12,false,cD); container(-24,12,true,cA,cE); container(-12,14,false,cB); container(12,14,false,cD,cA); container(24,12,true,cE); container(38,12,false,cB,cC);
+  container(-50,-22,true,cE); container(50,-22,true,cA); container(-50,26,false,cC); container(50,26,false,cD);
+  /* grúa pórtico sobre la plaza central, con un contenedor colgando */
+  box(0.9,10,0.9,M.metal,-13,5,-26,0,true); box(0.9,10,0.9,M.metal,13,5,-26,0,true);
+  box(29,1,1.2,M.metal,0,10,-26,0,false);
+  box(0.25,3.4,0.25,M.metal,4,8,-26,0,false);
+  box(2.2,1.6,1.6,cE,4,6.2,-26,0,false);
+  /* camión con remolque aparcado junto al muelle */
+  box(2.4,2.2,3,M.red,-44,1.35,-48,0,true);
+  box(2.5,2.6,7.5,cD,-44,1.55,-40.5,0,true);
+  /* plaza central: sacos, cajas y barriles alrededor de la caja */
+  sandbags(-5,-20,0); sandbags(5,-20,0); sandbags(-5,-32,0); sandbags(5,-32,0);
+  crateStack(-8,-26,3,0.2); crateStack(8,-26,2,-0.3);
+  barrel(-3,-6,0x8a3324); barrel(3.5,-5,0x55613c); barrel(-18,-46,0x3a4147); barrel(19,-47,0x8a3324); barrel(-52,-2,0x55613c); barrel(52,4,0x3a4147);
+  crateStack(-16,30,2,0.4); crateStack(16,30,2,-0.4); crateStack(0,34,2,0.1);
+  /* cierre del recinto: barandilla al agua, muros laterales y fondo */
+  box(120,1.1,0.5,M.metal,0,0.55,-59.5,0,true);
+  box(120,2.6,1,M.concreteDark,0,1.3,41.5,0,true);
+  box(1,2.6,100,M.concreteDark,-59.5,1.3,-9,0,true); box(1,2.6,100,M.concreteDark,59.5,1.3,-9,0,true);
+  buildMysteryBox(0,-26); /* Parte 18: la caja, en la plaza bajo la grúa */
+  spawnPoints=[[0,-56],[-52,-52],[52,-52],[-56,-24],[56,-24],[-56,8],[56,8],[-34,38],[34,38],[0,38],[-56,36],[56,36]];
+  playerStart={x:0,z:32};
+  duelSpawns=[{x:0,z:32,yaw:0},{x:0,z:-50,yaw:Math.PI}];
+}
+
+/* ================= MAPA 11: LA GRANJA (Parte 18 · solo Zombis) =================
+   Una granja a última hora de la tarde: el granero rojo con su silo,
+   la casa, dos corrales con vallas de madera, pacas de heno, un
+   huerto y el tractor parado en el cruce de caminos, donde está la
+   caja misteriosa. Los zombis llegan cruzando los campos desde
+   todos los bordes. */
+function buildFarm(){
+  groundMesh('#66683f',[66,70,44]);
+  var barnRed=mat(0x8a3324,0.9), barnDark=mat(0x6e2718,0.9), wood=mat(0x7a5c36,0.9), woodD=mat(0x5d4526,0.9), hayM=mat(0xc2a24d,0.95), leaf=mat(0x4a6b2f,0.9);
+  /* caminos de tierra que se cruzan */
+  var p1=new THREE.Mesh(new THREE.PlaneGeometry(7,103), mat(0x77643f,0.97)); p1.rotation.x=-Math.PI/2; p1.position.set(0,0.02,-9); p1.receiveShadow=true; mapGroup.add(p1);
+  var p2=new THREE.Mesh(new THREE.PlaneGeometry(120,7), mat(0x77643f,0.97)); p2.rotation.x=-Math.PI/2; p2.position.set(0,0.03,-16); p2.receiveShadow=true; mapGroup.add(p2);
+  /* granero (noroeste): cuerpo rojo, tejado a dos aguas y portón */
+  box(13,5.5,10,barnRed,-26,2.75,-34,0,true);
+  var roofL=new THREE.Mesh(new THREE.BoxGeometry(8.4,0.35,11.4),barnDark); roofL.position.set(-29.6,6.9,-34); roofL.rotation.z=0.62; roofL.castShadow=true; mapGroup.add(roofL);
+  var roofR=new THREE.Mesh(new THREE.BoxGeometry(8.4,0.35,11.4),barnDark); roofR.position.set(-22.4,6.9,-34); roofR.rotation.z=-0.62; roofR.castShadow=true; mapGroup.add(roofR);
+  box(3.6,3.6,0.18,woodD,-26,1.8,-28.9,0,false);
+  box(1.4,1.4,0.15,M.white,-26,4.4,-28.9,0,false);
+  /* silo junto al granero, con su cúpula */
+  var silo=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,9.5,16), mat(0xb9bcbe,0.5,0.6));
+  silo.position.set(-38,4.75,-38); silo.castShadow=true; silo.receiveShadow=true; mapGroup.add(silo);
+  var siloTop=new THREE.Mesh(new THREE.SphereGeometry(2.3,16,10,0,Math.PI*2,0,Math.PI/2), mat(0x8a8d90,0.5,0.6));
+  siloTop.position.set(-38,9.5,-38); siloTop.castShadow=true; mapGroup.add(siloTop);
+  addCollider(-38,-38,4.6,4.6);
+  /* la casa (noreste): paredes claras, tejado y porche */
+  box(10,4.2,8,M.white,28,2.1,-36,0,true);
+  box(11.5,0.35,9.5,woodD,28,4.5,-36,0,false);
+  box(4.5,0.25,2.6,woodD,28,2.6,-31.4,0,false);
+  box(0.18,2.6,0.18,woodD,26,1.3,-30.4,0,false); box(0.18,2.6,0.18,woodD,30,1.3,-30.4,0,false);
+  /* establo abierto (sureste): solo postes y tejado */
+  box(9,0.3,7,woodD,30,3.1,18,0,false);
+  box(0.35,3.1,0.35,wood,26,1.55,15,0,true); box(0.35,3.1,0.35,wood,34,1.55,15,0,true);
+  box(0.35,3.1,0.35,wood,26,1.55,21,0,true); box(0.35,3.1,0.35,wood,34,1.55,21,0,true);
+  /* vallas de los dos corrales, con hueco de paso junto al camino */
+  function fence(x,z,len,vertical){
+    if(vertical) box(0.35,1.15,len,wood,x,0.58,z,0,true); else box(len,1.15,0.35,wood,x,0.58,z,0,true);
+  }
+  fence(-20,0,16,false); fence(-28,7,14,true); fence(-21,14,14,false);
+  fence(20,0,16,false); fence(28,7,14,true); fence(21,14,14,false);
+  /* pacas de heno: cilindros tumbados */
+  function hay(x,z,ry){
+    var h=new THREE.Mesh(new THREE.CylinderGeometry(0.95,0.95,1.5,12),hayM);
+    h.rotation.z=Math.PI/2; h.rotation.y=ry||0; h.position.set(x,0.95,z); h.castShadow=true; h.receiveShadow=true; mapGroup.add(h);
+    addCollider(x,z,1.9,1.9);
+  }
+  hay(-20,7,0.3); hay(-17.5,9.5,1.1); hay(21,6,0.7); hay(24,10,0.2); hay(-8,-34,0.5); hay(12,-36,0.9); hay(-44,20,0.4); hay(44,-30,1.2);
+  /* huerto al suroeste: filas bajas de cultivo */
+  for(var cr=0;cr<4;cr++) box(16,0.55,1.1,leaf,-38,0.28,20+cr*3.2,0,true);
+  /* tractor parado en el camino horizontal */
+  box(1.9,1.1,3.4,mat(0x3f7a2e,0.6,0.3),10,0.95,-16,0,true);
+  box(1.7,1.05,1.7,mat(0x2c2f33,0.4,0.6),10,2.0,-16.6,0,false);
+  [[-0.95,-1.1],[0.95,-1.1],[-0.95,1.1],[0.95,1.1]].forEach(function(p){
+    var w=new THREE.Mesh(new THREE.CylinderGeometry(0.52,0.52,0.25,12),M.black);
+    w.rotation.z=Math.PI/2; w.position.set(10+p[0],0.52,-16+p[1]); w.castShadow=true; mapGroup.add(w);
+  });
+  /* árboles con copa */
+  function tree(x,z){
+    var g=new THREE.Group();
+    var tr=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.45,3,8),woodD); tr.position.y=1.5; tr.castShadow=true; g.add(tr);
+    var c1=new THREE.Mesh(new THREE.SphereGeometry(2.1,10,8),leaf); c1.position.y=4.1; c1.castShadow=true; g.add(c1);
+    var c2=new THREE.Mesh(new THREE.SphereGeometry(1.5,10,8),leaf); c2.position.set(1.1,3.4,0.5); c2.castShadow=true; g.add(c2);
+    g.position.set(x,0,z); mapGroup.add(g); addCollider(x,z,1,1);
+  }
+  tree(-48,-48); tree(48,-48); tree(-50,34); tree(50,32); tree(-14,-48); tree(16,36); tree(-48,-6);
+  /* zona de defensa: sacos y cajas flanqueando el camino, junto a la caja */
+  sandbags(-6,-24,0); sandbags(6,-24,0); sandbags(-6,-6,0); sandbags(5,-6,0.15);
+  crateStack(-10,-16,2,0.3); crateStack(11,-24,2,-0.2);
+  barrel(-4,24,0x8a3324); barrel(4,26,0x55613c); barrel(-30,-22,0x3a4147); barrel(33,-24,0x8a3324);
+  /* cierre: vallas bajas de madera en los cuatro bordes */
+  box(120,1.3,0.5,woodD,0,0.65,-59.5,0,true); box(120,1.3,0.5,woodD,0,0.65,41.5,0,true);
+  box(0.5,1.3,102,woodD,-59.5,0.65,-9,0,true); box(0.5,1.3,102,woodD,59.5,0.65,-9,0,true);
+  buildMysteryBox(0,-16); /* Parte 18: la caja, en el cruce de caminos */
+  spawnPoints=[[-52,-52],[52,-52],[0,-56],[-56,-16],[56,-16],[-52,34],[52,34],[0,38],[-24,-56],[26,-56],[-56,16],[56,20]];
+  playerStart={x:0,z:32};
+  duelSpawns=[{x:0,z:32,yaw:0},{x:0,z:-52,yaw:Math.PI}];
+}
+
 /* ================= CARGA DE MAPAS ================= */
 var MAPS={
   range:{ sky:0x9db3c4, fog:[55,150], sun:2.0, sunColor:0xfff2d8, hemi:0.75, build:buildRange },
@@ -1908,10 +2154,12 @@ var MAPS={
   rooftop:{ sky:0x8fa3b8, fog:[35,110], sun:1.7, sunColor:0xffe9c4, hemi:0.6, build:buildRooftop },
   cemetery:{ sky:0x131b29, fog:[9,52], sun:0.55, sunColor:0x9fb8e8, hemi:0.38, build:buildCemetery },
   city:{ sky:0x707a80, fog:[24,92], sun:1.05, sunColor:0xffd9b0, hemi:0.5, build:buildCity },
-  hospital:{ sky:0x2b343c, fog:[18,82], sun:0.95, sunColor:0xaec6de, hemi:0.62, build:buildHospital },
-  base:{ sky:0xa88a68, fog:[30,110], sun:1.6, sunColor:0xffc98a, hemi:0.6, build:buildBase }
+  hospital:{ sky:0x3a444d, fog:[24,100], sun:1.25, sunColor:0xbdd2e8, hemi:1.05, exp:1.28, sunPos:[25,60,55], build:buildHospital },
+  base:{ sky:0xa88a68, fog:[30,110], sun:1.6, sunColor:0xffc98a, hemi:0.6, build:buildBase },
+  port:{ sky:0x46525e, fog:[26,105], sun:1.25, sunColor:0xffd2a0, hemi:0.6, build:buildPort },
+  farm:{ sky:0x9aa78f, fog:[30,115], sun:1.5, sunColor:0xffeec9, hemi:0.7, build:buildFarm }
 };
-var MAP_NAMES={ range:'Campo de tiro', warehouse:'Almacén', desert:'Ruinas del desierto', arena:'Arena de duelos', rooftop:'Azotea', cemetery:'Cementerio', city:'Ciudad en ruinas', hospital:'Hospital abandonado', base:'Base militar' };
+var MAP_NAMES={ range:'Campo de tiro', warehouse:'Almacén', desert:'Ruinas del desierto', arena:'Arena de duelos', rooftop:'Azotea', cemetery:'Cementerio', city:'Ciudad en ruinas', hospital:'Hospital abandonado', base:'Base militar', port:'Puerto abandonado', farm:'La granja' };
 var currentMap='range', selectedMap='range';
 /* Liberación de memoria de vídeo (reparación del cierre aleatorio):
    three.js NO libera la GPU al quitar un objeto de la escena; sin
@@ -1953,12 +2201,15 @@ function loadMap(id){
   for(var gf=0;gf<grenFx.length;gf++){ scene.remove(grenFx[gf].m); scene.remove(grenFx[gf].li); }
   grenFx.length=0;
   mapFlicker.length=0; mapScrollTex.length=0; mapDustPts=null;
+  mmStaticDirty=true; /* Parte 18: la capa fija del minimapa se redibuja con el mapa nuevo */
   for(var i=0;i<holes.length;i++) scene.remove(holes[i]);
   holes.length=0;
   var cfg=MAPS[id];
   scene.background=new THREE.Color(cfg.sky);
   scene.fog=new THREE.Fog(cfg.sky,cfg.fog[0],cfg.fog[1]);
   sun.intensity=cfg.sun; sun.color.setHex(cfg.sunColor); hemi.intensity=cfg.hemi;
+  renderer.toneMappingExposure=cfg.exp||1.12; /* Parte 18: el Hospital pide un poco más de luz general */
+  if(cfg.sunPos) sun.position.set(cfg.sunPos[0],cfg.sunPos[1],cfg.sunPos[2]); else sun.position.set(35,55,20); /* Parte 18: un mapa puede pedir el sol desde su lado bueno (la fachada del Hospital daba a la sombra) */
   cfg.build();
   shadowDirty=true; /* mapa nuevo: sus sombras se calculan aunque aún estemos en el menú */
   var btns=document.querySelectorAll('#mapPick .mapBtn');
@@ -3275,7 +3526,7 @@ function updateHUD(){
   if(game.mode==='duel'&&game.started&&!game.ended) ui.waveInfo.innerHTML='<b>Duelo 1vs1</b> · J1 <b>'+game.kills+'</b> — <b>'+game2.kills+'</b> J2 · Gana quien llegue a <b>'+DUEL_TARGET+' bajas</b>';
   else if(game.mode==='gungame'&&game.started&&!game.ended) ui.waveInfo.innerHTML='<b>Juego de armas</b> · Arma '+Math.min((game.ggStep||0)+1,GUN_LADDER.length)+' de '+GUN_LADDER.length+': <b>'+WEAPONS[game.weapon].name+'</b> · Cada baja cambia de arma';
   else if(game.mode==='time'&&game.started&&!game.ended) ui.waveInfo.innerHTML='<b>Contrarreloj</b> · Quedan <b>'+fmtTime(Math.max(0,md.duration-game.time))+'</b> · Enemigos en pie: <b>'+aliveCount()+'</b>';
-  else if(game.waveState==='fighting') ui.waveInfo.innerHTML='Oleada <b>'+game.wave+'</b> · Quedan <b>'+aliveCount()+'</b> '+(game.mode==='zombies'?'zombis':'enemigos')+(game.mode==='extreme'?' · <b>Extremo ×2</b>':'')+(game.mode==='zombies'?' · <b>Pegan cuerpo a cuerpo</b>':'');
+  else if(game.waveState==='fighting') ui.waveInfo.innerHTML='Oleada <b>'+game.wave+'</b> · Quedan <b>'+(aliveCount()+(game.mode==='zombies'?zombieQueue.length:0))+'</b> '+(game.mode==='zombies'?'zombis':'enemigos')+(game.mode==='extreme'?' · <b>Extremo ×2</b>':'')+(game.mode==='zombies'?' · <b>Pegan cuerpo a cuerpo</b>':''); /* Parte 18: en Zombis cuentan también los que aún están en la cola de la oleada */
   else if(game.waveState==='intermission') ui.waveInfo.innerHTML='Oleada <b>'+(game.wave+1)+'</b> en <b>'+Math.ceil(game.waveT)+'</b>… prepárate';
   else ui.waveInfo.textContent='Pulsa jugar para empezar';
 }
@@ -3878,22 +4129,39 @@ function startWave(n){
    más vida. Desde la 2ª, una cuarta parte son corredores; desde la
    3ª aparece un bruto, y luego uno más cada dos oleadas. Nacen por
    los puntos de aparición de los bordes del mapa, como los soldados. */
+/* Parte 18: la oleada ya no crea sus zombis de golpe. Construir 22
+   modelos articulados en el mismo fotograma era EL tirón del modo
+   Zombis (y con oleadas altas, el pico que más acercaba el cierre en
+   equipos modestos). La oleada guarda su composición en una cola y
+   los zombis van entrando: un primer grupo al empezar y luego uno
+   cada 0,55 s, con un máximo de 14 vivos a la vez — como en CoD, la
+   oleada no se da por terminada hasta que la cola se vacía Y no
+   queda ninguno en pie. La oleada trae los mismos zombis de antes. */
+var zombieQueue=[], zombieSpawnT=0;
+var ZOMBIE_MAX_ALIVE=14;
+function spawnZombieFromQueue(burst){
+  while(zombieQueue.length&&aliveCount()<ZOMBIE_MAX_ALIVE){
+    var q=zombieQueue.shift();
+    var idx=Math.floor(Math.random()*spawnPoints.length);
+    var p=spawnPoints[idx];
+    makeZombie(p[0]+(Math.random()*3-1.5), p[1]+(Math.random()*3-1.5), q.kind, q.hpMul, q.speedMul);
+    if(!burst) break;
+  }
+}
 function startZombieWave(n){
   var count=Math.min(4+n*2,22);
   var hpMul=1+(n-1)*0.22, speedMul=1+(n-1)*0.06;
   var brutes=n>=3?Math.min(1+Math.floor((n-3)/2),4):0;
   var runners=n>=2?Math.round(count*0.25):0;
-  var used={};
+  zombieQueue.length=0;
   for(var i=0;i<count;i++){
     var kind='normal';
     if(i<brutes) kind='brute';
     else if(i<brutes+runners) kind='runner';
-    var idx=Math.floor(Math.random()*spawnPoints.length);
-    if(used[idx]) idx=(idx+5)%spawnPoints.length;
-    used[idx]=true;
-    var p=spawnPoints[idx];
-    makeZombie(p[0]+(Math.random()*3-1.5), p[1]+(Math.random()*3-1.5), kind, hpMul, speedMul);
+    zombieQueue.push({kind:kind,hpMul:hpMul,speedMul:speedMul});
   }
+  zombieSpawnT=0;
+  spawnZombieFromQueue(true); /* el primer grupo entra ya; el resto, poco a poco */
   showBanner('Oleada '+n, count+' zombis en camino'+(brutes?' · ¡'+brutes+' bruto'+(brutes>1?'s':'')+' entre ellos!':''));
   pushFeed('Oleada '+n+' · '+count+' zombis','wave');
   sfxWave(); updateHUD();
@@ -3901,6 +4169,7 @@ function startZombieWave(n){
 function resetGame(){
   for(var i=enemies.length-1;i>=0;i--){ scene.remove(enemies[i].group); disposeGroup(enemies[i].group); }
   enemies.length=0; enemyHitList.length=0;
+  zombieQueue.length=0; zombieSpawnT=0; /* Parte 18: sin restos de la oleada anterior */
   for(var j=0;j<targets.length;j++){ targets[j].state='up'; targets[j].timer=0; targets[j].pivot.rotation.x=0; }
   game.score=0; game.hits=0; game.shots=0; game.streak=0; game.bestStreak=0; game.time=0;
   game.mode=selectedMode; game.headshots=0; game.targetHits=0; game.targetBonus=0; game.waveBonus=0;
@@ -4019,7 +4288,13 @@ function enemyShoot(e,target){
    esquinas de los zombis: sin esto iban a ciegas contra los muros. */
 function segBlocked(x1,z1,x2,z2,pad){
   var dx=x2-x1, dz=z2-z1, segLen=Math.hypot(dx,dz)||0.0001, best=null, bestT=2;
+  /* Parte 18: rechazo rápido por la caja envolvente del segmento: la
+     mayoría de los colliders del mapa ni la tocan, y esta función se
+     llama por cada zombi en cada fotograma (y muchas veces por cada
+     suavizado de camino A*), así que saltárselos es CPU directa. */
+  var sbMinX=Math.min(x1,x2)-pad, sbMaxX=Math.max(x1,x2)+pad, sbMinZ=Math.min(z1,z2)-pad, sbMaxZ=Math.max(z1,z2)+pad;
   for(var i=0;i<colliders.length;i++){ var c=colliders[i];
+    if(c.maxX<sbMinX||c.minX>sbMaxX||c.maxZ<sbMinZ||c.minZ>sbMaxZ) continue;
     var minX=c.minX-pad, maxX=c.maxX+pad, minZ=c.minZ-pad, maxZ=c.maxZ+pad;
     var t0=-Infinity, t1=Infinity, ok=true;
     if(Math.abs(dx)<1e-9){ if(x1<minX||x1>maxX) ok=false; }
@@ -4157,10 +4432,16 @@ function updateEnemies(dt){
     }
     /* barra de salud mirando a la cámara del jugador más cercano */
     var tgt=nearestTarget(g.position);
-    e.bar.lookAt(tgt.pos.x,tgt.pos.y+0.4,tgt.pos.z);
-    var ratio=Math.max(0,e.hp/e.maxHp);
-    e.barFg.scale.x=ratio;
-    e.barFg.material.color.setHex(ratio>0.55?0x9bc53d:(ratio>0.28?0xffb02e:0xff4d3d));
+    /* Parte 18: la barra de un enemigo lejano (>28 m) se refresca 1 de
+       cada 4 fotogramas: lookAt + escala + color por enemigo y por
+       fotograma era CPU tirada cuando hay 20 en pantalla; de cerca se
+       sigue actualizando en cada fotograma, que es cuando se mira. */
+    if(tgt.dist<28||((frameNo+i)%4===0)){
+      e.bar.lookAt(tgt.pos.x,tgt.pos.y+0.4,tgt.pos.z);
+      var ratio=Math.max(0,e.hp/e.maxHp);
+      e.barFg.scale.x=ratio;
+      e.barFg.material.color.setHex(ratio>0.55?0x9bc53d:(ratio>0.28?0xffb02e:0xff4d3d));
+    }
     if(e.flashT>0){ e.flashT-=dt; if(e.flash) e.flash.material.opacity=Math.max(0,e.flash.material.opacity-dt*10); }
     /* destello rojo del cuerpo al recibir daño: se enciende y se apaga */
     var flK=Math.max(0,Math.min(1,e.flashT/0.09));
@@ -4640,17 +4921,31 @@ function updateGrenades(dt){
 var mmC1=document.getElementById('minimap'), mmC2=document.getElementById('minimap2');
 var mmX1=mmC1?mmC1.getContext('2d'):null, mmX2=mmC2?mmC2.getContext('2d'):null;
 var mmT=0;
+/* Parte 18: la capa fija del minimapa (fondo + obstáculos) no cambia
+   entre fotogramas: se dibuja UNA vez por mapa en un lienzo aparte y
+   cada actualización solo la copia y pinta encima lo que se mueve
+   (jugadores, enemigos, la caja). Antes se recorrían todos los
+   colliders 9 veces por segundo — en el Hospital son cientos. */
+var mmStatic=null, mmStaticDirty=true;
+function renderMmStatic(){
+  if(!mmStatic){ mmStatic=document.createElement('canvas'); mmStatic.width=mmStatic.height=336; }
+  var c2=mmStatic.getContext('2d'), W=336, sc=W/126;
+  c2.clearRect(0,0,W,W);
+  c2.fillStyle='rgba(8,11,8,0.78)'; c2.fillRect(0,0,W,W);
+  c2.fillStyle='rgba(196,200,186,0.30)';
+  for(var i=0;i<colliders.length;i++){ var c=colliders[i], w=(c.maxX-c.minX)*sc, h=(c.maxZ-c.minZ)*sc;
+    if(w<1.4&&h<1.4) continue;
+    c2.fillRect((c.minX+63)*sc,(c.minZ+63)*sc,Math.max(1.4,w),Math.max(1.4,h));
+  }
+  mmStaticDirty=false;
+}
 function drawMinimap(ctx,W,pl,g,opl,og){
   if(!ctx) return;
   ctx.clearRect(0,0,W,W);
-  ctx.fillStyle='rgba(8,11,8,0.78)'; ctx.fillRect(0,0,W,W);
+  if(mmStaticDirty||!mmStatic) renderMmStatic();
+  if(mmStatic) ctx.drawImage(mmStatic,0,0,W,W);
   var sc=W/126;
   function SX(x){ return (x+63)*sc; } function SZ(z){ return (z+63)*sc; }
-  ctx.fillStyle='rgba(196,200,186,0.30)';
-  for(var i=0;i<colliders.length;i++){ var c=colliders[i], w=(c.maxX-c.minX)*sc, h=(c.maxZ-c.minZ)*sc;
-    if(w<1.4&&h<1.4) continue;
-    ctx.fillRect(SX(c.minX),SZ(c.minZ),Math.max(1.4,w),Math.max(1.4,h));
-  }
   var tN=performance.now()/1000;
   if(curMode().zombies&&boxPos){
     ctx.fillStyle='#ffd94d';
@@ -4694,7 +4989,7 @@ function tickMapAnim(t){
     var f=mapFlicker[i];
     if(f.mode==='flicker'){
       var n=Math.sin(t*31+f.seed)*Math.sin(t*17.3+f.seed*1.7)+Math.sin(t*47+f.seed*0.6);
-      f.li.intensity=f.base*(n>0.55?1:(n>-0.4?0.25:0.03));
+      f.li.intensity=f.base*(n>0.55?1:(n>-0.4?0.66:0.42)); /* Parte 18: el tubo roto parpadea pero ya no se apaga casi del todo: el Hospital quedaba a oscuras */
       if(f.mat) f.mat.color.setScalar(0.25+0.75*(f.li.intensity/f.base));
     } else {
       f.li.intensity=f.base*(0.82+0.18*Math.sin(t*2.1+f.seed));
@@ -4826,8 +5121,7 @@ function startGame(){
   /* En pantalla dividida la escena se renderiza dos veces por fotograma:
      se limita la densidad de píxeles a 1,5 mientras dura la dividida para
      que la GPU no se dispare al entrar (el Duelo 1vs1 la activa siempre). */
-  var prWanted=Math.min(window.devicePixelRatio||1, splitMode?1.5:2);
-  if(renderer.getPixelRatio()!==prWanted){ renderer.setPixelRatio(prWanted); renderer.setSize(innerWidth,innerHeight); }
+  perfReset(); /* Parte 18: la resolución arranca en el tope del ajuste de calidad y el adaptador la mueve durante la partida según los fps */
   if(padWarnEl) padWarnEl.style.display='none'; /* el bucle lo muestra si falta el mando del J2 */
   if(game.ended||(game.dead&&!splitMode)||!game.started||selectedMap!==currentMap||selectedMode!==currentMode||loadoutDirty||loadoutDirty2||playersChanged){
     if(selectedMap!==currentMap) loadMap(selectedMap);
@@ -4878,18 +5172,26 @@ function collide(px,pz){
   return [px,pz];
 }
 var fovTarget=72;
+var frameNo=0; /* Parte 18: contador de fotogramas (sombras a medio ritmo y barras de salud lejanas) */
 function animate(){
   requestAnimationFrame(animate);
   /* Un solo pase de sombras por fotograma, y solo en partida (o justo tras
      cargar un mapa): en el menú la escena está quieta, y recalcular el mapa
      de sombras de 2048 en cada fotograma también con el menú abierto era
      carga de GPU constante desde el arranque, sumada a la fuga de memoria
-     de vídeo que acababa cerrando la ventana en equipos modestos. */
-  if(game.playing||shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; }
+     de vídeo que acababa cerrando la ventana en equipos modestos.
+     Parte 18: en partida las sombras se refrescan en fotogramas alternos
+     (en Baja, 1 de cada 3): el pase de sombras a pantalla completa es de
+     lo más caro de la GPU y a ese ritmo no se nota; con shadowDirty
+     (mapa recién cargado) o en calidad Alta se refrescan al momento. */
+  frameNo++;
+  var shadowEvery=(qualityMode==='alta')?1:((qualityMode==='baja')?3:2);
+  if((game.playing||shadowDirty)&&(shadowDirty||frameNo%shadowEvery===0)){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; }
   try{
     var nowMs=performance.now();
     var dt=Math.min((nowMs-lastT)/1000,0.05); lastT=nowMs;
     var now=nowMs/1000;
+    perfTick(dt); /* Parte 18: resolución adaptativa según los fps reales */
     /* Parte 15: mientras la caja misteriosa del J1 sortea en solitario,
        el mundo se queda congelado (ni zombis, ni oleadas, ni
        regeneración avanzan) para que nadie te muerda en mitad del
@@ -4944,6 +5246,12 @@ function animate(){
       ui.comboBar.style.width=Math.max(0,game.comboT/4*100)+'%';
       /* --- enemigos, oleadas y modos --- */
       updateEnemies(dt);
+      /* Parte 18: los zombis que quedan en la cola de la oleada van
+         entrando poco a poco mientras haya hueco bajo el tope */
+      if(curMode().zombies&&game.waveState==='fighting'&&zombieQueue.length){
+        zombieSpawnT-=dt;
+        if(zombieSpawnT<=0){ zombieSpawnT=0.55; spawnZombieFromQueue(false); }
+      }
       if(game.mode==='time'||game.mode==='gungame'){
         if(game.mode==='time'&&game.time>=curMode().duration){
           endRun('¡TIEMPO!');
@@ -4952,7 +5260,7 @@ function animate(){
           for(var ti=0;ti<missing;ti++) spawnTimeEnemy();
           if(missing>0) updateHUD();
         }
-      } else if(game.waveState==='fighting'&&aliveCount()===0){
+      } else if(game.waveState==='fighting'&&aliveCount()===0&&zombieQueue.length===0){
         var bonus=100*game.wave*curMode().scoreMul; game.score+=bonus; game.waveBonus+=bonus;
         game.waveState='intermission'; game.waveT=4;
         showBanner('¡Oleada '+game.wave+' superada!','Bonus +'+bonus+' · Recarga y respira');
