@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:," />
-<title>Juego FPS - Parte 21 · Caja y ventajas al azar, mapas grandes, molotovs, rachas y camuflajes</title>
+<title>Juego FPS - Parte 22 · Modos limpios y ventana «Cómo jugar»</title>
 <style>
   :root{
     --accent:#ff9f1c;
@@ -128,7 +128,7 @@
   #playBtn:active{transform:translateY(1px);}
   #card .foot{margin:12px 0 0;font-size:12px;color:#9d9887;text-align:center;}
   /* ---------- Ventanas separadas del menú ---------- */
-  .menuNav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 16px;}
+  .menuNav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0 16px;}
   .navBtn{background:rgba(255,255,255,.05);border:1px solid var(--hud-line);color:#c9c4b2;padding:9px 4px 7px;cursor:pointer;font-family:inherit;text-align:center;}
   .navBtn b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#e8e3d5;}
   .navBtn span{display:block;font-size:16px;line-height:1.15;margin-bottom:2px;}
@@ -205,7 +205,16 @@
   .modeBtn span{font-size:11px;color:#9d9887;line-height:1.35;display:block;margin-top:2px;}
   .modeBtn.active{border-color:var(--accent);background:rgba(255,159,28,.14);}
   .modeBtn.active b{color:var(--accent);}
-  @media (max-width:520px){ .modePick{grid-template-columns:1fr;} .modeBtn span{display:none;} }
+  @media (max-width:520px){ .modePick{grid-template-columns:repeat(2,1fr);} }
+  /* ---------- Cómo jugar (Parte 22) ----------
+     El cuadro de modos queda limpio, solo con el nombre de cada modo:
+     las explicaciones completas viven en la ventana «Cómo jugar». */
+  .modeBtn{text-align:center;}
+  .howList{display:grid;gap:8px;margin:0 0 14px;}
+  .howItem{background:rgba(255,255,255,.05);border:1px solid var(--hud-line);padding:10px 12px;border-radius:10px;}
+  .howItem>b{display:block;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;color:#fff;margin-bottom:3px;}
+  .howItem p{margin:0;font-size:12.5px;line-height:1.55;color:#c9c4b2;}
+  .howItem p b{color:#ffd94d;}
   .scoreTable{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:0 0 14px;font-size:12.5px;color:#d8d3c2;}
   .scoreTable div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(232,227,213,.14);padding:2px 0;}
   .scoreTable b{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;}
@@ -379,6 +388,7 @@
   #menuNav .navBtn{ border-radius:10px; position:relative; transition:transform .16s, border-color .16s, background .16s, box-shadow .16s; animation:navIn .4s ease-out both; }
   #menuNav .navBtn:nth-child(2){ animation-delay:.05s; } #menuNav .navBtn:nth-child(3){ animation-delay:.1s; }
   #menuNav .navBtn:nth-child(4){ animation-delay:.15s; } #menuNav .navBtn:nth-child(5){ animation-delay:.2s; }
+  #menuNav .navBtn:nth-child(6){ animation-delay:.25s; }
   @keyframes navIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
   #menuNav .navBtn:hover{ transform:translateY(-2px); border-color:rgba(255,159,28,.7); }
   #menuNav .navBtn.active{ box-shadow:0 6px 16px rgba(255,159,28,.18); }
@@ -718,7 +728,7 @@
 <div id="game"></div>
 
 <div id="hud">
-  <div id="partTag" class="plate">FPS · <b>Parte 21</b> — Caja y ventajas al azar · Mapas grandes · Molotovs · Rachas · Camuflajes</div>
+  <div id="partTag" class="plate">FPS · <b>Parte 22</b> — Modos sin texto · Ventana «Cómo jugar» con modos, controles y reglas</div>
   <div id="p1Tag" class="plate pTag">J1 · Teclado + ratón</div>
   <div id="p2Tag" class="plate pTag">J2 · Mando</div>
   <div id="deadMsg1" class="plate">J1 caído · Reaparece en <span id="deadT1">5</span>s</div>
@@ -826,6 +836,7 @@
       <button type="button" class="navBtn" data-screen="arsenal"><span>🔫</span><b>Arsenal</b></button>
       <button type="button" class="navBtn" data-screen="scores"><span>🏆</span><b>Puntos</b></button>
       <button type="button" class="navBtn" data-screen="controls"><span>🎮</span><b>Controles</b></button>
+      <button type="button" class="navBtn" data-screen="howto"><span>📖</span><b>Cómo jugar</b></button>
     </nav>
 
     <!-- VENTANA: INICIO -->
@@ -856,6 +867,7 @@
         <button type="button" class="homeCard" data-go="arsenal"><span class="hcIcon">🔫</span><b>Ventana de <em>Arsenal</em></b><span>Elige tus armas: 2 grandes y 1 pistola de las 24 que hay, y el camuflaje 🎨 de cada una. Y el Jugador 2 elige las suyas en la misma ventana.</span></button>
         <button type="button" class="homeCard" data-go="scores"><span class="hcIcon">🏆</span><b>Ventana de <em>Puntuación</em></b><span>Cuánto vale cada baja, cada diana, las rachas, los bonus y los rangos de D a S.</span></button>
         <button type="button" class="homeCard" data-go="controls"><span class="hcIcon">🎮</span><b>Ventana de <em>Controles</em></b><span>Todas las teclas y botones: moverte, apuntar, disparar, recargar y cambiar de arma.</span></button>
+        <button type="button" class="homeCard" data-go="howto"><span class="hcIcon">📖</span><b>Ventana de <em>Cómo jugar</em></b><span>La explicación completa de cada modo, los controles y las reglas, para quien quiera leerlas.</span></button>
       </div>
       <p class="arsNote">¿Lo tienes todo? Pulsa <b>▶ Jugar</b> abajo del todo y a jugar. Durante la partida, <b>Esc</b> pausa y te trae de vuelta a estas ventanas.</p>
     </section>
@@ -864,17 +876,21 @@
     <section class="menuScreen" id="screen-play" data-screen-panel="play">
       <div class="screenHead"><h2>Partida · <em>Modo y mapa</em></h2><button type="button" class="backBtn" data-go="home">← Inicio</button></div>
       <p class="secLbl">Paso 1 · Modo de juego — toca uno para elegirlo</p>
+      <!-- Parte 22: el cuadro de modos queda LIMPIO, solo con el nombre de
+           cada modo. Las explicaciones completas están en la ventana
+           «Cómo jugar», para quien quiera leerlas. -->
       <div class="modePick" id="modePick">
-        <button type="button" class="modeBtn active" data-mode="waves"><b>🌊 Oleadas</b><span>El clásico: oleadas cada vez más duras hasta que caigas. Sin límite de tiempo.</span></button>
+        <button type="button" class="modeBtn active" data-mode="waves"><b>🌊 Oleadas</b></button>
         <!-- Zombis va segundo, no el último: al final de la rejilla quedaba bajo el pliegue de la tarjeta y tras la barra fija de Jugar, y Decro no lo veía en la ventana Partida. -->
-        <button type="button" class="modeBtn" data-mode="zombies"><b>🧟 Zombis</b><span>Estilo Call of Duty: oleadas de zombis que vienen andando a por ti y pegan cuerpo a cuerpo, sin disparar. Cada oleada trae más, más rápidos y con más vida, con corredores veloces y brutos enormes que aguantan lo que sea. Al cerrar cada oleada, pausa y bonus como en Oleadas. Cada baja suelta puntos 🪙 para la <b style="color:#ffd94d">caja misteriosa</b> 🎁: aparece en un lugar distinto y al azar en cada partida, con su letrero y su haz de luz; acércate y pulsa <b style="color:#fff">E</b> para pagar 🪙 950 y que te toque un arma aleatoria del arsenal. Repartidas por el mapa, nunca junto a la caja, están las <b style="color:#8fd0ff">cuatro máquinas de ventajas</b> 🥤, también con tus 🪙 (la caja sale dorada en el minimapa y cada máquina con su color): Vitalidad (vida 250), Recarga exprés (recargas a mitad de tiempo), Aguante (corres más) y Reanimación (te salva una vez). En pantalla dividida cada jugador compra las suyas… y las pierde si cae. Tiene 6 mapas propios: el Cementerio, la Ciudad en ruinas, el Hospital abandonado, la Base militar, el Puerto abandonado y La granja.</span></button>
-        <button type="button" class="modeBtn" data-mode="time"><b>⏱ Contrarreloj</b><span>90 segundos y enemigos sin parar. Al acabar el tiempo, se cierra tu puntuación.</span></button>
-        <button type="button" class="modeBtn" data-mode="extreme"><b>💀 Extremo</b><span>Oleadas con 60 de salud, sin regeneración y más daño enemigo. Puntos ×2.</span></button>
-        <button type="button" class="modeBtn" data-mode="gungame"><b>🔫 Juego de armas</b><span>Cada baja te cambia el arma: pasa por las 24, de la Pistola P9 a la Ballesta. Quien complete la lista con la última baja, gana.</span></button>
-        <button type="button" class="modeBtn" data-mode="sniper"><b>🎯 Solo sniper</b><span>Solo el Francotirador, con munición infinita y sin poder cambiar de arma. Oleadas de puntería pura.</span></button>
-        <button type="button" class="modeBtn" data-mode="onebullet"><b>💥 Una sola bala</b><span>Tu primera arma del arsenal y 1 sola bala: cada baja te da otra. Si fallas, pulsa R y busca una bala (2 s) quedándote vendido.</span></button>
-        <button type="button" class="modeBtn" data-mode="duel"><b>⚔️ Duelo 1vs1</b><span>J1 contra J2 en pantalla dividida, sin enemigos: os disparáis el uno al otro. Gana quien llegue a 10 bajas. Activa solo los 2 jugadores.</span></button>
+        <button type="button" class="modeBtn" data-mode="zombies"><b>🧟 Zombis</b></button>
+        <button type="button" class="modeBtn" data-mode="time"><b>⏱ Contrarreloj</b></button>
+        <button type="button" class="modeBtn" data-mode="extreme"><b>💀 Extremo</b></button>
+        <button type="button" class="modeBtn" data-mode="gungame"><b>🔫 Juego de armas</b></button>
+        <button type="button" class="modeBtn" data-mode="sniper"><b>🎯 Solo sniper</b></button>
+        <button type="button" class="modeBtn" data-mode="onebullet"><b>💥 Una sola bala</b></button>
+        <button type="button" class="modeBtn" data-mode="duel"><b>⚔️ Duelo 1vs1</b></button>
       </div>
+      <p class="arsNote">¿Qué hace cada modo? La explicación completa de los 8 modos, los controles y las reglas están en la ventana <b>📖 Cómo jugar</b>, para quien quiera leerlas.</p>
       <p class="secLbl">Jugadores · Solo o a pantalla dividida con un amigo</p>
       <div class="playersPick" id="playersPick">
         <button type="button" class="playersBtn active" data-players="1"><b>👤 1 jugador</b><span>Solo, como siempre: teclado y ratón (o táctil en móvil).</span></button>
@@ -977,7 +993,7 @@
         <div><span>Zombis · Inicio</span><b>Empiezas solo con tu pistola: las armas grandes salen de la caja misteriosa</b></div>
         <div><span>En móvil</span><b>Joystick + botones · «Arma» cambia</b></div>
         <div><span>Pausa</span><b>Esc</b></div>
-        <div><span>Menú · Cambiar de ventana</span><b>Teclas 1 – 5</b></div>
+        <div><span>Menú · Cambiar de ventana</span><b>Teclas 1 – 6</b></div>
         <div><span>Menú · Jugar</span><b>Enter</b></div>
         <div><span>Salud</span><b>Se regenera sola (no en Extremo)</b></div>
         <div><span>Enemigos</span><b>Según el arma · 1 a la cabeza con el fusil</b></div>
@@ -1020,9 +1036,86 @@
       <p style="margin-top:16px;font-size:12px;opacity:.55">Sonidos: vinish.dev (CC BY 4.0) · Recargas reales y explosión de granada: Freesound — GFL7, nioczkus, AugustSandberg, Dredile, nettimato, serøutōnin y Kinoton (CC0) y Bratish (CC BY 3.0) · Gruñido de zombi: Decro</p>
     </section>
 
+    <!-- VENTANA: CÓMO JUGAR (Parte 22) — aquí viven las explicaciones
+         completas que antes hinchaban el cuadro de modos: cada modo con
+         su texto entero, los controles y las reglas, para quien quiera
+         leerlas. El cuadro de modos de Partida queda solo con nombres. -->
+    <section class="menuScreen" id="screen-howto" data-screen-panel="howto">
+      <div class="screenHead"><h2>Cómo jugar · <em>Modos, controles y reglas</em></h2><button type="button" class="backBtn" data-go="home">← Inicio</button></div>
+      <p class="secLbl">Los 8 modos, explicados completos</p>
+      <div class="howList">
+        <div class="howItem"><b>🌊 Oleadas</b><p>El clásico: oleadas cada vez más duras hasta que caigas. Sin límite de tiempo.</p></div>
+        <div class="howItem"><b>🧟 Zombis</b><p>Estilo Call of Duty: oleadas de zombis que vienen andando a por ti y pegan cuerpo a cuerpo, sin disparar. Cada oleada trae más, más rápidos y con más vida, con corredores veloces y brutos enormes que aguantan lo que sea. Al cerrar cada oleada, pausa y bonus como en Oleadas. Cada baja suelta puntos 🪙 para la <b>caja misteriosa</b> 🎁: aparece en un lugar distinto y al azar en cada partida, con su letrero y su haz de luz; acércate y pulsa <b>E</b> para pagar 🪙 950 y que te toque un arma aleatoria del arsenal. Repartidas por el mapa, nunca junto a la caja, están las <b>cuatro máquinas de ventajas</b> 🥤, también con tus 🪙 (la caja sale dorada en el minimapa y cada máquina con su color): Vitalidad (vida 250), Recarga exprés (recargas a mitad de tiempo), Aguante (corres más) y Reanimación (te salva una vez). En pantalla dividida cada jugador compra las suyas… y las pierde si cae. Tiene 6 mapas propios: el Cementerio, la Ciudad en ruinas, el Hospital abandonado, la Base militar, el Puerto abandonado y La granja.</p></div>
+        <div class="howItem"><b>⏱ Contrarreloj</b><p>90 segundos y enemigos sin parar. Al acabar el tiempo, se cierra tu puntuación.</p></div>
+        <div class="howItem"><b>💀 Extremo</b><p>Oleadas con 60 de salud, sin regeneración y más daño enemigo. Puntos ×2.</p></div>
+        <div class="howItem"><b>🔫 Juego de armas</b><p>Cada baja te cambia el arma: pasa por las 24, de la Pistola P9 a la Ballesta. Quien complete la lista con la última baja, gana.</p></div>
+        <div class="howItem"><b>🎯 Solo sniper</b><p>Solo el Francotirador, con munición infinita y sin poder cambiar de arma. Oleadas de puntería pura.</p></div>
+        <div class="howItem"><b>💥 Una sola bala</b><p>Tu primera arma del arsenal y 1 sola bala: cada baja te da otra. Si fallas, pulsa R y busca una bala (2 s) quedándote vendido.</p></div>
+        <div class="howItem"><b>⚔️ Duelo 1vs1</b><p>J1 contra J2 en pantalla dividida, sin enemigos: os disparáis el uno al otro. Gana quien llegue a 10 bajas. Activa solo los 2 jugadores.</p></div>
+      </div>
+      <p class="secLbl">Reglas generales</p>
+      <div class="howList">
+        <div class="howItem"><b>Partida nueva</b><p>Cambiar de modo o de mapa empieza una <b>partida nueva</b> al pulsar Jugar. Tu arsenal se mantiene tal como lo dejaste en su ventana.</p></div>
+        <div class="howItem"><b>Salud</b><p>Tu salud <b>se regenera sola</b> tras unos segundos sin recibir daño. En el modo Extremo no se regenera y empiezas con 60.</p></div>
+        <div class="howItem"><b>Rachas y multiplicador</b><p>Si encadenas bajas en menos de 4 segundos entre una y otra, tu multiplicador sube: <b>×1,5</b> a las 3 bajas, <b>×2</b> a las 5 y <b>×3</b> a las 8. La tabla completa de puntos está en la ventana Puntos 🏆.</p></div>
+        <div class="howItem"><b>Granadas y molotovs</b><p>Llevas <b>3 granadas</b> (tecla G) y <b>2 molotovs</b> (tecla F) por vida, y se reponen entre oleadas. La granada hace daño en área; el molotov, al romperse, deja una zona de fuego de 6 segundos que quema a los enemigos que la pisen.</p></div>
+        <div class="howItem"><b>Rachas de bajas · UAV y ataque aéreo</b><p>Sin caer: a las <b>4 bajas</b> ganas el UAV 🛰 (tecla T), que marca a los enemigos tras las paredes y en el minimapa durante 30 s; a las <b>7 bajas</b>, el ataque aéreo ✈️ (tecla Y): cinco bombas en línea sobre donde miras.</p></div>
+        <div class="howItem"><b>Camuflajes</b><p>Cada arma desbloquea sus camuflajes 🎨 con <b>sus propias bajas</b> — Bosque a las 15, Desierto a las 40, Urbano a las 80 y Dorado a las 150 — y se eligen en el Arsenal. El progreso vale para esta sesión.</p></div>
+        <div class="howItem"><b>Pantalla dividida</b><p>J1 juega arriba con teclado y ratón y J2 abajo con mando. Los enemigos atacan al que tengan más cerca; si uno cae, <b>reaparece en 5 s</b> mientras el otro siga en pie. La partida solo termina si caen los dos.</p></div>
+        <div class="howItem"><b>En Zombis empiezas con la pistola</b><p>En el modo Zombis empiezas <b>solo con tu pistola</b>: las armas grandes salen de la caja misteriosa. La caja y las máquinas de ventajas aparecen en lugares al azar en cada partida y <b>nunca juntas</b>; el minimapa las marca: la caja en dorado y cada máquina con su color.</p></div>
+        <div class="howItem"><b>Pausa</b><p>Pulsa <b>Esc</b> durante la partida para pausar y volver a estas ventanas.</p></div>
+      </div>
+      <p class="secLbl">Controles · Teclado y ratón</p>
+      <div class="controls">
+        <div><span>Moverse</span><b>W A S D</b></div>
+        <div><span>Mirar</span><b>Ratón</b></div>
+        <div><span>Disparar</span><b>Click izq.</b></div>
+        <div><span>Apuntar (mira)</span><b>Click der.</b></div>
+        <div><span>Recargar</span><b>R</b></div>
+        <div><span>Cambiar de arma</span><b>1 · 2 grandes · 3 pistola / Q</b></div>
+        <div><span>Correr / Saltar</span><b>Shift / Espacio</b></div>
+        <div><span>Deslizarse (estilo CoD)</span><b>C o Ctrl mientras corres (Shift): te deslizas, puedes disparar y te levantas solo</b></div>
+        <div><span>Granada</span><b>G · 3 por vida, se reponen entre oleadas · daño en área</b></div>
+        <div><span>Molotov</span><b>F · 2 por vida · zona de fuego de 6 s</b></div>
+        <div><span>Racha · UAV</span><b>T · con 4 bajas sin caer</b></div>
+        <div><span>Racha · Ataque aéreo</span><b>Y · con 7 bajas sin caer</b></div>
+        <div><span>Caja misteriosa (solo Zombis)</span><b>E junto a la caja · 🪙 950 por sorteo · te da un arma aleatoria</b></div>
+        <div><span>Ventajas de Zombis</span><b>E junto a una máquina · 🥤 Vitalidad 2500 · ⚡ Recarga exprés 3000 · 🏃 Aguante 2000 · 💙 Reanimación 1500</b></div>
+        <div><span>Minimapa</span><b>Esquina del HUD: tú, enemigos, tu compañero y la caja 🎁</b></div>
+        <div><span>Pausa</span><b>Esc</b></div>
+        <div><span>Menú · Cambiar de ventana</span><b>Teclas 1 – 6</b></div>
+        <div><span>Menú · Jugar</span><b>Enter</b></div>
+      </div>
+      <p class="secLbl" style="margin-top:14px">Controles · Jugador 2 con mando (pantalla dividida)</p>
+      <div class="controls">
+        <div><span>J2 · Moverse</span><b>Stick izquierdo</b></div>
+        <div><span>J2 · Mirar</span><b>Stick derecho</b></div>
+        <div><span>J2 · Disparar</span><b>Gatillo der. (RT)</b></div>
+        <div><span>J2 · Apuntar (mira)</span><b>Gatillo izq. (LT)</b></div>
+        <div><span>J2 · Recargar</span><b>X / □</b></div>
+        <div><span>J2 · Cambiar de arma</span><b>Y / △ o RB</b></div>
+        <div><span>J2 · Saltar</span><b>A / ✕</b></div>
+        <div><span>J2 · Correr</span><b>Pulsar stick izq. (L3)</b></div>
+        <div><span>J2 · Deslizarse</span><b>Pulsar stick der. (R3) mientras corres (L3)</b></div>
+        <div><span>J2 · Granada</span><b>Botón LB / L1 · 3 por vida, se reponen entre oleadas</b></div>
+        <div><span>J2 · Caja misteriosa (solo Zombis)</span><b>Botón B / ○ junto a la caja, con sus puntos · 🪙 950</b></div>
+        <div><span>J2 · Ventajas de Zombis</span><b>Botón B / ○ junto a la máquina, con sus puntos</b></div>
+        <div><span>J2 · Si cae</span><b>Reaparece en 5 s si J1 sigue en pie</b></div>
+      </div>
+      <p class="secLbl" style="margin-top:14px">Controles · En móvil</p>
+      <div class="controls">
+        <div><span>Moverse y mirar</span><b>Joystick + botones táctiles</b></div>
+        <div><span>Cambiar de arma</span><b>Botón «Arma»</b></div>
+        <div><span>Deslizarse</span><b>Botón «Deslizar» corriendo con el joystick</b></div>
+        <div><span>Granada / Molotov</span><b>Botones 💣 y 🔥</b></div>
+        <div><span>Caja y ventajas (Zombis)</span><b>Botones 🎁 Caja y 🥤 Ventaja</b></div>
+      </div>
+      <p class="arsNote">La tabla de puntos está en la ventana <b>Puntos</b> 🏆 y la calidad gráfica, en <b>Controles</b> 🎮.</p>
+    </section>
+
     <div id="playDock">
       <button id="playBtn">▶ Jugar</button>
-      <p class="foot">Sigue los pasos 1–3 y pulsa Jugar · Teclas 1–5 cambian de ventana · Enter también juega</p>
+      <p class="foot">Sigue los pasos 1–3 y pulsa Jugar · Teclas 1–6 cambian de ventana · Enter también juega</p>
     </div>
   </div>
 </div>
@@ -6145,7 +6238,7 @@ var overlay=document.getElementById('overlay'), playBtn=document.getElementById(
 function showScreen(name){
   /* Parte 10: la ventana nueva entra deslizándose desde el lado hacia
      el que te mueves en la barra de navegación */
-  var order=['home','play','arsenal','scores','controls'];
+  var order=['home','play','arsenal','scores','controls','howto'];
   var dir=1;
   if(showScreen._last!=null&&showScreen._last!==name) dir=order.indexOf(name)>=order.indexOf(showScreen._last)?1:-1;
   showScreen._last=name;
@@ -6183,16 +6276,17 @@ function refreshHomeSummary(){
   var gos=document.querySelectorAll('[data-go]');
   for(var j=0;j<gos.length;j++) gos[j].addEventListener('click',function(){ showScreen(this.getAttribute('data-go')); });
 })();
-/* Atajos del menú (Parte 10): con el menú visible, las teclas 1–5
-   cambian de ventana y Enter juega. En partida no hacen nada aquí:
-   esas mismas teclas son las de las armas. */
+/* Atajos del menú (Parte 10): con el menú visible, las teclas 1–6
+   cambian de ventana y Enter juega (la 6, «Cómo jugar», llega en la
+   Parte 22). En partida no hacen nada aquí: esas mismas teclas son
+   las de las armas. */
 (function(){
-  var screenOrder=['home','play','arsenal','scores','controls'];
+  var screenOrder=['home','play','arsenal','scores','controls','howto'];
   addEventListener('keydown',function(e){
     if(game.playing||!document.body.classList.contains('in-menu')) return;
     if(e.code==='Enter'){ e.preventDefault(); startGame(); return; }
     var n=parseInt((e.code||'').replace('Digit',''),10);
-    if(n>=1&&n<=5) showScreen(screenOrder[n-1]);
+    if(n>=1&&n<=6) showScreen(screenOrder[n-1]);
   });
 })();
 /* selector de mapa del menú */
