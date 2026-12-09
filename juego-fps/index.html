@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:," />
-<title>Juego FPS - Parte 18 · Rendimiento adaptativo, HUD compacto, hospital claro y 2 mapas nuevos de Zombis</title>
+<title>Juego FPS - Parte 19 · Animaciones, menús y texturas pulidas</title>
 <style>
   :root{
     --accent:#ff9f1c;
@@ -614,13 +614,70 @@
     #healthBox{ min-width:132px; }
   }
 
+  /* ================= PARTE 19 · MENÚS PULIDOS =================
+     El menú ya funcionaba; ahora se siente acabado: la ventana entra
+     con un fundido corto cada vez que se abre, el título lleva un
+     brillo que lo recorre despacio, las tarjetas de cada ventana
+     suben en cascada al cambiar de pantalla, la opción elegida
+     respira con un anillo suave y todos los botones responden al
+     dedo o al clic con una pulsación breve. La tarjeta se desplaza
+     con suavidad y su barra de desplazamiento va a juego. */
+  #overlay{ animation:overlayIn .28s ease-out; }
+  @keyframes overlayIn{ from{ opacity:0; } to{ opacity:1; } }
+  #card{ scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:rgba(255,159,28,.55) transparent; }
+  #card h1 em{
+    background:linear-gradient(100deg,#ff9f1c 20%,#ffe3ae 40%,#ff9f1c 60%);
+    background-size:220% 100%; background-position:90% 0;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    animation:titleSheen 5.5s ease-in-out infinite;
+  }
+  @keyframes titleSheen{ 0%,100%{ background-position:90% 0; } 50%{ background-position:10% 0; } }
+  /* cascada de tarjetas al entrar en cada ventana */
+  .menuScreen.active .arsCard,.menuScreen.active .mapBtn,.menuScreen.active .modeBtn,
+  .menuScreen.active .playersBtn,.menuScreen.active .homeCard,.menuScreen.active .stepCard,
+  .menuScreen.active .loadSlot,.menuScreen.active .sumCell{ animation:cardRise .42s cubic-bezier(.2,.85,.25,1) both; }
+  .menuScreen.active .arsCard:nth-child(2),.menuScreen.active .mapBtn:nth-child(2),.menuScreen.active .modeBtn:nth-child(2),
+  .menuScreen.active .playersBtn:nth-child(2),.menuScreen.active .homeCard:nth-child(2),.menuScreen.active .stepCard:nth-child(2),
+  .menuScreen.active .loadSlot:nth-child(2),.menuScreen.active .sumCell:nth-child(2){ animation-delay:.05s; }
+  .menuScreen.active .arsCard:nth-child(3),.menuScreen.active .mapBtn:nth-child(3),.menuScreen.active .modeBtn:nth-child(3),
+  .menuScreen.active .playersBtn:nth-child(3),.menuScreen.active .homeCard:nth-child(3),.menuScreen.active .stepCard:nth-child(3),
+  .menuScreen.active .loadSlot:nth-child(3),.menuScreen.active .sumCell:nth-child(3){ animation-delay:.1s; }
+  .menuScreen.active .arsCard:nth-child(4),.menuScreen.active .mapBtn:nth-child(4),.menuScreen.active .modeBtn:nth-child(4),
+  .menuScreen.active .playersBtn:nth-child(4),.menuScreen.active .homeCard:nth-child(4),.menuScreen.active .stepCard:nth-child(4),
+  .menuScreen.active .loadSlot:nth-child(4){ animation-delay:.15s; }
+  .menuScreen.active .arsCard:nth-child(5),.menuScreen.active .mapBtn:nth-child(5),.menuScreen.active .modeBtn:nth-child(5),
+  .menuScreen.active .homeCard:nth-child(5){ animation-delay:.2s; }
+  .menuScreen.active .arsCard:nth-child(6),.menuScreen.active .mapBtn:nth-child(6),.menuScreen.active .modeBtn:nth-child(6),
+  .menuScreen.active .homeCard:nth-child(6){ animation-delay:.25s; }
+  .menuScreen.active .arsCard:nth-child(7),.menuScreen.active .mapBtn:nth-child(7){ animation-delay:.3s; }
+  .menuScreen.active .arsCard:nth-child(8),.menuScreen.active .mapBtn:nth-child(8){ animation-delay:.35s; }
+  .menuScreen.active .arsCard:nth-child(9){ animation-delay:.4s; }
+  .menuScreen.active .arsCard:nth-child(10){ animation-delay:.45s; }
+  @keyframes cardRise{ from{ opacity:0; transform:translateY(9px); } to{ opacity:1; transform:none; } }
+  /* la opción elegida respira: anillo que se ensancha y se apaga */
+  .modeBtn.active,.mapBtn.active,.arsCard.selected{ animation:pickPulse 2.4s ease-in-out infinite; }
+  @keyframes pickPulse{ 0%,100%{ box-shadow:0 0 0 1px var(--accent), 0 8px 20px rgba(255,159,28,.15); } 50%{ box-shadow:0 0 0 1px var(--accent), 0 8px 26px rgba(255,159,28,.34); } }
+  .playersBtn.active{ animation:pickPulseB 2.4s ease-in-out infinite; }
+  @keyframes pickPulseB{ 0%,100%{ box-shadow:0 0 0 1px var(--blue), 0 8px 20px rgba(87,182,255,.15); } 50%{ box-shadow:0 0 0 1px var(--blue), 0 8px 26px rgba(87,182,255,.34); } }
+  /* pulsación breve al apretar cualquier botón del menú */
+  .navBtn:active,.backBtn:active,.mapBtn:active,.modeBtn:active,.playersBtn:active,
+  button.stepCard:active,.homeCard:active,.wslot:active{ transform:scale(.965); }
+  .stepNum{ transition:transform .18s; }
+  button.stepCard:hover .stepNum{ transform:scale(1.12) rotate(-6deg); }
+  @media (prefers-reduced-motion: reduce){
+    #overlay,#card h1 em,.modeBtn.active,.mapBtn.active,.arsCard.selected,.playersBtn.active,
+    .menuScreen.active .arsCard,.menuScreen.active .mapBtn,.menuScreen.active .modeBtn,
+    .menuScreen.active .playersBtn,.menuScreen.active .homeCard,.menuScreen.active .stepCard,
+    .menuScreen.active .loadSlot,.menuScreen.active .sumCell{ animation:none !important; }
+  }
+
 </style>
 </head>
 <body class="in-menu">
 <div id="game"></div>
 
 <div id="hud">
-  <div id="partTag" class="plate">FPS · <b>Parte 18</b> — Rendimiento adaptativo, HUD compacto y 2 mapas nuevos de Zombis</div>
+  <div id="partTag" class="plate">FPS · <b>Parte 19</b> — Animaciones, menús y texturas pulidas</div>
   <div id="p1Tag" class="plate pTag">J1 · Teclado + ratón</div>
   <div id="p2Tag" class="plate pTag">J2 · Mando</div>
   <div id="deadMsg1" class="plate">J1 caído · Reaparece en <span id="deadT1">5</span>s</div>
@@ -712,7 +769,7 @@
   <div id="card">
     <p class="menuLabel" id="menuLabel">Menú principal</p>
     <h1>Operación <em>Arsenal</em></h1>
-    <p class="sub" style="margin-bottom:0">Sigue los <b style="color:#fff">4 pasos</b> de la ventana de <b style="color:var(--accent)">Inicio</b> y entrarás sin perderte: elige modo, elige mapa, elige armas y a jugar. Todo lo demás (puntos, controles, la caja misteriosa de Zombis 🎁, el Duelo 1vs1 y las 20 armas) sigue donde estaba, en su ventana. <b style="color:#ffd94d">Parte 18:</b> el juego va <b style="color:#fff">más fluido</b> — la resolución se adapta sola a tu equipo (ajustable en Controles) y las oleadas de zombis ya no dan tirones —, el <b style="color:#fff">HUD es más compacto</b>, el <b style="color:#fff">Hospital abandonado</b> se ve por fin claro, y Zombis estrena <b style="color:#fff">2 mapas: el Puerto abandonado y La granja</b> (6 en total).</p>
+    <p class="sub" style="margin-bottom:0">Sigue los <b style="color:#fff">4 pasos</b> de la ventana de <b style="color:var(--accent)">Inicio</b> y entrarás sin perderte: elige modo, elige mapa, elige armas y a jugar. Todo lo demás (puntos, controles, la caja misteriosa de Zombis 🎁, el Duelo 1vs1 y las 20 armas) sigue donde estaba, en su ventana. <b style="color:#ffd94d">Parte 19:</b> pulido general — las <b style="color:#fff">superficies tienen textura de verdad</b> (hormigón con manchas y grietas finas, cajas de madera con vetas, metal cepillado con arañazos, uniformes de camuflaje y ropa de zombi con tejido), las <b style="color:#fff">animaciones ganan vida</b> (los zombis salen de la tierra entre polvo, la recarga gira el arma como si cambiaras el cargador y con el menú abierto la cámara vigila despacio a los lados) y los <b style="color:#fff">menús se mueven suaves</b>: tarjetas que suben en cascada, la opción elegida que respira y un brillo que recorre el título.</p>
 
     <nav class="menuNav" id="menuNav" aria-label="Ventanas del menú">
       <button type="button" class="navBtn active" data-screen="home"><span>⌂</span><b>Inicio</b></button>
@@ -1255,10 +1312,173 @@ var M={
   white: mat(0xe8e3d5,0.8), red: mat(0xb3312a,0.7), tower: mat(0x77705f,0.9)
 };
 
+/* ================= PARTE 19 · TEXTURAS PROCEDURALES =================
+   Hasta ahora casi todo era color plano: el hormigón, la madera y el
+   metal se distinguían solo por el tono. Ahora cada superficie lleva
+   una textura dibujada una sola vez en un lienzo (256²) y compartida
+   por todos los materiales que la usan: grano fino y motas para que
+   al estirarse sobre un muro largo se lea como intemperie y no como
+   una mancha deformada. Las texturas van en tonos claros (0,75–1,0)
+   porque three.js las multiplica por el color del material: el tono
+   de siempre manda y la textura solo aporta el detalle. También hacen
+   de mapa de relieve (bump) con poca fuerza, para que la luz rasante
+   enseñe la superficie sin coste de geometría. SHARED_TEX protege
+   estas texturas: disposeGroup no debe liberarlas al cambiar de mapa
+   ni al morir un enemigo, porque las siguen usando los demás. */
+var SHARED_TEX=[];
+function procTex(size,paint){
+  var c=document.createElement('canvas'); c.width=c.height=size;
+  paint(c.getContext('2d'),size);
+  var t=new THREE.CanvasTexture(c);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  if('colorSpace' in t) t.colorSpace=THREE.SRGBColorSpace;
+  t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  SHARED_TEX.push(t); return t;
+}
+function texSpeckle(x,s,n,rgb,aMax,szMax){
+  for(var i=0;i<n;i++){
+    x.fillStyle='rgba('+rgb+','+(0.04+Math.random()*aMax)+')';
+    var sz=1+Math.random()*szMax;
+    x.fillRect(Math.random()*s,Math.random()*s,sz,sz);
+  }
+}
+function paintConcrete(x,s){
+  x.fillStyle='#e4e4dc'; x.fillRect(0,0,s,s);
+  texSpeckle(x,s,1500,'120,120,110',0.10,2.4);
+  texSpeckle(x,s,700,'235,235,228',0.10,2);
+  for(var i=0;i<26;i++){ /* motas de intemperie, pequeñas para que al estirarse parezcan vetas */
+    var gx=Math.random()*s, gy=Math.random()*s, gr=4+Math.random()*16;
+    var gr2=x.createRadialGradient(gx,gy,0,gx,gy,gr);
+    var dark=Math.random()<0.6;
+    gr2.addColorStop(0,'rgba('+(dark?'88,88,80':'240,240,234')+','+(0.05+Math.random()*0.07)+')');
+    gr2.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=gr2; x.beginPath(); x.arc(gx,gy,gr,0,7); x.fill();
+  }
+  x.strokeStyle='rgba(90,90,84,0.10)'; x.lineWidth=2; /* juntas de encofrado */
+  x.beginPath(); x.moveTo(0,s*0.5); x.lineTo(s,s*0.5); x.stroke();
+  x.strokeStyle='rgba(70,70,64,0.16)'; x.lineWidth=1; /* dos grietas finas */
+  for(var cr=0;cr<2;cr++){
+    var cx=Math.random()*s, cy=Math.random()*s*0.4;
+    x.beginPath(); x.moveTo(cx,cy);
+    for(var sg=0;sg<5;sg++){ cx+=(Math.random()-0.5)*14; cy+=10+Math.random()*12; x.lineTo(cx,cy); }
+    x.stroke();
+  }
+}
+function paintWood(x,s){
+  x.fillStyle='#eadfc6'; x.fillRect(0,0,s,s);
+  var rows=4, rh=s/rows;
+  for(var r=0;r<rows;r++){
+    x.fillStyle='rgba('+(150+Math.random()*40|0)+','+(115+Math.random()*30|0)+',70,'+(0.10+Math.random()*0.10)+')';
+    x.fillRect(0,r*rh,s,rh);
+    for(var gLine=0;gLine<11;gLine++){ /* vetas a lo largo de la tabla */
+      x.strokeStyle='rgba(122,90,48,'+(0.06+Math.random()*0.12)+')';
+      x.lineWidth=1+Math.random()*1.4;
+      var vy=r*rh+Math.random()*rh;
+      x.beginPath(); x.moveTo(0,vy);
+      for(var px=0;px<=s;px+=32) x.lineTo(px,vy+Math.sin(px*0.05+r)*2.2+(Math.random()-0.5)*1.6);
+      x.stroke();
+    }
+    x.fillStyle='rgba(70,50,26,0.55)'; x.fillRect(0,r*rh-1.5,s,3); /* junta entre tablas */
+    x.fillStyle='rgba(255,246,224,0.20)'; x.fillRect(0,r*rh+1.5,s,1.5);
+  }
+  for(var k=0;k<4;k++){ /* nudos */
+    var kx=20+Math.random()*(s-40), ky=20+Math.random()*(s-40);
+    x.strokeStyle='rgba(105,76,40,0.5)'; x.lineWidth=1.6;
+    for(var ring=2;ring<8;ring+=2){ x.beginPath(); x.ellipse(kx,ky,ring*1.5,ring,0.4,0,7); x.stroke(); }
+  }
+  x.fillStyle='rgba(60,55,50,0.8)'; /* clavos en las esquinas de cada tabla */
+  for(var r2=0;r2<rows;r2++) for(var e=0;e<2;e++){
+    x.beginPath(); x.arc(e?s-9:9, r2*rh+rh/2, 2.4, 0, 7); x.fill();
+  }
+  texSpeckle(x,s,500,'110,84,44',0.08,2);
+}
+function paintMetal(x,s){
+  x.fillStyle='#dfe3e6'; x.fillRect(0,0,s,s);
+  for(var i=0;i<130;i++){ /* cepillado vertical */
+    x.strokeStyle='rgba('+(Math.random()<0.5?'255,255,255':'105,112,118')+','+(0.04+Math.random()*0.07)+')';
+    x.lineWidth=1;
+    var lx=Math.random()*s;
+    x.beginPath(); x.moveTo(lx,0); x.lineTo(lx+(Math.random()-0.5)*6,s); x.stroke();
+  }
+  for(var sc=0;sc<12;sc++){ /* arañazos */
+    x.strokeStyle='rgba('+(Math.random()<0.5?'250,250,250':'90,96,102')+','+(0.10+Math.random()*0.14)+')';
+    x.lineWidth=1;
+    var ax=Math.random()*s, ay=Math.random()*s, aa=Math.random()*Math.PI, al=14+Math.random()*46;
+    x.beginPath(); x.moveTo(ax,ay); x.lineTo(ax+Math.cos(aa)*al,ay+Math.sin(aa)*al); x.stroke();
+  }
+  x.fillStyle='rgba(96,102,108,0.10)'; /* bandas de refuerzo */
+  x.fillRect(0,s*0.33,s,3); x.fillRect(0,s*0.66,s,3);
+  for(var rv=0;rv<4;rv++){ /* remaches en las esquinas */
+    var rx2=(rv%2)?s-13:13, ry2=(rv<2)?13:s-13;
+    x.fillStyle='rgba(120,126,132,0.9)'; x.beginPath(); x.arc(rx2,ry2,3.4,0,7); x.fill();
+    x.fillStyle='rgba(255,255,255,0.55)'; x.beginPath(); x.arc(rx2-1,ry2-1,1.3,0,7); x.fill();
+  }
+  texSpeckle(x,s,420,'100,106,112',0.07,2);
+}
+function paintGrain(x,s){ /* arena / tierra apelmazada de los sacos */
+  x.fillStyle='#eae3d0'; x.fillRect(0,0,s,s);
+  texSpeckle(x,s,2600,'150,128,88',0.16,2.2);
+  texSpeckle(x,s,1500,'250,246,230',0.14,1.8);
+  texSpeckle(x,s,300,'96,80,54',0.14,2.6);
+}
+function paintCamo(x,s){
+  x.fillStyle='#e3e3da'; x.fillRect(0,0,s,s);
+  var cols=['#bcbcb0','#a9a99b','#cfcfc4','#98988a'];
+  for(var i=0;i<30;i++){
+    x.fillStyle=cols[i%cols.length]; x.globalAlpha=0.85;
+    var bx0=Math.random()*s, by0=Math.random()*s;
+    x.beginPath(); x.moveTo(bx0,by0);
+    var pts=5+(Math.random()*3|0);
+    for(var p=0;p<pts;p++){
+      var ang=p/pts*Math.PI*2, rad=12+Math.random()*26;
+      x.quadraticCurveTo(bx0+Math.cos(ang)*rad*1.4, by0+Math.sin(ang)*rad*1.4,
+        bx0+Math.cos(ang+0.6)*rad, by0+Math.sin(ang+0.6)*rad);
+    }
+    x.closePath(); x.fill();
+  }
+  x.globalAlpha=1;
+  texSpeckle(x,s,900,'90,90,80',0.06,2);
+}
+function paintCloth(x,s){ /* tejido basto: ropa rota de zombi */
+  x.fillStyle='#deded4'; x.fillRect(0,0,s,s);
+  for(var ly=0;ly<s;ly+=3){ x.fillStyle='rgba(105,105,95,'+(0.03+((ly/3)%2)*0.03)+')'; x.fillRect(0,ly,s,1); }
+  for(var lx2=0;lx2<s;lx2+=3){ x.fillStyle='rgba(255,255,250,0.035)'; x.fillRect(lx2,0,1,s); }
+  for(var pt=0;pt<3;pt++){ /* remiendos cosidos */
+    var px2=20+Math.random()*(s-90), py2=20+Math.random()*(s-90), pw=34+Math.random()*30, ph2=26+Math.random()*24;
+    x.fillStyle='rgba(120,118,104,0.20)'; x.fillRect(px2,py2,pw,ph2);
+    x.strokeStyle='rgba(80,78,66,0.5)'; x.lineWidth=1; x.setLineDash([4,3]); x.strokeRect(px2,py2,pw,ph2); x.setLineDash([]);
+  }
+  texSpeckle(x,s,1100,'100,98,86',0.10,2.2);
+  texSpeckle(x,s,260,'70,66,54',0.12,3);
+}
+var TEX={
+  concrete:procTex(256,paintConcrete), wood:procTex(256,paintWood), metal:procTex(256,paintMetal),
+  grain:procTex(256,paintGrain), camo:procTex(256,paintCamo), cloth:procTex(256,paintCloth)
+};
+function texOn(m,tex,bump){
+  if(!m||!tex) return m;
+  m.map=tex; if(bump){ m.bumpMap=tex; m.bumpScale=bump; } m.needsUpdate=true; return m;
+}
+texOn(M.concrete,TEX.concrete,0.3); texOn(M.concreteDark,TEX.concrete,0.3);
+texOn(M.crate,TEX.wood,0.25); texOn(M.crateDark,TEX.wood,0.25);
+texOn(M.metal,TEX.metal,0.1); texOn(M.metalLight,TEX.metal,0.1);
+texOn(M.sand,TEX.grain,0.2); texOn(M.tower,TEX.concrete,0.25);
+
 /* ---------- suelo con textura de asfalto/tierra ---------- */
 function groundTexture(base,rgb){
   var c=document.createElement('canvas'); c.width=c.height=256; var x=c.getContext('2d');
   x.fillStyle=base; x.fillRect(0,0,256,256);
+  /* Parte 19: manchas grandes y suaves bajo el grano fino — al repetir
+     la textura 30×, el grano solo se veía como ruido uniforme y el ojo
+     cazaba la retícula; las manchas rompen el patrón sin coste extra */
+  for(var b=0;b<9;b++){
+    var bx2=Math.random()*256, by2=Math.random()*256, br=26+Math.random()*62;
+    var bg2=x.createRadialGradient(bx2,by2,0,bx2,by2,br);
+    var bDark=Math.random()<0.55;
+    bg2.addColorStop(0,'rgba('+(bDark?'28,30,24':'235,238,225')+','+(0.05+Math.random()*0.06)+')');
+    bg2.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=bg2; x.beginPath(); x.arc(bx2,by2,br,0,7); x.fill();
+  }
   for(var i=0;i<2600;i++){ x.fillStyle='rgba('+(rgb[0]+Math.random()*60|0)+','+(rgb[1]+Math.random()*55|0)+','+(rgb[2]+Math.random()*40|0)+','+(0.12+Math.random()*0.2)+')'; x.fillRect(Math.random()*256,Math.random()*256,2,2); }
   x.strokeStyle='rgba(30,30,25,0.25)'; x.lineWidth=2; x.strokeRect(1,1,254,254);
   var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(30,30);
@@ -1311,7 +1531,7 @@ function sandbags(x,z,ry){
   g.position.set(x,0,z); g.rotation.y=ry||0; mapGroup.add(g); addCollider(x,z,3.4,1.1);
 }
 function barrel(x,z,c){
-  var b=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,1.25,18), mat(c,0.55,0.35));
+  var b=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,1.25,18), texOn(mat(c,0.55,0.35),TEX.metal,0.08)); /* Parte 19: chapa cepillada en los bidones */
   b.position.set(x,0.63,z); b.castShadow=true; b.receiveShadow=true; mapGroup.add(b); addCollider(x,z,1.15,1.15);
 }
 function buildRange(){ buildRangeGround();
@@ -1647,6 +1867,7 @@ function buildCity(){
 function buildHospital(){
   groundMesh('#4b5251',[58,62,58]); /* Parte 18: suelo más claro */
   var wallM=mat(0x87938b,0.95), wallD=mat(0x6d7a72,0.95), teal=mat(0x4e6e6a,0.9), bedD=mat(0x39424a,0.8); /* Parte 18: paredes más claras */
+  texOn(wallM,TEX.concrete,0.25); texOn(wallD,TEX.concrete,0.25); /* Parte 19: las paredes del hospital enseñan el hormigón sucio bajo la pintura */
   function wX(cx,z,w,h){ box(w,h||4.4,1.0,wallM,cx,(h||4.4)/2,z,0,true); }   /* muro a lo largo de X */
   function wZ(x,cz,d,h){ box(1.0,h||4.4,d,wallM,x,(h||4.4)/2,cz,0,true); }   /* muro a lo largo de Z */
   function pillarH(x,z){ var p=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.62,5.2,10),wallM); p.position.set(x,2.6,z); p.castShadow=true; p.receiveShadow=true; mapGroup.add(p); addCollider(x,z,1.25,1.25); }
@@ -2029,11 +2250,12 @@ function buildBase(){
 function buildPort(){
   groundMesh('#43484c',[52,56,60]);
   var cA=mat(0x9c4a2f,0.8,0.15), cB=mat(0x2f5d8a,0.8,0.15), cC=mat(0x707a3a,0.8,0.15), cD=mat(0x7d7f82,0.8,0.2), cE=mat(0x8a6d2f,0.8,0.15);
+  texOn(cA,TEX.metal,0.1); texOn(cB,TEX.metal,0.1); texOn(cC,TEX.metal,0.1); texOn(cD,TEX.metal,0.1); texOn(cE,TEX.metal,0.1); /* Parte 19: chapa de contenedor, no color plano */
   /* el agua, fuera del recinto (al norte): una lámina oscura y metálica */
   var water=new THREE.Mesh(new THREE.PlaneGeometry(240,64), mat(0x1d3038,0.35,0.4));
   water.rotation.x=-Math.PI/2; water.position.set(0,0.06,-94); mapGroup.add(water);
   /* muelle de hormigón claro junto al agua */
-  var dock=new THREE.Mesh(new THREE.PlaneGeometry(120,15), mat(0x5d6066,0.95));
+  var dock=new THREE.Mesh(new THREE.PlaneGeometry(120,15), texOn(mat(0x5d6066,0.95),TEX.concrete,0.2)); /* Parte 19: el muelle es de hormigón */
   dock.rotation.x=-Math.PI/2; dock.position.set(0,0.03,-52.5); dock.receiveShadow=true; mapGroup.add(dock);
   /* contenedores de 6,2 × 2,6 × 2,6; con stackM llevan otro encima */
   function container(x,z,vertical,m,stackM){
@@ -2182,7 +2404,7 @@ function disposeGroup(root){
       for(var i=0;i<ms.length;i++){
         var m=ms[i];
         if(SHARED_MATS.indexOf(m)>=0) continue;
-        if(m.map&&m.map!==targetTex) m.map.dispose();
+        if(m.map&&m.map!==targetTex&&SHARED_TEX.indexOf(m.map)<0) m.map.dispose(); /* Parte 19: las texturas procedurales compartidas sobreviven al cambio de mapa */
         m.dispose();
       }
     }
@@ -2237,6 +2459,7 @@ function buildSoldier(accentColor,isEnemy){
       helmM=mat(isEnemy?0x2e332a:accentColor,0.85), accentM=mat(accentColor,0.65),
       bootM=mat(0x1d1c1a,0.95), gloveM=mat(0x23241f,0.9), darkM=mat(0x14151a,0.5,0.35),
       lensM=new THREE.MeshBasicMaterial({color:isEnemy?0xff3524:accentColor});
+  texOn(uniform,TEX.camo,0.05); texOn(uniformD,TEX.camo,0.05); /* Parte 19: el uniforme lleva camuflaje de verdad, no color plano */
   function bx(parent,w,h,d,material,px,py,pz,part,rx,ry,rz){
     var ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
     ms.position.set(px,py,pz);
@@ -2359,6 +2582,7 @@ function buildZombie(kind){
       pants=mat(0x3b3833,0.95), pantsD=mat(0x2e2c28,0.95),
       darkM=mat(0x1c1a16,0.9),
       eyeM=new THREE.MeshBasicMaterial({color:0xffd23e});
+  texOn(shirt,TEX.cloth,0.05); texOn(shirtD,TEX.cloth,0.05); texOn(pants,TEX.cloth,0.05); texOn(pantsD,TEX.cloth,0.05); /* Parte 19: tejido basto con remiendos en la ropa rota */
   function bx(parent,w,h,d,material,px,py,pz,part,rx,ry,rz){
     var ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
     ms.position.set(px,py,pz);
@@ -2471,14 +2695,18 @@ function animateSoldierLimbs(s,dt,o){
     s.spine.rotation.z=-strafe*0.07*Math.min(1,sk)+Math.sin(ph)*0.035*sk*(1-ak)+Math.sin(a.t*0.45)*0.010;
     s.spine.rotation.y=-strafe*0.05*Math.min(1,sk);
     s.spine.position.y=(s.spineY||0.98)-lkE*0.13+Math.sin(ph*2)*0.018*sk*(1-ak)+Math.sin(a.t*1.8)*0.005;
+    /* Parte 19: en reposo el peso pasa despacio de una cadera a la
+       otra; corriendo desaparece, que la zancada ya manda */
+    s.spine.position.x=Math.sin(a.t*0.45)*0.014*(1-Math.min(1,sk))*(1-ak)*(dead?0:1);
   }
   /* --- brazos: no sueltan el arma, pero acompañan la zancada, suben un
      poco en el aire, ceden al aterrizar y absorben el retroceso. Al
      recargar, el antebrazo derecho hace el gesto de cambiar el cargador --- */
   var armSway=Math.sin(ph)*0.045*sk*(1-ak)*(1+spK*1.7); var flK=o.flinch||0;
+  var brA=Math.sin(a.t*1.8)*0.009*(1-Math.min(1,sk))*(1-ak)*(dead?0:1); /* Parte 19: los brazos respiran con el tronco cuando está quieto */
   var rp=o.reloadP||0, rBend=(rp>0&&rp<1)?Math.sin(rp*Math.PI):0;
-  s.armL.rotation.x=-1.18+armSway-ak*0.14-lkE*0.10-recoil*0.04-flK*0.16+(dead?-0.55:0);
-  s.armR.rotation.x=-0.20-armSway-ak*0.10-lkE*0.10-recoil*0.06+rBend*0.30-flK*0.20+(dead?-0.10:0);
+  s.armL.rotation.x=-1.18+armSway-ak*0.14-lkE*0.10-recoil*0.04-flK*0.16+brA+(dead?-0.55:0);
+  s.armR.rotation.x=-0.20-armSway-ak*0.10-lkE*0.10-recoil*0.06+rBend*0.30-flK*0.20+brA*0.8+(dead?-0.10:0);
   if(s.foreL) s.foreL.rotation.x=-0.31+Math.sin(ph)*0.05*sk*(1-ak)-ak*0.10;
   if(s.foreR) s.foreR.rotation.x=-1.56-Math.sin(ph)*0.05*sk*(1-ak)-rBend*0.55-lkE*0.12;
   /* --- cabeza: sigue la puntería, estabiliza el ladeo del tronco,
@@ -4539,6 +4767,14 @@ function updateEnemies(dt){
       /* piernas: la zancada va más lenta que el avance real (×0,72),
          así los pies se arrastran y resbalan en vez de pisar firmes */
       g.position.y=animateSoldierLimbs(e,dt,{ speed:(zmoving?e.speed*0.72:0.25), grounded:true, flinch:zhk });
+      /* Parte 19: el zombi SALE de la tierra — nace hundido hasta la
+         cintura y se alza en medio segundo levantando polvo, en vez de
+         aparecer de golpe ya de pie (la escala de entrada lo acompaña) */
+      var zRiseK=Math.max(0,1-(e.spawnT||0)/0.55); zRiseK*=zRiseK;
+      if(zRiseK>0){
+        g.position.y-=zRiseK*0.85;
+        if(zRiseK>0.3&&!e.dustDone){ e.dustDone=true; spawnDust(g.position.x,g.position.z); spawnDust(g.position.x+0.35,g.position.z-0.25); spawnDust(g.position.x-0.3,g.position.z+0.2); }
+      }
       /* brazos hacia adelante, balanceándose desacompasados; al
          recibir un disparo se le levantan de golpe (zhk) y al atacar
          se lanza con ellos (lunge) */
@@ -4608,6 +4844,7 @@ function updateEnemies(dt){
     var spE=Math.min(1,e.spawnT/0.35); spE=1-Math.pow(1-spE,3);
     var scE=0.82+0.18*spE;
     g.scale.set(scE, scE*(1-hk*0.05), scE);
+    g.position.y-=(1-spE)*0.14; /* Parte 19: el soldado se asienta al aparecer, un palmo que baja mientras crece */
     /* Polvo en los pasos (Parte 10): una nubecilla al apoyar cada pie */
     if(e.anim&&vl>0.3){
       var sgnE=Math.sin(e.anim.phase)>=0?1:-1;
@@ -5380,7 +5617,7 @@ function animate(){
         gun2.rotation.x=game2.recoil*0.13-(game2.reloading?Math.sin(reloadP2*Math.PI*1.15)*0.42*0.55:0)+swK2*0.33;
         gun2.rotation.z=(game2.reloading?0.28*Math.sin(reloadP2*Math.PI):0)+game2.swayX*1.8+swK2*0.15+game2.kick;
         if(isDual2) animateDualSides(gunModels2[game2.weapon],game2,dt);
-        gun2.rotation.y=game2.swayX*2.2;
+        gun2.rotation.y=game2.swayX*2.2+(game2.reloading?Math.sin(reloadP2*Math.PI)*0.38:0); /* Parte 19: el mismo giro de recarga del J1 */
         var scoped2=game2.ads&&(game2.weapon==='sniper'||game2.weapon==='heavysniper'||game2.weapon==='dmr'||game2.weapon==='battlerifle'||game2.weapon==='crossbow')&&!game2.dead;
         ui2.scope.style.opacity=scoped2?'1':'0';
         gun2.visible=!scoped2&&!game2.dead&&(switchAnim2.t>=0.5||!switchAnim2.from);
@@ -5503,7 +5740,11 @@ function animate(){
     var reloadP=game.reloading?Math.min(1,game.reloadT/game.reloadDur):0;
     var reloadDip=game.reloading?Math.sin(reloadP*Math.PI)*0.13*(isDual?0.4:1):0;
     var reloadTilt=game.reloading?Math.sin(reloadP*Math.PI*1.15)*0.42:0;
-    var targetY=targetYBase+bobY2+game.swayY+breathY+airDip-landK-reloadDip+game.sprintK*0.09-(switchAnim.t<1&&!(switchAnim.t<0.5&&switchAnim.from)?swK*0.38:0);
+    /* Parte 19: al final de la recarga el arma pega un pequeño
+       asentamiento (el «clic» del cargador al entrar): baja un poco
+       más y vuelve, solo en el último quinto del gesto */
+    var reloadSettle=game.reloading?Math.sin(Math.max(0,Math.min(1,(reloadP-0.8)/0.2))*Math.PI)*0.045:0;
+    var targetY=targetYBase+bobY2+game.swayY+breathY+airDip-landK-reloadDip-reloadSettle+game.sprintK*0.09-(switchAnim.t<1&&!(switchAnim.t<0.5&&switchAnim.from)?swK*0.38:0);
     gun.position.x+=(targetX-gun.position.x)*Math.min(1,dt*16);
     gun.position.y+=(targetY-gun.position.y)*Math.min(1,dt*16);
     var scoped=game.playing&&game.ads&&(game.weapon==='sniper'||game.weapon==='heavysniper');
@@ -5525,7 +5766,7 @@ function animate(){
     gun.position.z=(isDual?-0.44:-0.42)+game.recoil*0.075+(game.reloading?0.045:0)+game.sprintK*0.04;
     gun.rotation.x=game.recoil*0.13-reloadTilt*0.55+swRot*0.6+game.sprintK*0.32+game.swayY*1.6;
     gun.rotation.z=(game.reloading?0.28*Math.sin(reloadP*Math.PI):0)+game.swayX*1.8+game.sprintK*0.22+swRot*0.25+game.kick+Math.sin(game.bobT)*0.012*(game.playing?1:0); /* Parte 10: el arma cabecea con la zancada */
-    gun.rotation.y=game.swayX*2.2+game.sprintK*0.18;
+    gun.rotation.y=game.swayX*2.2+game.sprintK*0.18+(game.reloading?Math.sin(reloadP*Math.PI)*0.38:0); /* Parte 19: al recargar el arma se gira de lado, como si la mano buscara el cargador */
     if(isDual) animateDualSides(gunModels[game.weapon],game,dt);
     if(flash.material.opacity>0){ flash.material.opacity=Math.max(0,flash.material.opacity-dt*9); flashLight.intensity=Math.max(0,flashLight.intensity-dt*320); }
     /* --- dianas --- */
@@ -5544,6 +5785,20 @@ function animate(){
       if(tracers[k].life<=0){ scene.remove(tracers[k].mesh); tracers[k].mesh.geometry.dispose(); tracers[k].mesh.material.dispose(); tracers.splice(k,1); } }
     if(hitmarkT>0){ hitmarkT-=dt; if(hitmarkT<=0) ui.hitmark.style.opacity='0'; }
     if(popT>0){ popT-=dt; ui.pop.style.transform='translateX(-50%) translateY('+((0.7-popT)*-16)+'px)'; if(popT<=0) ui.pop.style.opacity='0'; }
+    /* Parte 19: con el menú abierto la cámara ya no se queda clavada
+       en el punto de aparición: vigila despacio a los lados con un
+       vaivén de centinela y respira en altura. El fondo se ve oscuro
+       y desenfocado tras la tarjeta, así que basta ese movimiento
+       lento para que el menú se sienta vivo; al pulsar Jugar, la
+       cámara vuelve al jugador en ese mismo fotograma. */
+    if(document.body.classList.contains('in-menu')){
+      camera.position.set(player.pos.x, player.pos.y+0.1+Math.sin(now*0.23)*0.05, player.pos.z);
+      camera.rotation.order='YXZ';
+      camera.rotation.y=player.yaw+Math.sin(now*0.11)*0.38+Math.sin(now*0.043)*0.18;
+      camera.rotation.x=-0.02+Math.sin(now*0.07+1.3)*0.05;
+      camera.rotation.z=Math.sin(now*0.09)*0.006;
+      if(Math.abs(camera.fov-72)>0.1){ camera.fov+=(72-camera.fov)*Math.min(1,dt*6); camera.updateProjectionMatrix(); }
+    }
     if(splitMode){
       /* Pantalla dividida horizontal: arriba J1, abajo J2.
          En cada pasada se oculta el arma y se muestra el cuerpo del compañero. */
