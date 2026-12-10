@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:," />
-<title>Juego FPS - Parte 22 · Modos limpios y ventana «Cómo jugar»</title>
+<title>Juego FPS - Parte 23 · Inicio limpio, fuego de molotov y agarres por arma</title>
 <style>
   :root{
     --accent:#ff9f1c;
@@ -722,13 +722,32 @@
     .menuScreen.active .loadSlot,.menuScreen.active .sumCell{ animation:none !important; }
   }
 
+  /* ================= PARTE 23 · INICIO LIMPIO =================
+     La pantalla principal ya no es un muro de texto: una línea bajo el
+     título, pasos de una palabra, resumen compacto y tarjetas de una
+     frase. Las explicaciones largas siguen en «Cómo jugar». */
+  #card .sub{ font-size:15.5px; line-height:1.45; color:#d8d3c2; }
+  .stepsBar{ gap:6px; margin-bottom:10px; }
+  .stepCard{ padding:9px 10px; }
+  .stepNum{ width:30px; height:30px; font-size:17px; }
+  .stepTxt b{ font-size:13.5px; }
+  .stepTxt small{ font-size:11px; margin-top:1px; }
+  .homeSummary.big{ gap:6px; margin-bottom:10px; }
+  .homeSummary.big .sumCell{ padding:10px 12px; }
+  .homeSummary.big strong{ font-size:15px; margin-top:2px; }
+  .homeGrid{ gap:6px; margin-bottom:10px; }
+  .homeCard{ padding:10px 12px; }
+  .homeCard .hcIcon{ font-size:17px; margin-bottom:3px; }
+  .homeCard span{ font-size:11.5px; margin-top:2px; }
+  #screen-home .arsNote{ text-align:center; }
+
 </style>
 </head>
 <body class="in-menu">
 <div id="game"></div>
 
 <div id="hud">
-  <div id="partTag" class="plate">FPS · <b>Parte 22</b> — Modos sin texto · Ventana «Cómo jugar» con modos, controles y reglas</div>
+  <div id="partTag" class="plate">FPS · <b>Parte 23</b> — Inicio limpio · Fuego de molotov · Agarres por arma</div>
   <div id="p1Tag" class="plate pTag">J1 · Teclado + ratón</div>
   <div id="p2Tag" class="plate pTag">J2 · Mando</div>
   <div id="deadMsg1" class="plate">J1 caído · Reaparece en <span id="deadT1">5</span>s</div>
@@ -828,7 +847,7 @@
   <div id="card">
     <p class="menuLabel" id="menuLabel">Menú principal</p>
     <h1>Operación <em>Arsenal</em></h1>
-    <p class="sub" style="margin-bottom:0">Sigue los <b style="color:#fff">4 pasos</b> de la ventana de <b style="color:var(--accent)">Inicio</b> y entrarás sin perderte: elige modo, elige mapa, elige armas y a jugar. Todo lo demás (puntos, controles, la caja misteriosa de Zombis 🎁, el Duelo 1vs1 y las 24 armas) sigue donde estaba, en su ventana. <b style="color:#ffd94d">Parte 21:</b> la <b style="color:#fff">caja misteriosa</b> y las <b style="color:#fff">cuatro máquinas de ventajas</b> de Zombis aparecen en <b style="color:#fff">lugares al azar y nunca juntas</b> — cada partida toca buscarlas, y el minimapa las marca —, los <b style="color:#fff">mapas son más grandes</b> y todas las texturas (escenario y armas) se han rehecho con más detalle. Llegan los <b style="color:#fff">molotovs</b> 🔥 (tecla <b style="color:#fff">F</b>: dejan una zona de fuego que quema a quien la pise), <b style="color:#fff">4 armas nuevas</b> — Fusil de ráfagas, PDW compacta, Escopeta de posta y Pistola compacta —, las <b style="color:#fff">rachas de bajas</b> estilo Call of Duty (a las 4 bajas sin caer, <b style="color:#fff">UAV</b> 🛰 con la <b style="color:#fff">T</b> que marca a los enemigos tras las paredes; a las 7, <b style="color:#fff">ataque aéreo</b> ✈️ con la <b style="color:#fff">Y</b> sobre donde miras) y los <b style="color:#fff">camuflajes desbloqueables</b> 🎨: cada arma gana los suyos con SUS bajas y se eligen en el Arsenal. De la Parte 20 quedan las <b style="color:#fff">ventajas de Zombis</b>: hay <b style="color:#fff">cuatro máquinas</b> estilo Call of Duty que venden mejoras con tus puntos 🪙: <b style="color:#fff">🥤 Vitalidad</b> (vida máxima 250), <b style="color:#fff">⚡ Recarga exprés</b> (recargas en la mitad de tiempo), <b style="color:#fff">🏃 Aguante</b> (te mueves un 30% más rápido) y <b style="color:#fff">💙 Reanimación</b> (te salva una vez en solitario; en dúo reapareces en 2 s, pero al caer pierdes tus ventajas) — y las <b style="color:#fff">armas estrenan acabados de verdad</b>: acero pavonado con cepillado, arañazos y desgaste en los cantos, polímero punteado en las empuñaduras y nogal con su veta en las culatas de madera, en la vista en primera persona, en las manos de los cuerpos y en el arma que flota sobre la caja. Y los zombis ahora gruñen con <b style="color:#fff">el gruñido que eligió Decro</b>: suena al aparecer, al acercarse y al atacar, con el tono un poco distinto en cada zombi.</p>
+    <p class="sub" style="margin-bottom:0">Elige <b style="color:#fff">modo</b>, <b style="color:#fff">mapa</b> y <b style="color:#fff">armas</b> — y pulsa <b style="color:var(--accent)">▶ Jugar</b>.</p>
 
     <nav class="menuNav" id="menuNav" aria-label="Ventanas del menú">
       <button type="button" class="navBtn active" data-screen="home"><span>⌂</span><b>Inicio</b></button>
@@ -846,30 +865,30 @@
         <div class="rankRow"><div id="rankLetter">–</div><div id="rankText"></div></div>
         <div class="statGrid" id="statGrid"></div>
       </div>
-      <p class="secLbl">Cómo se juega · 4 pasos y listo</p>
+      <p class="secLbl">4 pasos</p>
       <div class="stepsBar">
-        <button type="button" class="stepCard" data-go="play"><span class="stepNum">1</span><span class="stepTxt"><b>Elige modo</b><small>Oleadas, Zombis, Duelo 1vs1… en la ventana Partida</small></span></button>
-        <button type="button" class="stepCard" data-go="play"><span class="stepNum">2</span><span class="stepTxt"><b>Elige mapa</b><small>Y si juegas solo o a pantalla dividida</small></span></button>
-        <button type="button" class="stepCard" data-go="arsenal"><span class="stepNum">3</span><span class="stepTxt"><b>Elige armas</b><small>2 grandes + 1 pistola, de las 24 del Arsenal · y sus camuflajes 🎨</small></span></button>
-        <div class="stepCard last"><span class="stepNum">4</span><span class="stepTxt"><b>A jugar</b><small>El botón grande de abajo lo lanza todo 👇</small></span></div>
+        <button type="button" class="stepCard" data-go="play"><span class="stepNum">1</span><span class="stepTxt"><b>Elige modo</b><small>Ventana Partida</small></span></button>
+        <button type="button" class="stepCard" data-go="play"><span class="stepNum">2</span><span class="stepTxt"><b>Elige mapa</b><small>Solo o en dúo</small></span></button>
+        <button type="button" class="stepCard" data-go="arsenal"><span class="stepNum">3</span><span class="stepTxt"><b>Elige armas</b><small>Ventana Arsenal</small></span></button>
+        <div class="stepCard last"><span class="stepNum">4</span><span class="stepTxt"><b>A jugar</b><small>Botón de abajo 👇</small></span></div>
       </div>
-      <p class="secLbl">Tu partida, lista para entrar · Revísala antes de pulsar Jugar</p>
+      <p class="secLbl">Tu partida</p>
       <div class="homeSummary big">
         <div class="sumCell"><small>Modo elegido</small><strong id="sumMode">Oleadas</strong></div>
         <div class="sumCell"><small>Mapa elegido</small><strong id="sumMap">Campo de tiro</strong></div>
         <div class="sumCell"><small>Equipamiento J1</small><strong id="sumLoadout">Fusil · Subfusil <em>+ Pistola P9</em></strong></div>
         <div class="sumCell"><small>Equipamiento J2</small><strong id="sumLoadout2">Fusil · Subfusil <em>+ Pistola P9</em></strong></div>
         <div class="sumCell"><small>Jugadores</small><strong id="sumPlayers">1 jugador</strong></div>
-        <div class="sumCell"><small>Lo básico para moverte</small><strong>WASD + ratón · Shift correr · C al correr: deslizarse</strong></div>
+        <div class="sumCell"><small>Moverte</small><strong>WASD + ratón</strong></div>
       </div>
       <div class="homeGrid">
-        <button type="button" class="homeCard" data-go="play"><span class="hcIcon">🎯</span><b>Ventana de <em>Partida</em></b><span>Elige el modo (Oleadas, Contrarreloj, Extremo, Juego de armas, Solo sniper, Una sola bala, Duelo 1vs1 o Zombis), el mapa (los 5 de siempre, o los 6 de Zombis — Cementerio, Ciudad en ruinas, Hospital, Base militar, Puerto y Granja — si eliges Zombis) y los jugadores.</span></button>
-        <button type="button" class="homeCard" data-go="arsenal"><span class="hcIcon">🔫</span><b>Ventana de <em>Arsenal</em></b><span>Elige tus armas: 2 grandes y 1 pistola de las 24 que hay, y el camuflaje 🎨 de cada una. Y el Jugador 2 elige las suyas en la misma ventana.</span></button>
-        <button type="button" class="homeCard" data-go="scores"><span class="hcIcon">🏆</span><b>Ventana de <em>Puntuación</em></b><span>Cuánto vale cada baja, cada diana, las rachas, los bonus y los rangos de D a S.</span></button>
-        <button type="button" class="homeCard" data-go="controls"><span class="hcIcon">🎮</span><b>Ventana de <em>Controles</em></b><span>Todas las teclas y botones: moverte, apuntar, disparar, recargar y cambiar de arma.</span></button>
-        <button type="button" class="homeCard" data-go="howto"><span class="hcIcon">📖</span><b>Ventana de <em>Cómo jugar</em></b><span>La explicación completa de cada modo, los controles y las reglas, para quien quiera leerlas.</span></button>
+        <button type="button" class="homeCard" data-go="play"><span class="hcIcon">🎯</span><b>Ventana de <em>Partida</em></b><span>Modo, mapa y jugadores.</span></button>
+        <button type="button" class="homeCard" data-go="arsenal"><span class="hcIcon">🔫</span><b>Ventana de <em>Arsenal</em></b><span>Tus armas y camuflajes.</span></button>
+        <button type="button" class="homeCard" data-go="scores"><span class="hcIcon">🏆</span><b>Ventana de <em>Puntuación</em></b><span>Puntos, rachas y rangos.</span></button>
+        <button type="button" class="homeCard" data-go="controls"><span class="hcIcon">🎮</span><b>Ventana de <em>Controles</em></b><span>Teclas y botones.</span></button>
+        <button type="button" class="homeCard" data-go="howto"><span class="hcIcon">📖</span><b>Ventana de <em>Cómo jugar</em></b><span>Modos y reglas, explicados.</span></button>
       </div>
-      <p class="arsNote">¿Lo tienes todo? Pulsa <b>▶ Jugar</b> abajo del todo y a jugar. Durante la partida, <b>Esc</b> pausa y te trae de vuelta a estas ventanas.</p>
+      <p class="arsNote"><b>Esc</b> pausa en partida.</p>
     </section>
 
     <!-- VENTANA: PARTIDA (modo + mapa) -->
@@ -1115,7 +1134,7 @@
 
     <div id="playDock">
       <button id="playBtn">▶ Jugar</button>
-      <p class="foot">Sigue los pasos 1–3 y pulsa Jugar · Teclas 1–6 cambian de ventana · Enter también juega</p>
+      <p class="foot">Teclas 1–6 cambian de ventana · Enter juega</p>
     </div>
   </div>
 </div>
@@ -2837,7 +2856,7 @@ function loadMap(id){
   grenadesLive.length=0;
   for(var mi=0;mi<molotovsLive.length;mi++) scene.remove(molotovsLive[mi].mesh);
   molotovsLive.length=0; /* Parte 21: ni molotovs en vuelo… */
-  for(var mf=0;mf<molFires.length;mf++){ scene.remove(molFires[mf].disc); scene.remove(molFires[mf].core); scene.remove(molFires[mf].li); }
+  for(var mf=0;mf<molFires.length;mf++){ disposeMolFire(molFires[mf]); } /* Parte 23: fuera también las llamas, brasas y humo */
   molFires.length=0; /* …ni zonas de fuego del mapa anterior */
   for(var gf=0;gf<grenFx.length;gf++){ scene.remove(grenFx[gf].m); scene.remove(grenFx[gf].li); }
   grenFx.length=0;
@@ -3146,6 +3165,20 @@ function animateSoldierLimbs(s,dt,o){
   s.armR.rotation.x=-0.20-armSway-ak*0.10-lkE*0.10-recoil*0.06+rBend*0.30-flK*0.20+brA*0.8+(dead?-0.10:0);
   if(s.foreL) s.foreL.rotation.x=-0.31+Math.sin(ph)*0.05*sk*(1-ak)-ak*0.10;
   if(s.foreR) s.foreR.rotation.x=-1.56-Math.sin(ph)*0.05*sk*(1-ak)-rBend*0.55-lkE*0.12;
+  /* Parte 23: la postura de los brazos depende del agarre (solo los
+     cuerpos de jugador pasan o.grip; enemigos y zombis no lo traen y
+     quedan como siempre). Con pistola, la mano izquierda se junta a la
+     derecha en copa sobre la empuñadura; con duales, se abre a su
+     pistola; con arma larga se restaura la postura de guardamanos. */
+  if(o.grip==='pistol'){
+    s.armL.rotation.x+=0.62; s.armL.rotation.y=0.10; s.armL.rotation.z=0.16;
+    if(s.foreL) s.foreL.rotation.x-=0.85;
+  } else if(o.grip==='dual'){
+    s.armL.rotation.x+=0.78; s.armL.rotation.y=0.55; s.armL.rotation.z=0.30;
+    if(s.foreL) s.foreL.rotation.x-=1.0;
+  } else if(o.grip==='long'){
+    s.armL.rotation.y=0.35; s.armL.rotation.z=0.50;
+  }
   /* --- cabeza: sigue la puntería, estabiliza el ladeo del tronco,
      asiente con la zancada y se hunde un poco al aterrizar --- */
   if(s.headG){
@@ -3727,6 +3760,8 @@ function makeGunModel(kind,parentCam){
       var hg=new THREE.Group(); hg.position.set(0,-0.118,0.078); hg.rotation.x=0.28; hg.userData.isHand=true; sg.add(hg); /* Parte 21: mano — fuera de los camuflajes */
       var palm=new THREE.Mesh(new THREE.BoxGeometry(0.062,0.08,0.1), gloveM2); palm.castShadow=true; hg.add(palm);
       var fing=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.054,0.054), gloveM2); fing.position.set(0,0.027,-0.057); hg.add(fing);
+      var ftip=new THREE.Mesh(new THREE.BoxGeometry(0.056,0.042,0.042), gloveM2); ftip.position.set(0,-0.01,-0.072); ftip.rotation.x=-0.5; hg.add(ftip); /* Parte 23: las yemas cierran el agarre */
+      var thmb=new THREE.Mesh(new THREE.BoxGeometry(0.026,0.038,0.07), gloveM2); thmb.position.set(-0.04*side,0.028,-0.008); thmb.rotation.z=0.45*side; hg.add(thmb); /* Parte 23: el pulgar por el costado */
       var sleeve=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.1,0.19), sleeveM2);
       sleeve.position.set(0.012*side,-0.05,0.125); sleeve.rotation.x=0.5; sleeve.castShadow=true; hg.add(sleeve);
       var cuff=new THREE.Mesh(new THREE.BoxGeometry(0.074,0.033,0.074), gloveM2); cuff.position.set(0,-0.012,0.06); hg.add(cuff);
@@ -3791,33 +3826,91 @@ function makeGunModel(kind,parentCam){
     part(new THREE.BoxGeometry(0.007,0.026,0.013), M.black, 0,0.082,-0.2);
     part(new THREE.SphereGeometry(0.009,8,8), mat(0x7dff8a,0.5), 0,0.098,-0.2);                /* fibra verde */
   }
-  /* Manos del personaje (Parte 7): guantes y mangas del uniforme que
-     agarran el arma: mano derecha en la empuñadura y, en las armas
-     grandes, la izquierda sujetando la parte delantera. Van por debajo
-     de la línea de mira para no tapar las miras al apuntar. */
+  /* Manos del personaje (Parte 7 · agarres rehechos en la Parte 23):
+     antes las dos manos eran la misma caja en dos sitios fijos. Ahora
+     cada mano se construye según CÓMO se agarra esa pieza — dedos que
+     se enrollan, yemas que cierran y pulgar al costado — y cada arma
+     tiene SU postura, medida sobre su propio modelo: la izquierda va
+     bajo el guardamanos de ese arma (o sobre la bomba de las escopetas,
+     o cerrada en la empuñadura vertical de la bullpup y la pistola
+     ametralladora), y en las pistolas la de apoyo hace copa bajo la
+     base del cargador. La recortada se sujeta por los cañones: a dos
+     manos o no hay quien la aguante. Van por debajo de la línea de
+     mira para no tapar las miras al apuntar. */
   (function(){
     var gloveM=mat(0x23241f,0.9), sleeveM=mat(0x3a4034,0.9);
-    function hand(x,y,z,tilt){
-      /* Parte 8: manos un poco más grandes y adelantadas, para que se
-         vea bien el arma agarrada en las manos */
-      var hg=new THREE.Group(); hg.position.set(x,y,z); hg.rotation.x=tilt||0; hg.userData.isHand=true; g.add(hg); /* Parte 21: mano — fuera de los camuflajes */
-      var palm=new THREE.Mesh(new THREE.BoxGeometry(0.066,0.085,0.108), gloveM); palm.castShadow=true; hg.add(palm);
-      var fing=new THREE.Mesh(new THREE.BoxGeometry(0.064,0.057,0.057), gloveM); fing.position.set(0,0.028,-0.063); hg.add(fing);
-      var sleeve=new THREE.Mesh(new THREE.BoxGeometry(0.086,0.108,0.2), sleeveM);
-      sleeve.position.set(0.01,-0.05,0.13); sleeve.rotation.x=0.5; sleeve.castShadow=true; hg.add(sleeve);
-      var cuff=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.034,0.08), gloveM); cuff.position.set(0,-0.011,0.063); hg.add(cuff);
+    function bx2(parent,w,h,d,material,px,py,pz,rx,rz){
+      var ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material); ms.position.set(px,py,pz);
+      if(rx)ms.rotation.x=rx; if(rz)ms.rotation.z=rz; ms.castShadow=true; parent.add(ms); return ms;
     }
+    function buildHand(style,side){
+      var hg=new THREE.Group(); hg.userData.isHand=true; /* Parte 21: mano — fuera de los camuflajes */
+      bx2(hg,0.066,0.085,0.108,gloveM,0,0,0); /* palma */
+      if(style==='under'||style==='pump'){
+        /* palma hacia arriba, abrazando el guardamanos o la bomba:
+           los dedos suben por un lado y las yemas cierran por arriba */
+        bx2(hg,0.068,0.052,0.092,gloveM,0,0.042,-0.008,0.25);
+        bx2(hg,0.066,0.04,0.05,gloveM,0,0.058,-0.052,0.7);
+        bx2(hg,0.028,0.042,0.07,gloveM,0.046*side,0.018,0.008,0,-0.5*side); /* pulgar al costado */
+      } else if(style==='vgrip'){
+        /* empuñadura vertical delantera: dedos cerrados al frente,
+           yemas volviendo y pulgar detrás, como en una empuñadura de fusil */
+        bx2(hg,0.062,0.07,0.05,gloveM,0,0.005,-0.058,0.35);
+        bx2(hg,0.058,0.05,0.042,gloveM,0,-0.028,-0.07,-0.4);
+        bx2(hg,0.026,0.036,0.06,gloveM,-0.042*side,0.02,0.028,0,0.5*side);
+      } else if(style==='cup'){
+        /* mano de apoyo de pistola: palma abierta en copa bajo la base,
+           dedos juntos apuntando adelante, bajo la mano que dispara */
+        bx2(hg,0.06,0.045,0.095,gloveM,0,-0.012,-0.028,0.15);
+        bx2(hg,0.056,0.032,0.05,gloveM,0,0.004,-0.082,0.45);
+        bx2(hg,0.024,0.032,0.055,gloveM,0.04*side,0.012,0.01,0,-0.4*side);
+      } else { /* 'grip': empuñadura — dedos enrollados al frente, yemas cerrando, pulgar al costado */
+        bx2(hg,0.064,0.057,0.057,gloveM,0,0.028,-0.063);
+        bx2(hg,0.06,0.045,0.045,gloveM,0,-0.012,-0.076,-0.5);
+        bx2(hg,0.028,0.04,0.075,gloveM,-0.043*side,0.03,-0.01,0,0.45*side);
+      }
+      var sleeve=bx2(hg,0.086,0.108,0.2,sleeveM,0.012*side,-0.05,0.13,0.5);
+      sleeve.rotation.z=0.10*side; /* la manga cae hacia el lado de su brazo */
+      bx2(hg,0.08,0.034,0.08,gloveM,0,-0.011,0.063);
+      return hg;
+    }
+    function hand(x,y,z,tilt,style,side,rz){
+      var hg=buildHand(style,side||1); hg.position.set(x,y,z); hg.rotation.x=tilt||0; if(rz)hg.rotation.z=rz; g.add(hg);
+    }
+    /* [derecha: x,y,z,inclinación] · [izquierda: x,y,z,inclinación,estilo]
+       Medido arma a arma sobre su modelo (guardamanos, bomba, cañones…) */
+    var GRIPS={
+      rifle:      {r:[0,-0.125,0.16,0.35],  l:[0,-0.088,-0.30,-0.12,'under']},
+      carbine:    {r:[0,-0.12,0.145,0.35],  l:[0,-0.082,-0.20,-0.12,'under']},
+      burst:      {r:[0,-0.125,0.155,0.35], l:[0,-0.082,-0.30,-0.12,'under']},
+      smg:        {r:[0,-0.118,0.135,0.35], l:[0,-0.082,-0.165,-0.12,'under']},
+      pdw:        {r:[0,-0.118,0.135,0.35], l:[0,-0.08,-0.18,-0.12,'under']},
+      bullpup:    {r:[0,-0.118,0.05,0.30],  l:[0,-0.145,-0.08,0.32,'vgrip']},
+      shotgun:    {r:[0,-0.12,0.16,0.35],   l:[0,-0.098,-0.34,-0.05,'pump']},
+      slugger:    {r:[0,-0.12,0.15,0.35],   l:[0,-0.108,-0.34,-0.05,'pump']},
+      lever:      {r:[0,-0.122,0.145,0.38], l:[0,-0.092,-0.33,-0.05,'pump']},
+      autoshotgun:{r:[0,-0.125,0.165,0.35], l:[0,-0.09,-0.30,-0.10,'under']},
+      sniper:     {r:[0,-0.12,0.195,0.35],  l:[0,-0.102,-0.27,-0.18,'under']},
+      heavysniper:{r:[0,-0.135,0.215,0.35], l:[0,-0.118,-0.29,-0.18,'under']},
+      dmr:        {r:[0,-0.12,0.175,0.35],  l:[0,-0.10,-0.29,-0.15,'under']},
+      battlerifle:{r:[0,-0.125,0.195,0.35], l:[0,-0.088,-0.32,-0.12,'under']},
+      lmg:        {r:[0,-0.135,0.175,0.35], l:[0,-0.095,-0.36,-0.12,'under']},
+      crossbow:   {r:[0,-0.118,0.135,0.32], l:[0,-0.09,-0.20,-0.12,'under']},
+      pistol:     {r:[0,-0.105,0.075,0.28], l:[-0.03,-0.148,0.065,0.30,'cup']},
+      autopistol: {r:[0,-0.115,0.075,0.28], l:[-0.03,-0.165,0.065,0.30,'cup']},
+      compact:    {r:[0,-0.095,0.06,0.24],  l:[-0.028,-0.135,0.05,0.26,'cup']},
+      revolver:   {r:[0,-0.10,0.09,0.40],   l:[-0.03,-0.142,0.08,0.38,'cup']},
+      heavypistol:{r:[0,-0.11,0.08,0.26],   l:[-0.03,-0.15,0.07,0.28,'cup']},
+      machinepistol:{r:[0,-0.105,0.10,0.30],l:[0,-0.128,-0.17,0.22,'vgrip']},
+      sawed:      {r:[0,-0.115,0.095,0.42], l:[0,-0.088,-0.20,-0.05,'under']}
+    };
     if(kind==='dual'){
       /* sin manos extra aquí: cada pistola dual ya lleva la suya dentro
          de su subgrupo, una a cada lado de la cámara */
-    } else if(kind==='pistol'||kind==='autopistol'||kind==='revolver'||kind==='heavypistol'||kind==='sawed'||kind==='machinepistol'||kind==='compact'){
-      hand(0,-0.115,0.085,0.28);            /* una mano en la empuñadura */
-      hand(-0.028,-0.135,0.075,0.28);       /* la otra apoyando debajo */
     } else {
-      hand(0,-0.125,0.155,0.35);            /* empuñadura */
-      var frontZ=(kind==='smg'||kind==='pdw')?-0.17:((kind==='shotgun'||kind==='autoshotgun'||kind==='lever'||kind==='slugger')?-0.33:(kind==='battlerifle'?-0.34:(kind==='crossbow'?-0.26:-0.30)));
-      var frontY=(kind==='shotgun'||kind==='autoshotgun'||kind==='lever'||kind==='slugger')?-0.075:-0.095;
-      hand(0,frontY,frontZ,-0.15);          /* guardamanos / bomba */
+      var gr=GRIPS[kind]||{r:[0,-0.125,0.155,0.35], l:[0,-0.095,-0.30,-0.15,'under']};
+      hand(gr.r[0],gr.r[1],gr.r[2],gr.r[3],'grip',1);
+      if(gr.l) hand(gr.l[0],gr.l[1],gr.l[2],gr.l[3],gr.l[4],-1);
     }
   })();
   var mz=new THREE.Object3D();
@@ -4107,6 +4200,29 @@ function makePlayerBody(accentColor){
       if(kind==='lmg') hb(0.12,0.17,0.19,M.oliveDark,0,-0.17,-0.02);
       if(kind==='autoshotgun') hcyl(0.1,0.16,M.oliveDark,0,-0.17,-0.02);
       if(kind==='smg') hcyl(0.045,0.12,M.black,0,0.03,0.42);
+    }
+    /* Parte 23: los guantes del cuerpo SOBRE el arma — antes el arma
+       flotaba entre las manos sin tocarlas. La derecha cierra sobre la
+       empuñadura y la izquierda abraza el guardamanos (en las pistolas
+       hace copa bajo la mano que dispara; en las duales, una en cada
+       pistola). Van marcados como mano: ni acabados ni camuflajes. */
+    var gloveG=new THREE.Group(); gloveG.userData.isHand=true; hg.add(gloveG);
+    function hglove(w,h,d,px,py,pz,rx,ry){
+      var ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(0x23241f,0.9));
+      ms.position.set(px,py,pz); if(rx)ms.rotation.x=rx; if(ry)ms.rotation.y=ry; ms.castShadow=true; gloveG.add(ms); return ms;
+    }
+    if(kind==='dual'){
+      hglove(0.075,0.10,0.095,0,-0.095,0.095,0.3);            /* derecha en su empuñadura */
+      hglove(0.075,0.10,0.095,-0.315,-0.125,0.175,0.3,0.38); /* izquierda en la suya */
+    } else if(kind==='pistol'||kind==='autopistol'||kind==='revolver'||kind==='heavypistol'||kind==='sawed'||kind==='machinepistol'||kind==='compact'){
+      hglove(0.075,0.10,0.095,0,-0.095,0.095,0.3);            /* la que dispara */
+      hglove(0.07,0.055,0.10,-0.028,-0.158,0.05,0.3);         /* la de apoyo, en copa debajo */
+    } else if(kind==='crossbow'){
+      hglove(0.075,0.10,0.09,0,-0.115,0.12,0.32);
+      hglove(0.085,0.075,0.15,0,-0.082,0.27);                 /* izquierda bajo la caja, antes del arco */
+    } else {
+      hglove(0.075,0.10,0.09,0.025,-0.125,-0.035,0.16);       /* derecha en la empuñadura */
+      hglove(0.09,0.08,0.16,-0.035,-0.128,0.145);             /* izquierda bajo el guardamanos */
     }
     weaponFinish(hg); /* Parte 20: las armas en las manos de los cuerpos llevan los mismos acabados */
     return hg;
@@ -5916,7 +6032,7 @@ function updateGrenades(dt){
   else grenView2.visible=false;
 }
 
-/* ================= MOLOTOVS (Parte 21) =================
+/* ================= MOLOTOVS (Parte 21 · fuego rehecho en la 23) =================
    Tecla F (J1), botón 🔥 en móvil y cruceta ← del mando (J2): una
    botella incendiaria que vuela con su arco, rebota suave y se ROMPE
    al golpear el suelo con fuerza (o a los 2,2 s), dejando una zona
@@ -5931,11 +6047,54 @@ var molotovsLive=[], molFires=[];
 var molAnim1=0, molAnim2=0;
 var molGlassMat=new THREE.MeshStandardMaterial({color:0x2e6b34,roughness:0.22,metalness:0.1,transparent:true,opacity:0.94});
 var molClothMat=mat(0xc96a1e,0.9), molNeckMat=mat(0x8f979e,0.35,0.8);
+/* ================= PARTE 23 · FUEGO DE MOLOTOV DE VERDAD =================
+   Antes la zona era dos discos planos con una luz. Ahora cada fuego es
+   un grupo vivo: charco incandescente con borde quemado, NUEVE lenguas
+   de llama (sprites con textura de llama dibujada en canvas, mezcla
+   aditiva) que bailan y se encogen al morir el fuego, brasas que suben
+   girando, humo oscuro que asciende y se abre, luz que parpadea con
+   varias frecuencias y chispas de crepitación de vez en cuando. La
+   botella en vuelo además lleva su mecha encendida, con la llamita
+   temblando sobre el trapo. */
+function makeFlameTexture(){
+  var c=document.createElement('canvas'); c.width=128; c.height=128; var x=c.getContext('2d');
+  var grd=x.createRadialGradient(64,92,4,64,78,58);
+  grd.addColorStop(0,'rgba(255,246,200,1)'); grd.addColorStop(0.28,'rgba(255,196,64,0.95)');
+  grd.addColorStop(0.58,'rgba(255,110,20,0.75)'); grd.addColorStop(0.85,'rgba(200,40,0,0.28)');
+  grd.addColorStop(1,'rgba(160,20,0,0)');
+  x.fillStyle=grd; x.beginPath();
+  x.moveTo(64,2); x.bezierCurveTo(84,38,102,62,100,88); x.bezierCurveTo(98,112,82,124,64,124);
+  x.bezierCurveTo(46,124,30,112,28,88); x.bezierCurveTo(26,62,44,38,64,2); x.fill();
+  var grd2=x.createRadialGradient(64,100,2,64,96,30);
+  grd2.addColorStop(0,'rgba(255,255,240,0.95)'); grd2.addColorStop(1,'rgba(255,220,120,0)');
+  x.fillStyle=grd2; x.beginPath(); x.ellipse(64,97,17,24,0,0,Math.PI*2); x.fill();
+  var t=new THREE.CanvasTexture(c); return t;
+}
+function makeSmokeTexture(){
+  var c=document.createElement('canvas'); c.width=128; c.height=128; var x=c.getContext('2d');
+  var grd=x.createRadialGradient(64,64,6,64,64,62);
+  grd.addColorStop(0,'rgba(70,66,60,0.55)'); grd.addColorStop(0.55,'rgba(52,50,46,0.32)'); grd.addColorStop(1,'rgba(40,38,36,0)');
+  x.fillStyle=grd; x.fillRect(0,0,128,128);
+  return new THREE.CanvasTexture(c);
+}
+var molFlameTex=makeFlameTexture(), molSmokeTex=makeSmokeTexture();
+var molScorchGeo=new THREE.CircleGeometry(MOL_RADIUS*1.12,22);
+function disposeMolFire(f){
+  if(!f) return;
+  if(f.grp) scene.remove(f.grp);
+  if(f.disc) scene.remove(f.disc); if(f.core) scene.remove(f.core); if(f.li) scene.remove(f.li);
+  if(f.flames) for(var fi=0;fi<f.flames.length;fi++) f.flames[fi].material.dispose();
+  if(f.smokes) for(var si=0;si<f.smokes.length;si++) f.smokes[si].material.dispose();
+  if(f.embMat) f.embMat.dispose();
+  if(f.embGeo) f.embGeo.dispose();
+}
 function makeMolotovMesh(){
   var g=new THREE.Group();
   var body=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.06,0.24,10),molGlassMat); body.position.y=0.02; body.castShadow=true; g.add(body);
   var neck=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.032,0.09,8),molGlassMat); neck.position.y=0.18; g.add(neck);
   var rag=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.1,0.02),molClothMat); rag.position.set(0.01,0.26,0); rag.rotation.z=0.35; g.add(rag); /* el trapo, ya encendido en la mano */
+  var ragFlame=new THREE.Sprite(new THREE.SpriteMaterial({map:molFlameTex,color:0xffc46b,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+  ragFlame.scale.set(0.13,0.2,1); ragFlame.position.set(0.03,0.35,0); g.add(ragFlame); g.userData.flame=ragFlame; /* Parte 23: la llamita de la mecha */
   return g;
 }
 function makeMolotovView(cam){
@@ -5969,15 +6128,48 @@ var molFireGeo=new THREE.CircleGeometry(MOL_RADIUS,22), molFireCoreGeo=new THREE
 function breakMolotov(mv){
   var p=mv.mesh.position.clone(); p.y=0.07;
   scene.remove(mv.mesh);
+  var grp=new THREE.Group(); grp.position.set(p.x,0,p.z); scene.add(grp); /* Parte 23: todo el fuego cuelga de un grupo */
+  var scorch=new THREE.Mesh(molScorchGeo,new THREE.MeshBasicMaterial({color:0x140b06,transparent:true,opacity:0.62,depthWrite:false}));
+  scorch.rotation.x=-Math.PI/2; scorch.position.y=0.045; grp.add(scorch); /* el suelo quemado alrededor */
   var disc=new THREE.Mesh(molFireGeo,new THREE.MeshBasicMaterial({color:0xff7a26,transparent:true,opacity:0.5,depthWrite:false}));
-  disc.rotation.x=-Math.PI/2; disc.position.copy(p); scene.add(disc);
+  disc.rotation.x=-Math.PI/2; disc.position.y=0.07; grp.add(disc); /* el charco de gasolina ardiendo */
   var core=new THREE.Mesh(molFireCoreGeo,new THREE.MeshBasicMaterial({color:0xffd23e,transparent:true,opacity:0.55,depthWrite:false}));
-  core.rotation.x=-Math.PI/2; core.position.set(p.x,0.09,p.z); scene.add(core);
-  var li=new THREE.PointLight(0xff8a30,2.4,12); li.position.set(p.x,0.7,p.z); scene.add(li);
-  molFires.push({x:p.x,z:p.z,t:MOL_DUR,tick:0,who:mv.who,disc:disc,core:core,li:li,seed:Math.random()*7});
+  core.rotation.x=-Math.PI/2; core.position.y=0.09; grp.add(core);
+  /* Nueve lenguas de llama repartidas por el charco: más altas en el
+     centro, cortas en el borde, cada una con su ritmo de baile */
+  var flames=[];
+  for(var fi=0;fi<9;fi++){
+    var fa=fi/9*Math.PI*2+Math.random()*0.5, fr=(fi===0?0:MOL_RADIUS*(0.25+Math.random()*0.55));
+    var fm=new THREE.SpriteMaterial({map:molFlameTex,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false});
+    fm.color.setHSL(0.07+Math.random()*0.03,1,0.55+Math.random()*0.1);
+    var fs=new THREE.Sprite(fm);
+    var bh=(fi===0?1.55:0.8+Math.random()*0.75), bw=bh*0.52;
+    fs.position.set(Math.cos(fa)*fr, bh*0.42, Math.sin(fa)*fr);
+    fs.scale.set(bw,bh,1); grp.add(fs);
+    flames.push({sp:fs,bw:bw,bh:bh,ph:Math.random()*7,spd:6+Math.random()*5});
+  }
+  /* Brasas: puntitos incandescentes que suben girando y se reponen */
+  var EMBN=16, embPos=new Float32Array(EMBN*3), embVel=[];
+  for(var ei=0;ei<EMBN;ei++){
+    var ea=Math.random()*Math.PI*2, er=Math.random()*MOL_RADIUS*0.8;
+    embPos[ei*3]=Math.cos(ea)*er; embPos[ei*3+1]=Math.random()*1.4; embPos[ei*3+2]=Math.sin(ea)*er;
+    embVel.push({vx:(Math.random()-0.5)*0.5, vy:0.7+Math.random()*0.9, vz:(Math.random()-0.5)*0.5, sw:Math.random()*7});
+  }
+  var embGeo=new THREE.BufferGeometry(); embGeo.setAttribute('position',new THREE.BufferAttribute(embPos,3));
+  var embMat=new THREE.PointsMaterial({color:0xffb347,size:0.085,map:molFlameTex,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+  var emb=new THREE.Points(embGeo,embMat); grp.add(emb);
+  /* Humo: bocanadas oscuras que suben, se abren y se desvanecen en bucle */
+  var smokes=[];
+  for(var si=0;si<4;si++){
+    var sm=new THREE.Sprite(new THREE.SpriteMaterial({map:molSmokeTex,transparent:true,opacity:0,depthWrite:false}));
+    sm.position.set((Math.random()-0.5)*1.2,0.8,(Math.random()-0.5)*1.2); grp.add(sm);
+    smokes.push({sp:sm,off:si/4,drift:(Math.random()-0.5)*0.7});
+  }
+  var li=new THREE.PointLight(0xff8a30,3.1,13); li.position.set(0,0.75,0); grp.add(li);
+  molFires.push({x:p.x,z:p.z,t:MOL_DUR,tick:0,who:mv.who,disc:disc,core:core,li:li,grp:grp,scorch:scorch,flames:flames,emb:emb,embGeo:embGeo,embMat:embMat,embVel:embVel,smokes:smokes,seed:Math.random()*7});
   var dEar=Math.hypot(player.pos.x-p.x,player.pos.z-p.z);
   sfxMolotovBreak(Math.max(0.1,Math.min(0.3,12/(4+dEar))));
-  spawnSparks(new THREE.Vector3(p.x,0.4,p.z),10);
+  spawnSparks(new THREE.Vector3(p.x,0.4,p.z),20); /* Parte 23: la rotura salpica el doble de chispas */
 }
 function updateMolotovs(dt){
   for(var i=molotovsLive.length-1;i>=0;i--){
@@ -5990,6 +6182,8 @@ function updateMolotovs(dt){
     var broke=false;
     if(m.position.y<0.16){ if(mv.vy<-2.2) broke=true; else { m.position.y=0.16; mv.vy*=-0.3; mv.vx*=0.6; mv.vz*=0.6; } }
     m.rotation.x+=dt*7; m.rotation.z+=dt*5;
+    if(m.userData.flame){ var ff=0.85+0.3*Math.sin(performance.now()*0.045+mv.t*9); m.userData.flame.scale.set(0.13*ff,0.21*(2-ff)*0.8+0.06,1); } /* Parte 23: la mecha arde en vuelo */
+    if(Math.random()<dt*7) spawnSparks(m.position,1); /* y suelta chispas por el camino */
     mv.t-=dt;
     if(broke||mv.t<=0){ molotovsLive.splice(i,1); breakMolotov(mv); }
   }
@@ -6000,7 +6194,39 @@ function updateMolotovs(dt){
     f.disc.material.opacity=0.42*fade+0.08*Math.sin(tn*11+f.seed)*fade;
     f.disc.scale.setScalar(1+0.05*Math.sin(tn*7+f.seed));
     f.core.material.opacity=0.5*fade+0.12*Math.sin(tn*13+f.seed*2)*fade;
-    f.li.intensity=(2.1+0.7*Math.sin(tn*12+f.seed*3))*fade;
+    if(f.scorch) f.scorch.material.opacity=0.62*fade;
+    /* Parte 23: la luz parpadea con tres ritmos mezclados, como fuego real */
+    f.li.intensity=(2.7+0.55*Math.sin(tn*12+f.seed*3)+0.35*Math.sin(tn*23+f.seed*5)+0.25*Math.sin(tn*41+f.seed))*fade;
+    f.li.position.y=0.7+0.16*Math.sin(tn*9+f.seed*2);
+    /* Las lenguas bailan: altura y anchura con su propio ritmo, y se
+       encogen en el último tramo (fade) hasta apagarse */
+    if(f.flames) for(var fi2=0;fi2<f.flames.length;fi2++){
+      var fl2=f.flames[fi2], flk=Math.sin(tn*fl2.spd+fl2.ph)*0.5+Math.sin(tn*fl2.spd*2.33+fl2.ph*1.7)*0.3;
+      var hMul=(0.3+0.7*fade)*(1+0.22*flk), wMul=1-0.10*flk;
+      fl2.sp.scale.set(fl2.bw*wMul,Math.max(0.05,fl2.bh*hMul),1);
+      fl2.sp.position.y=fl2.bh*hMul*0.42;
+      fl2.sp.material.opacity=0.88*fade;
+    }
+    /* Brasas que suben girando; al pasar de 1,7 m renacen en el charco */
+    if(f.emb){
+      var ep=f.embGeo.attributes.position.array;
+      for(var ei2=0;ei2<f.embVel.length;ei2++){
+        var ev=f.embVel[ei2];
+        ep[ei2*3]+= (ev.vx+Math.sin(tn*3+ev.sw)*0.25)*dt; ep[ei2*3+1]+=ev.vy*dt; ep[ei2*3+2]+=(ev.vz+Math.cos(tn*2.6+ev.sw)*0.25)*dt;
+        if(ep[ei2*3+1]>1.7){ var ea2=Math.random()*Math.PI*2, er2=Math.random()*MOL_RADIUS*0.8; ep[ei2*3]=Math.cos(ea2)*er2; ep[ei2*3+1]=0.08; ep[ei2*3+2]=Math.sin(ea2)*er2; }
+      }
+      f.embGeo.attributes.position.needsUpdate=true;
+      f.embMat.opacity=0.95*fade;
+    }
+    /* Humo en bucle: cada bocanada tarda unos 3 s en subir y abrirse */
+    if(f.smokes) for(var si2=0;si2<f.smokes.length;si2++){
+      var sk2=f.smokes[si2], cyc=((tn*0.32)+sk2.off)%1;
+      sk2.sp.position.y=0.8+cyc*2.3; sk2.sp.position.x+=sk2.drift*dt;
+      var ss2=1.1+cyc*2.2; sk2.sp.scale.set(ss2,ss2*0.85,1);
+      sk2.sp.material.opacity=0.30*Math.sin(cyc*Math.PI)*fade;
+    }
+    /* Crepitación: de vez en cuando salta una chispa del charco */
+    if(Math.random()<dt*2.2) spawnSparks(new THREE.Vector3(f.x+(Math.random()-0.5)*2.4,0.35,f.z+(Math.random()-0.5)*2.4),1);
     if(f.tick<=0){
       f.tick=0.3;
       var sg=f.who===2?game2:game;
@@ -6014,7 +6240,7 @@ function updateMolotovs(dt){
         if(!vg.dead&&Math.hypot(vp.x-f.x,vp.z-f.z)<MOL_RADIUS) damageDuelPlayer(vic,'body',new THREE.Vector3(vp.x,1.0,vp.z),{dmgBody:12,dmgHead:0},f.who===2);
       }
     }
-    if(f.t<=0){ scene.remove(f.disc); scene.remove(f.core); scene.remove(f.li); f.disc.material.dispose(); f.core.material.dispose(); molFires.splice(j,1); }
+    if(f.t<=0){ f.disc.material.dispose(); f.core.material.dispose(); disposeMolFire(f); molFires.splice(j,1); } /* Parte 23: se apaga todo el grupo */
   }
   if(molAnim1>0){ molAnim1-=dt; var k1=1-Math.max(0,molAnim1)/0.38, s1=Math.sin(k1*Math.PI);
     molView1.visible=molAnim1>0; molView1.position.set(0.27,-0.26-s1*0.05,-0.5-s1*0.38); molView1.rotation.x=-s1*1.1; }
@@ -6646,14 +6872,14 @@ function animate(){
         var spd1=game.dead?0:Math.min((typeof ml==='number'?ml:0),1)*(typeof speed==='number'?speed:0);
         var bobB1=animateSoldierLimbs(bodyP1.userData,dt,{ speed:spd1, grounded:player.onGround, velY:player.vel.y,
           aimPitch:player.pitch, strafe:(typeof strafe==='number'?strafe:0), recoil:game.recoil,
-          reloadP:game.reloading?game.reloadT/Math.max(0.01,game.reloadDur):0, dead:game.dead, slide:game.slideK||0 });
+          reloadP:game.reloading?game.reloadT/Math.max(0.01,game.reloadDur):0, dead:game.dead, slide:game.slideK||0, grip:(game.weapon==='dual'?'dual':(WEAPONS[game.weapon]&&WEAPONS[game.weapon].type==='pistol'?'pistol':'long')) });
         bodyP1.position.set(player.pos.x, game.dead?0.25:(player.pos.y-1.7)+bobB1-(game.slideK||0)*0.5, player.pos.z);
         bodyP1.rotation.y=player.yaw+Math.PI;
         bodyP1.rotation.x=game.dead?-Math.PI/2*0.94:0;
         var spd2=game2.dead?0:Math.min((typeof ml2==='number'?ml2:0),1)*(typeof speed2==='number'?speed2:0);
         var bobB2=animateSoldierLimbs(bodyP2.userData,dt,{ speed:spd2, grounded:player2.onGround, velY:player2.vel.y,
           aimPitch:player2.pitch, strafe:padMove.x, recoil:game2.recoil,
-          reloadP:game2.reloading?game2.reloadT/Math.max(0.01,game2.reloadDur):0, dead:game2.dead, slide:game2.slideK||0 });
+          reloadP:game2.reloading?game2.reloadT/Math.max(0.01,game2.reloadDur):0, dead:game2.dead, slide:game2.slideK||0, grip:(game2.weapon==='dual'?'dual':(WEAPONS[game2.weapon]&&WEAPONS[game2.weapon].type==='pistol'?'pistol':'long')) });
         bodyP2.position.set(player2.pos.x, game2.dead?0.25:(player2.pos.y-1.7)+bobB2-(game2.slideK||0)*0.5, player2.pos.z);
         bodyP2.rotation.y=player2.yaw+Math.PI;
         bodyP2.rotation.x=game2.dead?-Math.PI/2*0.94:0;
